@@ -1,0 +1,843 @@
+{
+ "I": {
+  "num": "I",
+  "titre": "Le Lion et le Loup",
+  "apres": "I",
+  "avant": "II",
+  "cadre": "Kaitain, les six semaines d’attente avant l’audience au pied du trône.",
+  "mj": [
+   "Entre le monde natal et Arrakis, la Maison attend six semaines qu’on veuille bien la recevoir au pied du Trône du Lion d’Or. Chaque agent y vit seul son épreuve, et deux mains se tendent vers lui : celle du Lion, qui ne donne rien sans compter, et celle du Baron, qui donne beaucoup pour reprendre davantage.",
+   "Chaque joueur lit sa saynète sur son téléphone, choisit en silence et vous annonce son choix. Appliquez-le ici : les jauges bougent, la table voit qu’elles bougent, personne ne sait qui les a fait bouger."
+  ],
+  "saynetes": [
+   {
+    "agent": "shizu",
+    "titre": "Le serment des vassaux",
+    "intro": [
+     "On t’a louée une salle au Palais des Hôtes, assez grande pour quatre Maisons et assez petite pour qu’elles s’y sentent à l’étroit. Elles viennent prêter serment avant le départ, et leurs contingents te suivront sur Arrakis : les soldats de Dame Reiko Caradec, les scribes et les techniciens de Veln Drosse, les ronins de Daïn Vohr, les pilotes et les équipages de la Maison Vael.",
+     "Vael passe en dernier. L’Intendant Korr Vael a vendu l’itinéraire de ton père. Il le sait, tu le sais, et il viendra s’agenouiller quand même, parce que la reddition était la seule porte qu’on lui avait laissée. La veille, il t’a fait porter une requête courtoise : que son serment soit reçu en présence de Hadrek Vunt, « afin que nul, à Giedi Prime, ne doute de sa sincérité ».",
+     "Tu comprends très bien. Vael veut que le Baron voie à qui il jure, et qu’il puisse s’en souvenir le jour venu. Il te reste une nuit pour décider de la forme du serment."
+    ],
+    "choix": [
+     {
+      "id": "temoin",
+      "annonce": "Accepter la présence de Vunt.",
+      "texte": [
+       "Vunt arrive en avance et salue chacun par son nom, même ceux qu’il n’a jamais rencontrés. Pendant les serments, il hoche la tête à chaque formule, comme un notaire qui vérifie un acte. Celui de Korr Vael est impeccable, presque trop : pas un mot de travers, pas une seconde d’hésitation.",
+       "Après la cérémonie, Vunt s’attarde près de toi. « Le Baron sera heureux d’apprendre que la Maison Nagara sait recevoir ses amis. » Il ne dit pas lesquels. Dame Reiko Caradec quitte la salle sans un regard pour toi, et ses officiers la suivent.",
+       "Le soir même, un capitaine de Vael demande à embarquer sur le même transport que les registres de la Maison. Tu acceptes, parce que refuser serait une offense, et que tu viens de te priver du droit d’offenser Vael. Tu as gagné un vassal docile. Tu as perdu un peu de la liberté de le punir."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ],
+       [
+        "pui",
+        "vael",
+        1
+       ],
+       [
+        "horl",
+        "tutelle",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "heraut",
+      "annonce": "Faire recevoir les serments par un héraut impérial.",
+      "texte": [
+       "Il faut trois jours et une somme que Jiro préfère ne pas commenter pour obtenir un héraut de la Chambre. Il vient en livrée d’or, lit la formule ancienne d’une voix sans relief et inscrit chaque nom au registre de Kaitain. Korr Vael jure les dents serrées : un serment consigné au palais ne se renie pas sans offenser le Trône lui-même, et il le sait.",
+       "Vunt n’était pas invité. On le voit pourtant, deux heures plus tard, dans une galerie du palais, en conversation aimable avec le héraut.",
+       "Le lendemain, un chambellan te fait savoir que Sa Majesté « a pris note du zèle de la Maison Nagara ». Il le dit comme on annonce une faveur. Tu l’entends comme on entend une porte qui se ferme derrière soi : désormais, le Lion vous regarde."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ],
+       [
+        "pui",
+        "vael",
+        -1
+       ],
+       [
+        "horl",
+        "trone",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "rite",
+      "annonce": "Recevoir les serments seule, selon l’usage Nagara.",
+      "texte": [
+       "Ni témoin ni registre : le vieux rite du loup, la lame posée à plat entre deux mains. Caradec jure d’une voix de caserne, Drosse avec la précision d’un contrat, Daïn Vohr sans lever les yeux. Quand vient le tour de Vael, tu laisses le silence durer, assez pour que chacun l’entende.",
+       "Puis tu dis seulement : « Tu as vendu mon père. Je prends ton serment quand même, et je le garderai. » Tu n’as pas eu besoin de la Voix. Korr Vael jure, très pâle, et ne se relève qu’après que tu as retiré la lame.",
+       "Dame Reiko, qui a tout vu, s’incline un peu plus bas que l’usage ne l’exige. La nouvelle court pourtant jusqu’à Vunt, qui fait savoir le soir même qu’il regrette « de n’avoir pas été convié à une si belle cérémonie »."
+      ],
+      "ops": [
+       [
+        "pui",
+        "caradec",
+        1
+       ],
+       [
+        "pui",
+        "vael",
+        -1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "jiro",
+    "titre": "Ce que valent les dossiers",
+    "intro": [
+     "Il s’appelle Aurel Mannix, troisième clerc de la Chambre des requêtes, et il a le talent de se trouver là où tu passes : aux bains, à la bibliothèque, dans l’antichambre où la Maison attend son audience depuis trois semaines. Il ne demande rien. Il parle des quotas d’épice, de la lenteur des audits, de l’agacement de Sa Majesté devant les comptes de Giedi Prime. Il remarque, en passant, que certains hommes ont été bien récompensés pour avoir dit au Trône ce que les Harkonnen taisent.",
+     "Quoi qu’il soit advenu de la Cache, tu sais encore des choses que personne ne t’a prises.",
+     "Le même soir, Hadrek Vunt t’invite à boire. Il ne parle de rien, sinon de ta jeunesse : « Les jeunes gens oublient si vite. C’est une qualité, vous me suivez ? »"
+    ],
+    "choix": [
+     {
+      "id": "ceder",
+      "annonce": "Céder un fragment au secrétaire.",
+      "texte": [
+       "Tu lui donnes peu : un tonnage, une date, le nom d’un cargo qui n’aurait pas dû exister. Assez pour qu’il revienne. Mannix ne remercie pas ; il range la feuille dans sa manche comme on range un mouchoir. Le lendemain, un laissez-passer pour la galerie haute du palais t’attend à ton logement, sans un mot d’accompagnement.",
+       "Mais à Kaitain, les murs sont loués à tout le monde. Une semaine plus tard, Vunt te croise dans un escalier et te salue d’un air peiné : « Il paraît que vous fréquentez les clercs. C’est une compagnie bien ennuyeuse pour un homme de votre rang. »",
+       "Tu souris. Tu sais déjà qu’à Arrakeen, quelqu’un saura exactement dans quelle pièce chercher."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ],
+       [
+        "horl",
+        "tutelle",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "oubli",
+      "annonce": "Rassurer Vunt : tu as tout oublié.",
+      "texte": [
+       "Tu bois son vin et tu ris de ses mots. Tu lui dis que les affaires de ton père t’ont toujours ennuyé, que tu as perdu un père et un frère en une saison et que tu aimerais vivre un peu, maintenant. Il fait semblant de te croire. Tu fais semblant de croire qu’il te croit. C’est une conversation très réussie.",
+       "Mannix cesse de se trouver sur ton chemin, comme si quelqu’un l’avait prévenu que tu n’avais rien à vendre.",
+       "Trois jours plus tard, un présent arrive de la part du Baron : une bague de Giedi Prime, lourde, d’un métal noir qui ne prend pas la lumière. Tu la portes au doigt. Il faut bien qu’on te voie la porter."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "suivre",
+      "annonce": "Ne rien dire, et faire suivre le secrétaire.",
+      "texte": [
+       "Les scribes de Veln Drosse savent suivre un homme sans qu’il le sente ; c’est même, à les entendre, la moitié de leur métier. En dix jours, ils te rapportent l’emploi du temps de Mannix, ses dettes de jeu, le nom de sa maîtresse, et un autre nom qu’il rencontre tous les soirs dans un salon de thé du quartier des ambassades : un officier de la maison du comte Hasimir Fenring.",
+       "Tu ne sais pas encore à quoi servira ce nom. Tu le gardes, avec le reste.",
+       "Veln Drosse, flattée qu’on lui confie enfin un vrai travail, fait savoir qu’elle enverra ses meilleurs hommes au contingent d’Arrakis."
+      ],
+      "ops": [
+       [
+        "pui",
+        "drosse",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "alice",
+    "titre": "Deux maîtres, trois lettres",
+    "intro": [
+     "Le Chapitre attend ton rapport. Tu devais conduire l’héritière à l’École ; elle est redescendue de la navette, et depuis tu écris chaque mois ce que fait la Maison. Cette fois, une Révérende Mère de passage à Kaitain, de la suite de la Diseuse de Vérité de l’Empereur, te fait savoir qu’elle prendra ta lettre elle-même. C’est un honneur, et une porte ouverte sur l’oreille du Trône.",
+     "Le même jour, Vunt se plaint du prix des messageries de la Guilde et t’offre, « entre gens de service », une place dans la valise d’une frégate harkonnen qui part pour Wallach IX. Ta lettre arriverait trois semaines plus tôt. Elle passerait aussi entre des mains qui savent lever un sceau et le reposer.",
+     "Tu as écrit trois versions : la vraie, une version expurgée, et une troisième qui ne dit presque rien."
+    ],
+    "choix": [
+     {
+      "id": "reverende",
+      "annonce": "Remettre le rapport complet à la Révérende Mère.",
+      "texte": [
+       "Elle le lit devant toi, sans hâte, en suivant les lignes du doigt comme une écolière. Quand elle arrive au choix de la Cache, elle lève les yeux : « Votre héritière a des mains sûres. » Tu sais ce que vaut un compliment de cette voix-là, et ce qu’il coûtera.",
+       "La lettre partira pour le Chapitre. Une copie, tu le devines, restera au palais, rangée quelque part entre les rapports sur les Atréides et les comptes de Giedi Prime.",
+       "Tu as servi l’Ordre comme il le demande. La Maison Nagara vient d’entrer dans les registres de l’Empereur par la porte des Sœurs, et elle ne le sait pas."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ],
+       [
+        "pui",
+        "bg",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "fregate",
+      "annonce": "Confier le courrier à la frégate harkonnen.",
+      "texte": [
+       "Tu choisis la version expurgée, parce que tu n’es pas naïve, et tu la scelles de cire noire. La lettre arrive à Wallach IX en neuf jours au lieu de trente. Le Chapitre accuse réception : le sceau était intact.",
+       "Tu sais pourtant qu’il a été levé. Pas par une maladresse ; on l’a ouvert avec soin, recopié avec soin, refermé avec soin. Ce qu’ils ont lu ne leur apprendra pas grand-chose. Ils ont surtout appris que tu acceptes leurs services.",
+       "Vunt ne fait aucune allusion à la lettre. Il te traite désormais avec la politesse particulière qu’on réserve à ceux qui ont déjà rendu service une fois."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ],
+       [
+        "horl",
+        "tutelle",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "creux",
+      "annonce": "Envoyer la version qui ne dit presque rien.",
+      "texte": [
+       "Le Chapitre recevra un compte rendu exact et creux : les audiences, les toilettes de deuil, le climat de Kaitain, l’humeur de l’héritière. Pas un mensonge, et rien de ce qui compte. Tu l’envoies par la Guilde, à prix d’or, sans intermédiaire.",
+       "Tu as servi la Maison avant l’Ordre. Tu ne t’en étais jamais crue capable, et tu ne sais pas encore si tu en es fière.",
+       "La réponse arrivera deux mois plus tard, sur Arrakis, en trois lignes d’une écriture que tu connais : on te rappelle que les Sœurs ont la mémoire longue, et qu’elles savent la différence entre une lettre et un silence bien écrit."
+      ],
+      "ops": [
+       [
+        "pui",
+        "bg",
+        -1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "natalia",
+    "titre": "Les archives de Kaitain",
+    "intro": [
+     "La Bibliothèque des Requêtes ne s’ouvre pas aux Mentats des Maisons mineures. Elle s’ouvre pourtant à toi, un matin, sur un simple mot du sous-archiviste. Le prix est formulé avec élégance : la Maison impériale aimerait un calcul. Les rendements d’épice déclarés par Giedi Prime sur dix ans, rapprochés des tonnages transportés par la Guilde. Un exercice de routine, dit-on, pour un esprit de ta qualité.",
+     "Tu sais faire ce calcul en une nuit. Tu sais aussi ce qu’il montrera : l’écart que le Comte a payé de sa vie. Le Trône connaît sans doute déjà la réponse. Il veut savoir si la Maison Nagara la connaît, et ce qu’elle compte en faire.",
+     "Le lendemain, un homme de Vunt te fait passer un billet : le Baron serait reconnaissant qu’on « arrondisse » certains chiffres. Il n’y a aucune menace dans le billet. Il n’y en a jamais."
+    ],
+    "choix": [
+     {
+      "id": "juste",
+      "annonce": "Livrer le calcul juste.",
+      "texte": [
+       "Tu remets six feuillets serrés, avec les tables, les marges d’erreur et la conclusion en une ligne. Le sous-archiviste les lit sans un mot, longuement. Puis il te tend la clé d’une salle que tu n’étais pas censée voir : les relevés de la Guilde depuis deux siècles, jamais copiés.",
+       "Tu y passes quatre nuits. Tu en sors avec des certitudes que personne ne t’a demandées et une migraine qui dure une semaine.",
+       "Le Trône sait désormais que la Maison sait. Tu as calculé la probabilité que cette information vous protège, et celle qu’elle vous condamne. Elles sont très proches l’une de l’autre."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ],
+       [
+        "horl",
+        "trone",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "arrondi",
+      "annonce": "Fausser le calcul en faveur du Baron.",
+      "texte": [
+       "L’erreur est subtile : un coefficient d’humidité appliqué deux fois, de quoi faire passer l’écart pour des pertes de transport. Un Mentat impérial la trouverait en une heure, s’il la cherchait. Personne ne la cherchera, parce que personne ne veut la trouver.",
+       "Le sous-archiviste te remercie sans chaleur. La salle se referme derrière toi, et ne se rouvrira pas.",
+       "Une semaine plus tard, une caisse arrive à ton logement, sans carte : des manuscrits anciens de l’École mentat, introuvables, que tu cherchais depuis dix ans. Tu sais d’où elle vient. Tu les lis quand même, la nuit, en te demandant ce qu’ils t’ont coûté au juste."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "index",
+      "annonce": "Livrer un calcul vide, et apprendre l’index.",
+      "texte": [
+       "Tu rends une analyse exacte et inutile : une méthode irréprochable, des précautions sur la qualité des sources, des conclusions si prudentes qu’elles ne concluent rien. Le sous-archiviste la lit avec la moue d’un homme qui reconnaît une politesse.",
+       "Pendant qu’il lit, tu apprends par cœur l’index de la salle : quatre mille deux cents cotes, avec leurs dates et leurs provenances. Il ne t’en faut pas plus. Tu sais désormais où se trouve chaque chose que l’Imperium a choisi de ne pas oublier.",
+       "Ni le Lion ni le Baron n’ont rien obtenu de toi. La Maison, elle, possède une carte qu’aucun d’eux ne soupçonne."
+      ],
+      "ops": [
+       [
+        "atout",
+        "L'index de Kaitain",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "zafir",
+    "titre": "Le contingent",
+    "intro": [
+     "Le champ de manœuvre est prêté par la garnison impériale, et la garnison regarde. Tu y fais travailler les hommes que les vassaux ont envoyés : les soldats de Caradec, carrés et lents ; les ronins de Daïn Vohr, rapides et rétifs à toute discipline ; quelques gardes Nagara qui ont survécu à la reconquête. Aucun d’eux n’a jamais combattu sur Arrakis.",
+     "Un matin, un officier sardaukar s’arrête au bord du champ. Il regarde une heure entière sans bouger, puis te propose, très poliment, de prêter trois instructeurs « par courtoisie de Sa Majesté ».",
+     "Le soir même, Vunt fait livrer sous ta tente un échantillon : des lames de Giedi Prime, deux boucliers de bonne facture et un bon de commande signé d’avance. « Pour que vos gens ne meurent pas trop vite. Vous me suivez ? »"
+    ],
+    "choix": [
+     {
+      "id": "sardaukar",
+      "annonce": "Accepter les instructeurs sardaukars.",
+      "texte": [
+       "Trois hommes arrivent le lendemain. Ils ne donnent pas leur nom et ne mangent pas avec la troupe. En un mois, les soldats de Caradec apprennent à tenir une ligne sous le sable soulevé, et les ronins de Vohr apprennent à se taire, ce que tu n’avais jamais obtenu d’eux.",
+       "Une seule chose te gêne. Les instructeurs posent beaucoup de questions sur la livrée Nagara : la couleur exacte des brassards, la façon dont vos sergents donnent les ordres, les mots de passe, la manière de saluer un officier du loup. Tu mets cela sur le compte de la conscience professionnelle.",
+       "Dame Reiko t’écrit que ses hommes n’ont jamais été aussi bons. Elle a raison."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ],
+       [
+        "pui",
+        "caradec",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "armes",
+      "annonce": "Accepter les armes du Baron.",
+      "texte": [
+       "Les lames sont excellentes ; il faut le reconnaître. Les boucliers aussi, et le reste de la commande arrive en avance, ce qui n’arrive jamais. Tes hommes les essaient comme des enfants un jour de fête.",
+       "En faisant l’inventaire, tu remarques que chaque caisse porte un numéro, et que chaque numéro renvoie à un registre de Carthag. Vunt saura combien d’hommes vous armez, avec quoi, et sur quel transport ils voyagent. Il saura aussi quelles armes manquent, le jour où il en manquera.",
+       "L’officier sardaukar ne revient pas au bord du champ."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ],
+       [
+        "horl",
+        "tutelle",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "refus",
+      "annonce": "Refuser les deux, et le faire savoir.",
+      "texte": [
+       "Tu renvoies l’officier sardaukar devant tes hommes, avec tous les égards dus à l’Empereur. Il sourit, et te propose une passe d’armes, pour l’exemple.",
+       "Tu l’acceptes. On vous sépare au bout de quatre minutes, aucun des deux n’ayant touché l’autre, et toute la garnison s’en souvient le soir dans les cantines. Tu sais, toi, qu’il retenait ses coups. Tu sais aussi qu’il le sait de toi.",
+       "Les armes de Vunt repartent dans leurs caisses. Daïn Vohr vient te trouver à la nuit et te dit que ses ronins te suivraient dans le désert profond. Le Trône, de son côté, a pris note d’un vieil homme qui refuse les cadeaux."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        -1
+       ],
+       [
+        "pui",
+        "caradec",
+        1
+       ],
+       [
+        "pui",
+        "vohr",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "akira",
+    "titre": "Le remède de Giedi Prime",
+    "intro": [
+     "La Comtesse décline. Elle le cache sous le deuil et sous le protocole, et toi seul sais lire ce que disent ses mains, sa pâleur après les audiences, les marches qu’elle évite. Tu as juré de ne rien dire à ses enfants.",
+     "Un soir, Hadrek Vunt se présente à ta porte avec un coffret de bois noir : un traitement des laboratoires de Giedi Prime, « le meilleur de l’Imperium pour ce genre de mal ». Il ne dit pas comment il sait. Il ajoute que le Baron serait peiné qu’une si grande dame souffre pour rien.",
+     "Les médecins de la cour impériale passent pour les meilleurs après l’École Suk. Les consulter, c’est aussi faire entrer la maladie de la Comtesse dans les conversations du palais."
+    ],
+    "choix": [
+     {
+      "id": "coffret",
+      "annonce": "Accepter le coffret de Vunt.",
+      "texte": [
+       "Tu analyses chaque ampoule, deux fois. Le traitement est réel, et même efficace : en dix jours, la Comtesse dort mieux, mange un peu, et tient debout pendant toute l’audience sans que personne ne devine rien.",
+       "Tu ne trouves rien d’autre dans les ampoules. Il n’y a rien d’autre à trouver, pas encore. Il y a seulement une habitude qui s’installe, un fournisseur qu’on n’interroge plus, un chemin par lequel les remèdes arrivent jusqu’à elle.",
+       "Vunt demande des nouvelles de la malade chaque semaine, avec une sollicitude parfaite. Tu lui en donnes. Il serait discourtois de faire autrement."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ],
+       [
+        "horl",
+        "soif",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "cour",
+      "annonce": "Consulter les médecins de la cour.",
+      "texte": [
+       "Trois docteurs impériaux examinent la Comtesse, confirment ton diagnostic et proposent un protocole que tu jugeais toi-même le meilleur. Tu les remercies. Tu n’avais pas besoin d’eux, mais il fallait que le palais l’entende.",
+       "Il l’entend. En deux jours, la moitié de la cour sait que la régente Nagara est condamnée, et le Trône aussi. On vous traite avec un peu plus de douceur, et un peu moins de sérieux : on ne négocie pas longtemps avec une Maison dont la tête va tomber d’elle-même.",
+       "Shizu l’apprend par un courtisan, dans une antichambre. Elle ne te dit rien. Elle te regarde un long moment, puis elle s’en va."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "serment",
+      "annonce": "Refuser, et soigner seul.",
+      "texte": [
+       "Tu renvoies le coffret sans l’ouvrir, avec un mot de remerciement d’une politesse irréprochable. Tu soignes la Comtesse avec ce que tu as : ta science, tes mains, un peu d’épice pour la douleur, et les nuits que tu passes à son chevet.",
+       "Ce n’est pas assez. Tu le savais en refusant.",
+       "Un soir, elle te prend la main, ce qu’elle n’a jamais fait. « Tu tiens tes serments mieux que nous ne tenons les nôtres », dit-elle. Tu ne sais pas si c’est un reproche qu’elle se fait, ou une prière qu’elle t’adresse."
+      ],
+      "ops": [
+       [
+        "pnj",
+        "comtesse",
+        1
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "II": {
+  "num": "II",
+  "titre": "Le Pavillon",
+  "apres": "II",
+  "avant": "III",
+  "cadre": "Arrakeen, les semaines du Changement de Fief, avant le retour du Lion à Carthag.",
+  "mj": [
+   "Les bannières bleues descendent, les faucons rouges montent. Entre le départ des Harkonnen et l’installation des Atréides, Arrakeen vit un interrègne où chacun place ses pions. Pour la première fois, le Lion et le Baron semblent demander la même chose à la Maison : son pavillon.",
+   "Cet intermède prépare l’Acte III sans le dévoiler. Les joueurs qui ont lu le roman devineront ; c’est voulu. Appliquez les choix ici, puis passez au Prologue de l’Acte III."
+  ],
+  "saynetes": [
+   {
+    "agent": "shizu",
+    "titre": "La dernière visite de Vunt",
+    "intro": [
+     "Vunt vient faire ses adieux en grand équipage, comme un oncle qui part en voyage. Il parle du climat, de ta mère, « une si grande dame », de l’avenir, qu’il prévoit radieux pour une Maison si raisonnable.",
+     "Sur le seuil, il pose sa requête, comme on se souvient d’un détail. Quelques hommes du Baron resteront à Arrakeen, une vingtaine au plus, et il serait commode qu’ils portent la livrée Nagara le temps que « les choses se calment ». Le capitaine du contingent Vael est tout disposé à les accueillir dans ses rangs. Il l’a déjà proposé, apparemment.",
+     "Le Juge du Changement, l’arbitre impérial chargé de la passation, tient séance chaque matin au Port. Les Atréides n’ont pas encore débarqué."
+    ],
+    "choix": [
+     {
+      "id": "accepter",
+      "annonce": "Accepter les vingt hommes.",
+      "texte": [
+       "Tu acceptes, parce que vingt hommes ne pèsent rien et que refuser coûterait cher. Vunt te remercie avec une émotion presque sincère. Le lendemain, le contingent Vael compte vingt et un soldats de plus. Tu as demandé la liste ; on t’en a remis une, parfaitement en règle, et tu es incapable de dire lesquels de ces visages sont arrivés hier.",
+       "Vunt embarque le surlendemain. Au pied de la passerelle, il se retourne et lève la main vers la Résidence, comme s’il savait que tu regardais.",
+       "Tu regardais."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ],
+       [
+        "pui",
+        "vael",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "juge",
+      "annonce": "Porter la requête devant le Juge du Changement.",
+      "texte": [
+       "Le Juge t’écoute avec une attention parfaite, note tout de sa propre main et te remercie de ta loyauté envers les formes. Vunt part le lendemain sans te saluer. Tu n’as jamais vu un homme aussi poli être aussi en colère.",
+       "Une semaine plus tard, une lettre du palais remercie la Maison Nagara de sa « conduite exemplaire ». Elle porte un sceau que tu ne connais pas, celui d’un comte de la maison de l’Empereur.",
+       "Tu apprendras plus tard que le Juge n’a rien fait de ta plainte, sinon la transmettre. Les vingt hommes, eux, sont restés quand même. Simplement, ils ne portent pas ta livrée. Pas encore."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ],
+       [
+        "pui",
+        "harkonnen",
+        -1
+       ]
+      ]
+     },
+     {
+      "id": "renvoyer",
+      "annonce": "Refuser, et renvoyer le capitaine de Vael.",
+      "texte": [
+       "Tu dis non à Vunt avec toute la courtoisie dont ta mère t’aurait crue capable. Puis tu convoques le capitaine de Vael et tu lui retires son commandement devant ses propres hommes, sans élever la voix.",
+       "Dame Reiko t’envoie dans l’heure un de ses officiers pour le remplacer, un homme sec qui salue comme on fend du bois. Korr Vael écrit une lettre de protestation de quatre pages, que tu lis jusqu’au bout et à laquelle tu ne réponds pas.",
+       "Vunt part sans rancune apparente. Il a seulement l’air de quelqu’un qui vient de noter un nom de plus dans un registre qu’il ne montre à personne."
+      ],
+      "ops": [
+       [
+        "pui",
+        "vael",
+        -1
+       ],
+       [
+        "pui",
+        "caradec",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "jiro",
+    "titre": "Des manifestes à blanc",
+    "intro": [
+     "Le facteur vient de la Chambre impériale, avec des papiers en règle et une politesse sans faille. Il demande peu de chose : que la Maison Nagara, seule noblesse déjà en place, enregistre sous son pavillon une série de transits vers Carthag. Du matériel de garnison, dit-il, des rotations administratives, des cargos presque vides. Le pavillon impérial attirerait l’attention des Atréides sur des affaires qui ne les regardent pas ; le vôtre, personne ne le remarquera.",
+     "Tu sais lire un manifeste. Ceux-ci ont des poids sans contenu, des effectifs sans noms, des dates qui tombent toutes avant l’arrivée du duc. Et la Maison, en échange, recevrait des droits de passage au Port pour dix ans."
+    ],
+    "choix": [
+     {
+      "id": "signer",
+      "annonce": "Signer.",
+      "texte": [
+       "Tu signes les quarante feuillets, un par un, avec le sceau du loup. Le facteur les reprend, vérifie chaque signature à la loupe et se retire avec une inclinaison exacte. Les droits de passage arrivent le lendemain, scellés en bonne forme.",
+       "Les cargos se posent la semaine suivante, de nuit, au bout du champ d’atterrissage. Tu n’as pas demandé à voir ce qu’ils déchargeaient. Tu as appris très jeune qu’on peut toujours choisir de ne pas savoir, et que ce choix-là se paie toujours plus tard."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "refuser",
+      "annonce": "Refuser de prêter le pavillon.",
+      "texte": [
+       "Le facteur range ses papiers sans insister, ce qui t’inquiète davantage que s’il avait insisté. Il te souhaite une longue vie, et il a l’air de le penser comme une hypothèse.",
+       "Deux jours plus tard, un audit impérial que personne n’attendait tombe sur la Concession : quotas, sécurité des équipages, conformité des moissonneuses. Il dure trois semaines et ne trouve presque rien. Presque.",
+       "Les cargos se posent quand même, de nuit, au bout du champ. Sous un autre pavillon, que tu ne parviens pas à identifier à la lunette."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        -1
+       ]
+      ]
+     },
+     {
+      "id": "doubles",
+      "annonce": "Signer, et garder les doubles.",
+      "texte": [
+       "Tu signes chaque feuillet, avec le sceau du loup et la même main calme. La nuit même, les scribes de Drosse en font une copie fidèle, contreseing compris, que tu fais coudre dans une toile huilée et cacher là où personne n’irait la chercher.",
+       "Le facteur ne s’aperçoit de rien. Les droits de passage arrivent le lendemain.",
+       "Tu ne sais pas encore pourquoi tu as fait cela. Tu sais seulement que ton père aurait fait la même chose, et qu’il en est mort."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ],
+       [
+        "atout",
+        "Les doubles des manifestes",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "alice",
+    "titre": "Le silence ordonné",
+    "intro": [
+     "La lettre du Chapitre est courte. Elle dit que la Maison Atréides ne verra pas une saison complète sur Arrakis, que les desseins de l’Ordre n’en seront pas troublés, et que tu ne dois rien faire. Elle ajoute que la Diseuse de Vérité de l’Empereur attend de toi des nouvelles régulières des mouvements du contingent Nagara.",
+     "Le même soir, un dernier homme de Vunt te propose un marché : le Baron, sur le départ, paierait bien le nom des Fremen qui fréquentent la Résidence. « Pour les remercier, bien sûr. »",
+     "Tu as appris à servir deux maîtres. On t’en propose un troisième."
+    ],
+    "choix": [
+     {
+      "id": "obeir",
+      "annonce": "Obéir au Chapitre et renseigner la Diseuse de Vérité.",
+      "texte": [
+       "Tu écris chaque semaine : les effectifs, les rotations, les entrepôts loués, les transits de nuit. Rien de faux. Rien non plus que l’héritière ne t’ait confié en personne ; tu as gardé cette ligne-là, et tu t’y tiens comme à une rampe.",
+       "Les lettres partent par la Guilde. Aucune réponse ne vient, ce qui est en soi une réponse : on est content de toi.",
+       "Un soir, le duc Leto passe à cheval sous les fenêtres de la Résidence, sans escorte, et salue d’un geste la bannière du loup. Tu le regardes s’éloigner. Tu ne fais rien, parce qu’on t’a dit de ne rien faire, et tu découvres que c’est la chose la plus difficile qu’on t’ait jamais demandée."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ],
+       [
+        "pui",
+        "bg",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "vendre",
+      "annonce": "Vendre à Vunt les noms des Fremen.",
+      "texte": [
+       "Tu donnes trois noms, les moins exposés, ceux qui ne fréquentent la Résidence que pour l’eau. Tu te dis que le Baron part, qu’il n’aura plus le temps de s’en servir.",
+       "Il en a le temps. Deux des trois ne reviennent pas au sietch. Personne ne sait ce qu’ils sont devenus, et personne ne te pose de question.",
+       "La Shadout Neva continue de servir à la Résidence comme si de rien n’était. Elle ne te sert simplement plus le café elle-même. Il te faut plusieurs jours pour comprendre que c’est la seule accusation qu’elle portera jamais contre toi."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ],
+       [
+        "pui",
+        "fremen",
+        -1
+       ]
+      ]
+     },
+     {
+      "id": "bruler",
+      "annonce": "Brûler les deux lettres.",
+      "texte": [
+       "Tu brûles la lettre du Chapitre et le billet de Vunt dans la même coupe, et tu regardes la cire noircir. Tu n’écris rien à personne. C’est la première fois depuis ton noviciat que tu ne rends compte à aucune autorité.",
+       "Le silence du Chapitre dure un mois. Puis une Sœur que tu ne connais pas se présente à la Résidence, demande à te voir et te regarde longuement, sans un mot, avant de repartir.",
+       "Tu as compris le message. Tu ne sais pas encore si c’est un avertissement ou un adieu."
+      ],
+      "ops": [
+       [
+        "pui",
+        "bg",
+        -1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "natalia",
+    "titre": "Les archives de Carthag",
+    "intro": [
+     "Carthag se vide. Dans les couloirs de la citadelle, des scribes harkonnen brûlent ce qu’ils ne peuvent emporter, et l’odeur de papier grillé flotte jusque dans les cours. Le Précepteur Voss est parti le premier. Son second, un Mentat gris nommé Teshk, reste pour la passation.",
+     "Il t’aborde comme on aborde une collègue : sans préambule. Il te propose une copie des archives fiscales de Carthag, dix ans de comptes, en échange de ton silence sur ce que tu sais du Dépôt. « Entre esprits rigoureux, dit-il, nous savons tous deux que la vérité n’a de valeur qu’au moment où on la vend. »",
+     "Au même moment, l’auditeur impérial du Juge du Changement réclame les mêmes archives, et menace de faire sceller la salle."
+    ],
+    "choix": [
+     {
+      "id": "marche",
+      "annonce": "Accepter le marché de Teshk.",
+      "texte": [
+       "Il te remet douze cristaux dans un étui de cuir, avec une courtoisie de bibliothécaire. Tu les lis en trois nuits. Les comptes sont réels, détaillés, accablants pour quelques intendants de second rang. Un tiers des cristaux a été effacé avec soin : tout ce qui concerne Giedi Prime, le Baron et le Dépôt.",
+       "Tu tiens parole et tu te tais. Teshk embarque sur le dernier transport harkonnen, et il te salue du pont comme on salue un pair.",
+       "Tu as gagné des archives incomplètes et l’estime d’un homme que tu méprises. Tu calcules que le marché était juste. Tu n’aimes pas le résultat."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "auditeur",
+      "annonce": "Remettre les archives à l’auditeur impérial.",
+      "texte": [
+       "Tu conduis l’auditeur à la salle avant que Teshk n’ait fini de choisir ce qu’il brûle. Les scellés impériaux sont posés en une heure. Teshk te regarde faire sans rien dire, puis il s’en va.",
+       "L’auditeur te remercie au nom du Trône et te promet que ces archives « serviront la justice de Sa Majesté ». Tu n’as aucun moyen de savoir quelle justice, ni quand.",
+       "Le soir, un mot arrive à la Résidence, d’une écriture fine : « Le comte Fenring se souviendra de votre diligence. » Tu ne savais pas que le comte Fenring était sur Arrakis."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "copier",
+      "annonce": "Tout copier avec les scribes de Drosse.",
+      "texte": [
+       "Tu fais entrer six scribes de Drosse par les cuisines, sous la livrée des porteurs d’eau. Trois nuits durant, ils copient sans un bruit, pendant que Teshk trie les cristaux dans la salle voisine et que l’auditeur attend son mandat.",
+       "Quand les scellés impériaux tombent, la Maison possède déjà tout : les comptes, les registres de transit, les correspondances que Teshk comptait détruire. Personne ne le sait, sauf Veln Drosse, qui te fait dire qu’elle n’a jamais été aussi fière de ses gens.",
+       "Tu n’as rien vendu et rien livré. Tu as seulement gardé, ce qui est peut-être la forme la plus dangereuse de connaissance."
+      ],
+      "ops": [
+       [
+        "pui",
+        "drosse",
+        1
+       ],
+       [
+        "atout",
+        "Archives de Carthag",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "zafir",
+    "titre": "Les soldats de la nuit",
+    "intro": [
+     "Depuis que le pavillon Nagara couvre certains transits, les entrepôts sud du Port sont loués au nom de la Maison. La nuit, la sentinelle de Caradec y entend des exercices. Elle te le signale, puis te demande de ne pas dire que l’information vient d’elle.",
+     "Tu y vas seul. Une centaine d’hommes en livrée Nagara, brassards bleus et noirs, s’entraînent en silence sous des lampes voilées. Ils ne se battent comme aucun soldat que tu aies formé : plus vite, plus durement, sans un mot, sans un cri, même quand ils se blessent.",
+     "Un sergent t’aperçoit. Il vient vers toi, te salue selon le règlement Nagara, sans une faute, et te dit que ses ordres viennent de plus haut que toi."
+    ],
+    "choix": [
+     {
+      "id": "taire",
+      "annonce": "Te taire, et doubler la garde.",
+      "texte": [
+       "Tu le salues en retour et tu repars. Le lendemain, tu doubles la garde de la Résidence, puis celle de la Concession, sans donner de raison. Les sergents de Caradec grognent. Tu les laisses grogner.",
+       "Les hommes de la nuit restent dans leurs entrepôts. Tu ne les revois pas, mais tu sais qu’ils sont là, comme on sait qu’il y a une lame sous un oreiller.",
+       "Tu as servi assez longtemps pour reconnaître des Sardaukar sous n’importe quelle livrée. Tu ne l’as dit à personne. Tu n’es pas sûr de savoir pourquoi."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "officier",
+      "annonce": "En parler au dernier officier harkonnen de Carthag.",
+      "texte": [
+       "Il t’écoute jusqu’au bout, en buvant son vin à petites gorgées. Puis il sourit et te dit de ne pas t’en faire : des exercices de passation, rien d’inhabituel. Il te ressert à boire.",
+       "Tu comprends à son sourire qu’il savait. Tu comprends ensuite, en rentrant, qu’il sait maintenant que tu sais, et que c’est peut-être tout ce que tu as obtenu de cette visite.",
+       "Le lendemain, tes propres sentinelles des entrepôts ont été remplacées, sur un ordre en règle que personne à la Résidence n’a signé."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "defier",
+      "annonce": "Défier le sergent.",
+      "texte": [
+       "Tu tires ta lame. Le sergent te regarde un instant, avec quelque chose qui ressemble à du respect, puis il tire la sienne.",
+       "Le combat dure moins d’une minute. Il s’arrête au premier sang, le tien, une estafilade à l’avant-bras. « Vous vous battez bien, pour un homme de votre âge », dit-il en essuyant sa lame. Personne, parmi les cent, n’a bougé pendant l’échange.",
+       "Le lendemain, les entrepôts sont vides. Les ronins de Vohr et les soldats de Caradec ont appris la chose avant midi, et ils te regardent désormais comme on regarde un homme qui a tiré l’épée contre l’Empereur. Certains avec crainte. Beaucoup avec fierté."
+      ],
+      "ops": [
+       [
+        "pui",
+        "caradec",
+        1
+       ],
+       [
+        "pui",
+        "vohr",
+        1
+       ],
+       [
+        "pui",
+        "trone",
+        -1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "akira",
+    "titre": "Suk à Suk",
+    "intro": [
+     "Au dernier banquet de Carthag, avant le départ des Harkonnen, un homme fluet t’aborde dans le jardin : Piter de Vries, Mentat du Baron, resté pour « les dernières formalités ». Il te pose une question d’école, avec un intérêt de collectionneur. Le conditionnement impérial d’un docteur Suk peut-il être brisé ? Et s’il l’était, un confrère s’en apercevrait-il ?",
+     "Trois jours plus tard, le duc Leto donne sa première réception pour les notables d’Arrakeen. Tu y rencontres le docteur Wellington Yueh, médecin de la Maison Atréides, qui porte comme toi le losange Suk au front. Il te présente ses condoléances pour la Comtesse, avec une douceur que tu n’attendais pas.",
+     "La question de Piter ne t’a pas quitté."
+    ],
+    "choix": [
+     {
+      "id": "repondre",
+      "annonce": "Répondre à Piter, honnêtement.",
+      "texte": [
+       "Tu lui réponds comme on répond à un examinateur : en théorie, le conditionnement ne se brise pas. Il faudrait un levier plus fort que lui, et l’École n’en connaît qu’un, qui n’est pas un remède. Un être aimé, entre de mauvaises mains. Piter te remercie avec un plaisir visible et prend congé.",
+       "À la réception du duc, tu regardes Yueh plus longtemps qu’il ne convient. Tu ne vois rien. Tu ne sais pas ce que tu cherches.",
+       "Tu sais seulement que tu as donné une réponse exacte à un homme qui n’en avait pas besoin, parce qu’il la connaissait déjà, et qu’il voulait seulement savoir si toi, tu la connaissais."
+      ],
+      "ops": [
+       [
+        "pui",
+        "harkonnen",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "alerter",
+      "annonce": "Alerter le médecin du Juge du Changement.",
+      "texte": [
+       "Le médecin impérial t’écoute avec une patience appuyée, puis te conseille de garder pour toi des spéculations « indignes d’un Suk ». Le conditionnement est infaillible, dit-il ; l’Empereur en répond.",
+       "Une semaine plus tard, une note officielle parvient à la Résidence : la Maison Nagara est priée d’éviter, dans l’intérêt de la bonne entente entre Maisons, la propagation de rumeurs sur la Maison Atréides et sur ses gens.",
+       "Tu relis la note trois fois. Elle ne dit pas que tu as tort. Elle dit qu’on ne veut pas de bruit."
+      ],
+      "ops": [
+       [
+        "pui",
+        "trone",
+        -1
+       ]
+      ]
+     },
+     {
+      "id": "yueh",
+      "annonce": "Parler à Yueh, de Suk à Suk.",
+      "texte": [
+       "Tu le prends à part sur la terrasse, loin des musiciens. Tu ne lui dis rien de Piter. Tu lui demandes seulement s’il dort bien, sur ce monde si sec.",
+       "Il te regarde longtemps. Puis il sourit, et c’est le sourire le plus triste que tu aies jamais vu sur un visage humain. « Nous avons tous les deux juré, n’est-ce pas ? » dit-il. « Il faut bien que les serments servent à quelque chose. »",
+       "Il retourne à la fête. Tu ne sais pas ce que tu as appris. Tu sais que tu ne l’oublieras pas, et qu’il n’y a rien, absolument rien, que tu puisses en faire."
+      ],
+      "ops": []
+     }
+    ]
+   }
+  ]
+ }
+}

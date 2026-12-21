@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Des Cendres au Sang · console</title>
+<meta name="claude:search" content="Console de meneur de jeu pour une campagne de jeu de rôle Dune en trois actes, avec pilote pas à pas, carte du monde, fiche de Maison, personnages non joueurs et écran projeté pour les joueurs. Mise en page claire inspirée des livres de jeu, filets dorés et bannières lie-de-vin, ou thème sombre. Aussi appelée écran du MJ, tableau de bord de campagne ou atlas.">
+<link rel="icon" href="img/blason/loup.png">
+<link rel="stylesheet" href="style.css">
+<script src="base-locale.js"></script>
+</head>
+<body>
+<header id="barre">
+ <div class="l1">
+  <div class="marque"><img src="img/blason/loup.png" alt=""><div><b>Des Cendres au Sang</b><span id="sousTitre">Acte I · Le Poids du Nom</span></div></div>
+  <button class="b-action" id="liberer" hidden>✕ Libérer l’écran</button>
+  <button class="b-guide" id="ouvrirGuide" title="Le conseil du Mentat"><i>K</i><span>Krell</span></button>
+ </div>
+ <nav id="onglets" role="tablist" aria-label="Onglets de la console"></nav>
+</header>
+
+<main>
+ <section class="vue" id="v-cabinet"></section>
+ <section class="vue" id="v-tableau"></section>
+ <section class="vue" id="v-maison"></section>
+ <section class="vue" id="v-archives"></section>
+ <section class="vue" id="v-registre"></section>
+ <section class="vue" id="v-maisonnee"></section>
+ <section class="vue" id="v-atlas"></section>
+ <section class="vue" id="v-visages"></section>
+ <section class="vue" id="v-puissances"></section>
+</main>
+
+<div id="ecran"><div id="menuJ"></div><div id="scene"></div><div id="tiroir" hidden></div></div>
+
+<dialog id="guide"><div class="tete"><h3>Le conseil du Mentat</h3><button class="b petit" data-fermer>Fermer</button></div><div class="corps"></div></dialog>
+<dialog id="fen"><div class="tete"><h3></h3><button class="b petit" data-fermer>Fermer</button></div><div class="corps"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="lib/qrcode.min.js"></script>
+<script src="data/donnees.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
