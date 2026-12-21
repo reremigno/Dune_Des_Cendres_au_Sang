@@ -1,0 +1,2117 @@
+{
+ "num": "III",
+ "titre": "L’Eau des Morts",
+ "sous": "La Maison jugée",
+ "couverture": "img/tableaux3/couverture.webp",
+ "statut": "majeure",
+ "baseDomaines": {
+  "combat": 2,
+  "analyse": 2,
+  "discipline": 2,
+  "mobilite": 2,
+  "rhetorique": 2
+ },
+ "generique": "https://youtu.be/hfMxDcDnIUo",
+ "maisonnee": [
+  "comte",
+  "tarek"
+ ],
+ "ordre": [
+  "spatioport",
+  "carthag",
+  "veine",
+  "banquet",
+  "nuit",
+  "seuil",
+  "bakka",
+  "raid",
+  "convocation",
+  "proces"
+ ],
+ "livre": {
+  "pdf": "livres/Des_Cendres_au_Sang_Acte_III.pdf",
+  "pages": "livres/acte3/",
+  "n": 44,
+  "titre": "Acte III · L’Eau des Morts"
+ },
+ "carte": {
+  "image": "img/carte/arrakis-sud.webp",
+  "nom": "Arrakis, de Carthag au grand sud",
+  "ratio": 1
+ },
+ "tableaux": [
+  {
+   "id": "spatioport",
+   "num": "I",
+   "nom": "Le Spatioport d’Arrakeen",
+   "motscles": "le champ d’atterrissage sous la fournaise blanche — bannières vert et noir au faucon rouge — la foule aux yeux bleus — une poignée de main qu’on n’oubliera pas",
+   "type": "Tableau I — les morts en devenir",
+   "proprio": "Administration atréides · la Maison Nagara au premier rang",
+   "x": 66,
+   "y": 33.5,
+   "cache": false,
+   "etatInitial": "neutre",
+   "image": "img/tableaux3/spatioport.webp",
+   "images": null,
+   "lire": [
+    "Il y a des vies entières entre les tarmacs. Sur le premier, un maître d’armes s’est agenouillé devant une enfant qui l’a relevé, parce qu’une Domina ne parle pas à un homme à genoux. Sur le deuxième, vous descendiez vers l’odeur de cannelle, et une femme voilée ne baissait pas les yeux. Sur le troisième, aujourd’hui, vous attendez — et c’est le ciel qui descend.",
+    "Les frégates atréides crèvent la fournaise en formation serrée, vert et noir, le faucon rouge claquant aux mâts d’ombre. Des tambours quelque part, une note tenue de cornemuse — Caladan amène sa pluie avec elle, dans ses musiques au moins. Le champ d’atterrissage est un miroir de chaleur où les délégations tiennent leur rang : la Guilde en gris, le CHOM en bureau, les notables d’Arrakeen en sueur digne. Et vous — Maison Nagara, fief impérial de Carthag, seule noblesse déjà en place. On vous a mis au premier rang. Évidemment.",
+    "Le Duc descend le premier. Vous le reconnaissez de loin, sans qu’on vous le désigne : il marche comme un homme qui ne doit rien à personne. Derrière lui, une femme dont l’immobilité vous rappelle des leçons que vous n’avez pas toutes aimées — et un garçon mince, quinze ans peut-être, qui regarde la foule comme on lit une page déjà lue. Quand il passe devant vous, son regard vous traverse — pas avec méfiance : avec quelque chose de pire, une sorte de reconnaissance triste, comme s’il cherchait un souvenir qui n’existe pas encore.",
+    "La main du Duc est sèche et franche. « Maison Nagara. On m’a dit que vous teniez Carthag pour l’Empereur. Bien. Ce monde a besoin de gens qui tiennent. » Il ne sourit pas tout à fait ; c’est mieux qu’un sourire. Vous serrez la main d’un homme droit, chaleureux, exactement ce qu’on dit de lui — et quelque part sous vos côtes, quelque chose compte les jours qu’il lui reste.",
+    "Derrière les cordons, la foule aux yeux bleus regarde le garçon. Un mot court, de bouche en bouche, que vous ne connaissez pas encore et que le vent vous apporte par bribes : Lisan al-Gaib. Vous demanderez la traduction plus tard. On vous répondra : ça dépend à qui vous demandez."
+   ],
+   "public": {
+    "type": "Tableau I — les morts en devenir",
+    "proprio": "Administration atréides · la Maison Nagara au premier rang",
+    "decor": "Le champ d’atterrissage sous la fournaise blanche — bannières vert et noir au faucon rouge — la foule aux yeux bleus — une poignée de main qu’on n’oubliera pas. Le troisième tarmac de la trilogie.",
+    "enjeu": "L’hommage d’enclave."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "L’hommage d’enclave. Jet étendu : Rhétorique + Devoir, difficulté 2, seuil ≈ 5. Établir le statut de la Maison — fief impérial enclavé dans le siridar-fief atréides, voisin obligé et suspect naturel — sans devenir le suspect n°1.",
+     "Horloge : le premier pli de Fenring, accepté ou non, avance « La Commande de Fenring » — le piège n’attend pas la permission. Un mot de travers, une préséance froissée : « Le Regard du Mentat » +1."
+    ]
+   },
+   "agentsIntro": "C’est le Tableau des poignées de main. Tout ce que la Maison y gagne se paiera plus tard au centuple — c’est même à cela qu’on mesure la réussite. Ne jouez jamais contre le savoir des joueurs : quand ils serrent la main du Duc, laissez le silence durer une seconde de trop. C’est là que se joue l’Acte III.",
+   "scenes": [
+    {
+     "titre": "La ligne de réception",
+     "texte": "Protocole, préséances, chaleur ducale. Leto pose des questions directes — l’eau de Carthag, les fosses, les quotas — et écoute vraiment les réponses. Faites durer : chaque minute de sympathie gagnée est une minute que la table paiera à la Nuit."
+    },
+    {
+     "titre": "Les chiens de garde",
+     "texte": "Duncan Idaho jauge en soldat — franc, presque amical, la main jamais loin de la garde. Gurney Halleck jauge en survivant : lui n’a pas oublié que le loup d’argent a servi sous le griffon. Deux styles de vigilance ; deux occasions de se découvrir."
+    },
+    {
+     "titre": "Le premier pli",
+     "texte": "Dans la cohue de la réception, un courrier du CHOM glisse à la Maison un bordereau parfaitement anodin — au dos, à l’encre pâle, la première liste de Fenring : dispositifs de défense, rotations, couvertures de détecteurs. La première petite trahison se commet en pleine foule, en souriant. Jouez-la au ralenti."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "Tenir la ligne",
+     "texte": "Discipline + Devoir, Difficulté 2 : le protocole sous quarante-huit degrés.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Lire les chiens",
+     "texte": "Analyse + Vérité (Natalia), Difficulté 2 : elle chiffre la sécurité ducale en trois regards — et comprend, au quatrième, où finira ce chiffre.",
+     "pj": [
+      "natalia"
+     ],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Recevoir le pli",
+     "texte": "Discipline + Espionnage (Alice), Difficulté 2 : sans témoin — et il y a des Mentats dans cette foule.",
+     "pj": [
+      "alice"
+     ],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "Le garçon voit",
+     "texte": "Un 20 sur un jet de ce Tableau : le regard de Paul Atréides s’attarde sur un agent une seconde de trop — comme s’il le reconnaissait d’un rêve qu’il n’a pas encore fait. Rachat 1 jeton (Dissiper) : la courtoisie ducale détourne l’instant — mais notez le nom de l’agent. Le désert s’en souviendra au Tableau X."
+    }
+   ],
+   "couches": [
+    "Une enclave impériale à Carthag : contrepoids officiel, voisinage délicat, rien que de très normal dans le grand jeu des fiefs.",
+    "Hawat a ouvert un dossier Nagara avant même d’atterrir : ex-vassaux harkonnens plus fief impérial enclavé égale suspects structurels. Le réseau résiduel harkonnen d’Arrakeen le sait — et nourrira ce dossier avec soin (Tableau IV).",
+    "Le pli de Fenring est le premier maillon d’une chaîne comptable que la Maison ne pourra plus nier : à partir d’ici, chaque refus se chiffre en survie, et chaque acceptation en complicité. Il n’y a pas de troisième colonne. C’est le principe."
+   ],
+   "pnj": [
+    "leto"
+   ],
+   "recompense": "Atout Voisinage courtois (niveau 1) · +1 jeton · le pli de Fenring — la chaîne commence.",
+   "liens": "le pli nourrit Carthag (II) · Gurney revient à la Veine (III) · Hawat attend au Banquet (IV) · le mot des cordons remontera du sud (VII)",
+   "issuesAtlas": [
+    [
+     "win",
+     "Le voisinage est posé",
+     "Courtois, surveillé. « La Confiance du Duc » +1 en réussite majeure."
+    ],
+    [
+     "fail",
+     "Une préséance froissée",
+     "Un mot de travers : « Le Regard du Mentat » +1 — le dossier Nagara s’épaissit avant même d’exister."
+    ]
+   ],
+   "fx": {
+    "mineure": [
+     [
+      "horl",
+      "commande",
+      1
+     ]
+    ],
+    "majeure": [
+     [
+      "atout",
+      "Voisinage courtois",
+      1
+     ],
+     [
+      "horl",
+      "confiance",
+      1
+     ],
+     [
+      "res",
+      1
+     ],
+     [
+      "horl",
+      "commande",
+      1
+     ]
+    ],
+    "echec": [
+     [
+      "horl",
+      "mentat",
+      1
+     ],
+     [
+      "horl",
+      "commande",
+      1
+     ]
+    ]
+   },
+   "ambiance": "Busy Space Port",
+   "gestes": [
+    {
+     "id": "pli",
+     "nom": "Le pli de Fenring reçu",
+     "ops": [
+      [
+       "horl",
+       "commande",
+       1
+      ]
+     ],
+     "repete": false
+    }
+   ]
+  },
+  {
+   "id": "carthag",
+   "num": "II",
+   "nom": "Carthag",
+   "motscles": "la citadelle noire aux salles trop grandes — des hangars dimensionnés pour des légions — le bureau propre de Vunt — l’encre qui engage",
+   "type": "Prologue & Tableau II — le fief-caserne",
+   "proprio": "Fief impérial direct · gérance Maison Nagara — hub de la première partie",
+   "x": 54,
+   "y": 29,
+   "cache": false,
+   "etatInitial": "nagara",
+   "image": "img/tableaux3/carthag.webp",
+   "images": null,
+   "lire": [
+    "On vous remet Carthag comme on remet une arme : par la crosse. Les clefs, les codes, les plans des fosses — et une ville qui vous regarde entrer avec l’indifférence des choses trop grandes. Il y a des années de cela, sous le ciel d’ardoise du monde natal, vous avez repris votre fief pièce à pièce, par le droit et par le sang. Celui-ci vous tombe dans les mains d’un trait de plume, et vous savez déjà ce que valent les cadeaux, sur ce monde.",
+    "L’inventaire prend des jours. Les casernes : vides. Les hangars : vides — mais d’un vide étrange, entretenu, comme des poumons qui attendent l’air. Natalia fait le calcul sans qu’on le lui demande : la capacité de logement de cette ville dépasse de très loin sa population. Elle a toujours dépassé. Carthag n’a jamais été une ville : c’est une caserne avec des rues.",
+    "Au cœur administratif, une seule pièce a été laissée en ordre : le bureau du factotum. Vide, propre, et au centre du plateau nu, une feuille unique — l’état des lieux de la citadelle, exact au clou près, colonnes équilibrées, signé d’une main que vous connaissez depuis les années de tutelle. Hadrek Vunt rend les clefs en créancier. Le message n’a pas besoin de mots : tout est compté. Tout se paiera.",
+    "Le premier convoi arrive dix jours plus tard, de nuit, comme prévu au décret. Des transports gris sans immatriculation, et sur les rampes, par centaines, des hommes en tenue d’auxiliaires — vos couleurs, votre loup d’argent frappé à l’épaule. Ils débarquent sans un mot, en colonnes parfaites, et gagnent les casernes comme s’ils avaient grandi dedans. Akira les regarde marcher, longtemps. Puis il dit, très bas, ce que tout le monde pense : « Les auxiliaires ne marchent pas comme ça. »"
+   ],
+   "public": {
+    "type": "Prologue & Tableau II — le fief-caserne",
+    "proprio": "Fief impérial direct · gérance Maison Nagara — hub de la première partie",
+    "decor": "La citadelle noire aux salles trop grandes — des hangars dimensionnés pour des légions — le bureau propre de Vunt — l’encre qui engage. Prologue : Fenring y remet le décret (fief impérial, rang de Maison majeure, pavillon au CHOM) et la mission — « Les Atréides sont morts. Ils ne le savent pas encore. Vous, si. »",
+    "enjeu": "Faire de Carthag un fief au lieu d’un décor."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "Faire de Carthag un fief au lieu d’un décor. Jet étendu : Rhétorique + Justice (le CHOM en principal) ou Discipline + Devoir (tenir la ville), difficulté 2, seuil ≈ 5. L’eau, les fosses, le pavillon aux registres — exister en principal pour la première fois de l’histoire de la Maison.",
+     "Horloge : chaque manifeste signé : « La Commande de Fenring » +1. L’échec du jet étendu ne bloque rien — la Commande avance quand même : le piège ne dépend pas de vos succès."
+    ]
+   },
+   "agentsIntro": "C’est le Tableau de la signature. Tout l’acte tient dans le geste d’une main qui appose un sceau en sachant ce qu’elle scelle. Jouez-le lentement. Et proposez froidement, sans commentaire : chaque manifeste signé rapporte +1 jeton immédiat. L’épice de la trahison paie comptant — c’est le seul acte de la campagne où la corruption est un mécanisme.",
+   "scenes": [
+    {
+     "titre": "L’état des lieux",
+     "texte": "Arpenter la ville : les fosses aux parois griffées, les salles d’interrogatoire lessivées à l’acide, les casernes qui n’ont pas l’air abandonnées — elles ont l’air d’attendre. Laissez les joueurs mesurer eux-mêmes ce que la capacité des hangars veut dire."
+    },
+    {
+     "titre": "La signature",
+     "texte": "Les manifestes de Fenring arrivent par le canal du CHOM : quotas d’eau et de vivres pour des « auxiliaires » qui n’existent sur aucun registre impérial, rotations de transit, certificats de pavillon. Un sceau après l’autre. Le refus formel est possible — jouez-le si la table l’ose : Fenring ne menace pas, il recompte à voix haute (le Dépôt, le fief, les vies), et le décret tient toujours sur la table. Le consentement extorqué reste un consentement : c’est précisément ce qui rendra la Nuit insupportable. Ils ont signé."
+    },
+    {
+     "titre": "Les auxiliaires",
+     "texte": "Un « auxiliaire » blessé au déchargement passe entre les mains d’Akira. Cicatrices de brûlure rituelles, musculature d’un autre monde, discipline de fer jusque dans la douleur — un médecin Suk sait lire un corps, et ce corps dit Salusa Secundus. L’homme ne parle pas. Son capitaine vient le chercher, remercie avec une exactitude de métronome, et emporte le blessé comme on récupère un outil."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "Négocier en principal",
+     "texte": "Rhétorique + Justice (Jiro), Difficulté 3 : le CHOM teste le pavillon neuf — les encres du Comptoir sont vieilles et le font sentir.",
+     "pj": [
+      "jiro"
+     ],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Lire les hommes",
+     "texte": "Foi + Vérité (Akira) ou Analyse + Vérité (Natalia), Difficulté 2 : ce que raconte le corps d’un auxiliaire qui n’en est pas un.",
+     "pj": [
+      "natalia",
+      "akira"
+     ],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Tenir la plume",
+     "texte": "Discipline + Devoir, Difficulté 2 : signer d’une main qui ne tremble pas. L’échec ne bloque rien — il se voit. Et Dral voit tout.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "L’erreur d’encre",
+     "texte": "Un 20 sur un jet de ce Tableau : un manifeste revient avec un défaut — traçable jusqu’à la Maison, jamais jusqu’à l’Empire ; le montage est ainsi fait. Rachat 1 jeton (Dissiper) : Natalia le rattrape avant l’archivage — et comprend, en le corrigeant, dans quel sens la couture est cousue."
+    }
+   ],
+   "couches": [
+    "Un fief impérial en gérance Nagara : l’univers y voit un contrepoids à la nouvelle puissance atréides.",
+    "La ville est dimensionnée pour loger des légions, et les « auxiliaires » ne relèvent d’aucun registre impérial — que des registres de la Maison. Le fief est le dispositif : Carthag n’a pas été vidée par le départ des Harkonnen, elle a été vidée pour recevoir l’invasion.",
+    "Au budget de transit figure un transport « retour » de plus que nécessaire, sans date. Les guetteurs fremen, eux, comptent depuis le premier convoi — et dans les écritures du CHOM local, un greffier aux deux encres double chaque manifeste pour un maître que tout le monde croit mort."
+   ],
+   "pnj": [
+    "fenring",
+    "dral",
+    "bruegh3"
+   ],
+   "recompense": "Atout Pavillon au CHOM (niveau 1) · +1 jeton · chaque manifeste signé : +1 jeton immédiat et « La Commande de Fenring » +1.",
+   "liens": "la signature nourrit la Nuit (V) — Dral reviendra sur le quai · le greffier aux deux encres reparaîtra au Seuil (VI), dans les sacoches d’un mort",
+   "issuesAtlas": [
+    [
+     "win",
+     "La ville tourne",
+     "Le CHOM observe. En réussite majeure : Atout « Pavillon au CHOM » (niveau 1) · +1 jeton."
+    ],
+    [
+     "fail",
+     "Un quota manque",
+     "Un facteur s’agace — et « La Commande de Fenring » avance quand même."
+    ],
+    [
+     "force",
+     "Le refus formel",
+     "Fenring recompte à voix haute. Le décret tient toujours sur la table. La Commande avance : le piège n’attend pas la permission."
+    ]
+   ],
+   "fx": {
+    "mineure": [],
+    "majeure": [
+     [
+      "atout",
+      "Pavillon au CHOM",
+      1
+     ],
+     [
+      "res",
+      1
+     ]
+    ],
+    "echec": [
+     [
+      "horl",
+      "commande",
+      1
+     ]
+    ]
+   },
+   "ambiance": "Empty Castle",
+   "gestes": [
+    {
+     "id": "manifeste",
+     "nom": "Un manifeste signé (+1 jeton, l’épice de la trahison)",
+     "ops": [
+      [
+       "res",
+       1
+      ],
+      [
+       "horl",
+       "commande",
+       1
+      ]
+     ],
+     "repete": true
+    },
+    {
+     "id": "refus",
+     "nom": "Refus formel : Fenring recompte, la Commande avance quand même",
+     "ops": [
+      [
+       "horl",
+       "commande",
+       1
+      ]
+     ],
+     "repete": true
+    }
+   ]
+  },
+  {
+   "id": "veine",
+   "num": "III",
+   "nom": "La Veine du Sud",
+   "motscles": "l’aube ocre sur le chantier — la moissonneuse-usine et son carryall — le signe du ver — deux bannières côte à côte",
+   "type": "Tableau III — l’épice et le ver",
+   "proprio": "Concession Nagara sous règles atréides — deux bannières côte à côte",
+   "x": 33,
+   "y": 52,
+   "cache": false,
+   "etatInitial": "allie",
+   "image": "img/tableaux3/veine.webp",
+   "images": null,
+   "lire": [
+    "L’aube sur la veine du sud a une couleur qui n’existe nulle part ailleurs : l’ocre y vire au sang dilué, et l’air sent la cannelle avant même que la moissonneuse morde. Vous connaissez ce chantier — vous l’avez arraché aux équipes fantômes du Baron, du temps de la tutelle, sillon par sillon. Il tourne aujourd’hui sous deux bannières plantées côte à côte dans le sable tassé : le faucon rouge du nouveau suzerain d’Arrakis, et votre loup d’argent, fief impérial oblige. Elles claquent au même vent. Elles n’iront pas au même endroit.",
+    "Les règles ont changé avec le maître. Quotas honnêtes, primes aux équipages, l’eau des hommes comptée avant le tonnage — les vétérans du sable n’y croyaient pas, puis les premières payes sont tombées, et maintenant ils ont ce proverbe neuf qui court les baraquements : le nouveau duc compte les hommes. Ils le disent en riant à moitié, comme on teste une passerelle du bout du pied.",
+    "L’épice, elle, n’a pas changé. Elle se récolte comme on vole un dieu : vite, et en s’excusant. Le guetteur au sommet du crawler ne quitte pas le sable des yeux. Le carryall tourne haut, patient comme un vautour de bonne famille. Et chaque soir, dans le bureau de piste, la Maison rédige son rapport de moisson — tonnages, rotations, couvertures de détecteurs, météo du Bouclier — en double exemplaire. Le premier part au CHOM. Vous savez où finit le second."
+   ],
+   "public": {
+    "type": "Tableau III — l’épice et le ver",
+    "proprio": "Concession Nagara sous règles atréides — deux bannières côte à côte",
+    "decor": "L’aube ocre sur le chantier — la moissonneuse-usine et son carryall — le signe du ver — deux bannières côte à côte.",
+    "enjeu": "Opération d’épiçage."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "Opération d’épiçage. Jet étendu : Mobilité + Devoir, difficulté 2, seuil ≈ 6. Chaque réussite rapporte +1 jeton et avance « La Commande de Fenring » +1, car les rapports partent en double. Bien épicer, c’est bien renseigner. Dites-le après le premier palier, pas avant.",
+     "Horloge : sauver les hommes proprement (voir Scènes) : « La Confiance du Duc » +1. L’échec du quota : tension avec le CHOM, et Carthag doit puiser dans ses réserves."
+    ]
+   },
+   "agentsIntro": "C’est le Tableau où l’acte devient chair : le duc qu’ils condamnent leur sauve des hommes. Gurney survivra à tout, c’est son métier (X).",
+   "scenes": [
+    {
+     "titre": "Le signe du ver",
+     "texte": "Inspection ducale sur le chantier — Leto en personne, le jour où le crawler cale et où le sable se met à respirer. Le carryall a un incident de treuil ; les minutes deviennent des secondes. Leto donne l’ordre sans une hésitation : les hommes d’abord, la cargaison au ver. Les agents sont au cœur de la manœuvre. Quand le ver referme sa gueule sur une fortune, le Duc dit seulement : « J’ai perdu une cargaison. Pas des hommes. » Et il regarde la Maison Nagara comme on regarde des voisins dont on espère qu’ils comprennent. Ils comprennent. C’est bien le problème."
+    },
+    {
+     "titre": "Gurney et la chanson",
+     "texte": "Le maître de guerre inspecte le chantier avec un baliset en bandoulière et une ballade toute prête — une histoire de loups qui gardaient des moutons pour le compte du boucher. Il chante faux exprès, et il écoute juste. C’est l’occasion de gagner le chien de guerre — ou de confirmer tout ce qu’il pense."
+    },
+    {
+     "titre": "Le rapport",
+     "texte": "Chaque soir, la même page blanche : le rapport de moisson qui est un rapport d’invasion. Falsifier — brouiller une rotation, omettre une couverture de détecteur — c’est « L’Œil de Fenring » +1. Ne pas falsifier, c’est « La Commande » +1. Il n’y a pas de troisième colonne. Posez la page sur la table à chaque fin de séance de ce Tableau : que la main choisisse."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "Tenir le chantier",
+     "texte": "Mobilité + Devoir, Difficulté 2.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Sauver les hommes",
+     "texte": "Combat + Devoir ou Mobilité + Justice, Difficulté 3 : le sable rend tout plus lourd, et le compte se fait en souffles.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "La ballade de Gurney",
+     "texte": "Rhétorique + Vérité, Difficulté 3 : il écoute ce qu’on ne dit pas ; mentir en musique coûte 1 jeton de plus.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "Le ver plus tôt",
+     "texte": "Un 20 sur un jet de ce Tableau : le compteur du guetteur mentait d’une minute — le sable s’ouvre trop près. Rachat 1 jeton (Encaisser) : le carryall de la Maison arrive au fil du sable, treuil hurlant, et la veine du sud gagne une légende de plus."
+    }
+   ],
+   "couches": [
+    "La Concession tourne sous règles atréides : quotas honnêtes, primes, l’eau comptée. Du jamais vu.",
+    "Chaque rapport de moisson est un rapport d’invasion : rotations, détecteurs, météo du Bouclier — Fenring lit la défense de Leto dans la comptabilité de la Maison. Le trait Maîtres épiciers est devenu l’instrument de la trahison.",
+    "Les équipes fantômes de la veine (Acte II) ont cessé de moissonner : les Fremen savent que quelque chose vient. Ils regardent qui nourrit quoi — et le compte qu’ils tiennent sur Carthag n’a pas de colonne pour les excuses."
+   ],
+   "pnj": [
+    "gurney"
+   ],
+   "recompense": "+1 jeton par palier de récolte · Atout Chantier réglé (niveau 1) · si les hommes sont sauvés proprement : « La Confiance du Duc » +1 et Trait Le duc compte les hommes — les équipages arrakeens se souviendront, et le désert aussi.",
+   "liens": "le rapport nourrit la Nuit (V) · la veine reverra la Maison au Tableau VIII — de l’autre côté du fusil",
+   "issuesAtlas": [
+    [
+     "win",
+     "Les hommes d’abord",
+     "Sauvés proprement : « La Confiance du Duc » +1 — et le Trait Le duc compte les hommes s’inscrit à la Maison."
+    ],
+    [
+     "fail",
+     "Le quota manque",
+     "Tension avec le CHOM ; Carthag puise dans ses réserves — et la Commande avance quand même."
+    ]
+   ],
+   "fx": {
+    "mineure": [],
+    "majeure": [
+     [
+      "atout",
+      "Chantier réglé",
+      1
+     ]
+    ],
+    "echec": [
+     [
+      "menace",
+      1
+     ]
+    ]
+   },
+   "ambiance": "Desert Winds",
+   "gestes": [
+    {
+     "id": "palier",
+     "nom": "Un palier de récolte (rapport transmis en double)",
+     "ops": [
+      [
+       "res",
+       1
+      ],
+      [
+       "horl",
+       "commande",
+       1
+      ]
+     ],
+     "repete": true
+    },
+    {
+     "id": "hommes",
+     "nom": "Les hommes sauvés proprement",
+     "ops": [
+      [
+       "horl",
+       "confiance",
+       1
+      ],
+      [
+       "trait",
+       "duc"
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "falsifie",
+     "nom": "Un rapport falsifié pour protéger les Atréides",
+     "ops": [
+      [
+       "horl",
+       "oeil",
+       1
+      ]
+     ],
+     "repete": true
+    }
+   ]
+  },
+  {
+   "id": "banquet",
+   "num": "IV",
+   "nom": "Le Banquet d’Arrakeen",
+   "motscles": "la Grande Salle de la Résidence — vos anciens murs — l’eau qu’on jette aux dalles — un traqueur mort quelques jours plus tôt — le Mentat aux lèvres tachées",
+   "type": "Tableau IV — la table des condamnés",
+   "proprio": "La Résidence d’Arrakeen — vos anciens murs, maison ducale",
+   "x": 71,
+   "y": 24.5,
+   "cache": false,
+   "etatInitial": "neutre",
+   "image": "img/tableaux3/banquet.webp",
+   "images": null,
+   "lire": [
+    "On vous reçoit dans vos anciens murs. La Grande Salle de la Résidence n’a pas changé — vous y avez donné des fêtes, du temps de la tutelle harkonnenne, quand ce palais était votre cage de verre — mais tout le reste a changé de main, et la maison le sait : la Shadout Neva n’est plus là — repartie au désert, disent les cuisines, avec l’eau de votre mère —, les serviteurs sont de Caladan, et aux portes se tiennent des hommes qui vous regardent comme des équations. Le chasseur-traqueur est mort il y a neuf jours, à un étage d’ici, à un souffle du fils du Duc. La maison ducale dîne quand même. C’est une déclaration.",
+    "Le protocole de l’eau vous cueille à l’entrée : les flacons qu’on n’achève pas, les serviettes trempées jetées aux dalles, les mendiants massés dehors pour presser le sol des seuils. Le Duc rompt l’usage d’une phrase — chaque flacon entamé ira aux porteurs d’eau — et la table encaisse le scandale avec des sourires de coutellerie. Autour de vous : le banquier de la Guilde et sa nièce trop attentive, Lingar Bewt qui possède l’eau et le fait peser, des fabricants de distilles, un capitaine de la maison ducale — et un homme sec en uniforme sans grade, les yeux tout bleus, qu’on présente comme le planétologiste impérial et que toute la table appelle, à voix plus basse, Liet.",
+    "Et il y a Thufir Hawat. Il ne dîne pas : il additionne. Trois générations d’Atréides dans les épaules, les lèvres tachées de safané, et un regard qui se pose sur la Maison Nagara comme un poids qu’on ajuste sur une balance. Quand le Duc lève son verre — « aux voisins », dit-il simplement, et il vous regarde en le disant —, vous buvez à la santé d’un mort, sous les yeux d’un homme dont le métier est de lire les gorges qui se serrent."
+   ],
+   "public": {
+    "type": "Tableau IV — la table des condamnés",
+    "proprio": "La Résidence d’Arrakeen — vos anciens murs, maison ducale",
+    "decor": "La Grande Salle de la Résidence — vos anciens murs — l’eau qu’on jette aux dalles — un traqueur mort quelques jours plus tôt — le Mentat aux lèvres tachées. Autour de la table : le banquier de la Guilde et sa nièce trop attentive, Lingar Bewt, des fabricants de distilles, Dame Jessica en fin de table — et l’homme sec aux yeux tout bleus qu’on appelle, à voix plus basse, Liet.",
+    "enjeu": "Traverser l’examen."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "Traverser l’examen. Jet étendu : Rhétorique + Vérité, difficulté 3, seuil ≈ 5. Un Mentat qui doute, une Dame qui entend, une table qui jauge — sans mentir de façon détectable, ce qui n’est pas la même chose que sans mentir.",
+     "Horloge : si « Le Regard du Mentat » se remplit : assignation à résidence des agents présents à Arrakeen — à purger avant la Nuit, coûte que coûte."
+    ]
+   },
+   "agentsIntro": "C’est le Tableau de l’examen — et de l’ironie la plus cruelle de l’acte : plus la Maison se disculpe, mieux le piège travaille. Hawat reviendra — ailleurs, brisé, hors champ : ne le montrez plus après ce Tableau.",
+   "scenes": [
+    {
+     "titre": "L’ombre du traqueur",
+     "texte": "Les preuves ont précédé le dîner : un lot de servomoteurs du traqueur porte un numéro logistique passé par les quais de Carthag. C’est vrai — tout passe par leurs quais, c’est même le principe — et c’est planté : le réseau résiduel harkonnen a choisi ce vrai-là avec soin. Se défendre sans pouvoir dire pourquoi la preuve ne prouve rien : voilà l’exercice."
+    },
+    {
+     "titre": "Mentat contre Mentat",
+     "texte": "Hawat reçoit Natalia — et Shizu, par politesse — dans un salon attenant, entre deux services. Pas un interrogatoire : une addition à voix haute, courtoise et terrifiante. Jouez-le comme un duel aux formes du Mélange : tâche contestée, Analyse + Vérité contre le vieux maître, « premier aveu » à 3 succès. Chaque colonne que Natalia ferme honnêtement en ouvre une autre, ailleurs, plus près du Duc. Ni elle ni lui ne le savent encore."
+    },
+    {
+     "titre": "La table",
+     "texte": "Bewt provoque, la nièce du banquier écoute trop bien, Kynes pèse chaque maître à l’aune d’une mesure que lui seul connaît — et Dame Jessica, en fin de table, sonde par petites touches, à la façon des Sœurs. Alice reconnaît chaque outil. Le toast vient au dessert. Consigne : après « aux voisins », comptez trois secondes de silence dans votre tête, puis passez à autre chose. C’est la scène de l’acte."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "Répondre du lot",
+     "texte": "Analyse + Vérité (Natalia), Difficulté 3 : démonter la preuve sans montrer ce qu’on sait des quais.",
+     "pj": [
+      "natalia"
+     ],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Tenir sous la Dame",
+     "texte": "Discipline + Vérité, Difficulté 3 ; Alice peut couvrir un agent par les façons des Sœurs — une fois.",
+     "pj": [
+      "alice"
+     ],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "La table",
+     "texte": "Rhétorique + Devoir, Difficulté 2 ; chaque échec : « Le Regard du Mentat » +1.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "Le demi-mensonge entendu",
+     "texte": "Un 20 sur un jet de ce Tableau : Dame Jessica tourne la tête — elle a entendu, pas le contenu, la fêlure. Rachat 1 jeton (Dissiper) : Alice croise son regard et pose, dans la grammaire des Sœurs, le signe qui dit on ne ment pas, on protège. C’est vrai. C’est même atroce."
+    }
+   ],
+   "couches": [
+    "Un dîner de voisinage sous tension : l’attentat est dans toutes les têtes, la maison ducale à cran.",
+    "Les preuves contre la Maison viennent du réseau résiduel harkonnen — la même main qui a fait planter un billet accusant Dame Jessica. Hawat chasse deux leurres à la fois : c’est une stratégie, pas une coïncidence.",
+    "L’ironie qui tue : chaque colonne que la Maison ferme honnêtement pousse Hawat à chercher ailleurs — et « ailleurs », c’est plus près du Duc, et jamais assez près du docteur. L’innocence des Nagara travaille pour le piège. Ne l’expliquez jamais : laissez les joueurs le comprendre, une séance trop tard."
+   ],
+   "pnj": [
+    "hawat",
+    "kynes"
+   ],
+   "recompense": "« Le Regard du Mentat » −1 (si la table tient) · Atout Crédit de table (niveau 1) · le fil Kynes — une estime qui pèsera dans le sable.",
+   "liens": "les preuves plantées se consumeront avec leurs auteurs à la Nuit (V) · l’estime de Kynes précède la Maison au Seuil (VI) · cette salle reverra la Maison au Tableau X — l’Histoire s’y installera sans demander la place",
+   "issuesAtlas": [
+    [
+     "win",
+     "La table est tenue",
+     "« Le Regard du Mentat » −1 · Atout « Crédit de table » (niveau 1 — brûlable au Tableau X : un témoin se souviendra que la Maison a bien tenu)."
+    ],
+    [
+     "fail",
+     "Le dossier s’ouvre",
+     "« Le Regard du Mentat » +1 — et une invitation à « poursuivre la conversation » dans un bureau sans fenêtres."
+    ]
+   ],
+   "fx": {
+    "mineure": [],
+    "majeure": [
+     [
+      "horl",
+      "mentat",
+      -1
+     ],
+     [
+      "atout",
+      "Crédit de table",
+      1
+     ]
+    ],
+    "echec": [
+     [
+      "horl",
+      "mentat",
+      1
+     ]
+    ]
+   },
+   "ambiance": "Medieval Banquet",
+   "gestes": [
+    {
+     "id": "avertir",
+     "nom": "Une tentative d’avertir les Atréides",
+     "ops": [
+      [
+       "horl",
+       "oeil",
+       1
+      ]
+     ],
+     "repete": true
+    }
+   ]
+  },
+  {
+   "id": "nuit",
+   "num": "V",
+   "nom": "La Nuit",
+   "motscles": "Tableau pivot : il se déclenche quand « La Commande de Fenring » est pleine — les hangars se vident au crépuscule — Arrakeen brûle — un mort passe votre porte",
+   "type": "Tableau V — le pivot : Arrakeen brûle, Carthag tombe",
+   "proprio": "Carthag → le Bouclier — la fuite",
+   "x": 46.5,
+   "y": 35.5,
+   "cache": true,
+   "etatInitial": "neutre",
+   "image": "img/tableaux3/nuit.webp",
+   "images": null,
+   "lire": [
+    "Cela commence par un silence : les hangars. Depuis des semaines, vous viviez avec leur rumeur — les pas en colonnes, les rations, le fret. Ce soir, les quais sont vides et le silence a un poids de chose accomplie. Les transports montent au crépuscule, lourds, réguliers, cap au nord — et sur leurs flancs, dans la dernière lumière, le loup d’argent de votre Maison. Vous le saviez. Vous l’aviez signé. Et quelque chose en vous refusait encore de le voir.",
+    "Vers minuit, l’horizon nord prend feu. Pas une lueur : un incendie de ciel, qui teinte le dessous des nuages de poussière comme une plaie qu’on rouvre. Arrakeen. Les communications meurent une à une — le CHOM d’abord, puis les relais de la Guilde, puis tout — et dans ce silence-là, sur les remparts de la citadelle que l’Empereur vous a donnée, vous regardez brûler la ville où un homme droit vous a serré la main. Ce que l’univers verra demain, vous le voyez ce soir : le loup a tué le faucon. Votre nom est en train de devenir le plus haï de l’Imperium, et il monte vers les étoiles peint sur des transports que vous avez ravitaillés.",
+    "Puis on frappe à une porte de service. Trois coups, un, puis deux. Le domestique qui ouvre recule comme devant un revenant — c’en est un. Le sable a mangé son visage, ses mains sont des mains de Fremen, ses vêtements sentent l’épice et la pierre froide ; mais vous connaissez ces yeux. Vous les portez. Le Comte Nagara, votre père, mort depuis des années, se tient sur votre seuil, vivant, et dit : « Pas le temps. Ils viennent vous tuer aussi. »",
+    "Il jette sur la table une liasse serrée dans une toile huilée : des doubles de vos propres manifestes — chaque sceau, chaque rotation, chaque quota, copiés d’une encre plus pâle — et, dessus, un ordre de transport que vous n’avez jamais signé. Un « retour » de plus. Daté de cette nuit. Destination : Carthag. Chargement : néant. « On ne brûle pas les témoins, dit votre père. On brûle la couture. Vous êtes la couture. » Dehors, très haut, les premiers points noirs descendent du nord."
+   ],
+   "public": {
+    "type": "Tableau V — le pivot : Arrakeen brûle, Carthag tombe",
+    "proprio": "Carthag → le Bouclier — la fuite",
+    "decor": "Le Comte jette sur la table les doubles des manifestes, et dessus, un ordre de transport jamais signé. Un « retour » de plus. Daté de cette nuit. Chargement : néant. « On ne brûle pas les témoins. On brûle la couture. Vous êtes la couture. »",
+    "enjeu": "L’évacuation de la Maisonnée."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "L’évacuation de la Maisonnée. Jet étendu : Mobilité + Devoir, difficulté 3, seuil ≈ 5. Sortir de Carthag ce qui peut l’être : les gens d’abord. ⚠ L’EFFONDREMENT (règle du Tableau) : à partir de maintenant, la réserve ne se reconstitue plus. Chaque jeton dépensé est dépensé. Ne l’annoncez pas : laissez les joueurs le découvrir en cherchant leurs jetons. Utilisez le bouton « Effondrement » du panneau Maison quand la fuite s’achève : la réserve tombe à zéro pour le Seuil.",
+     "Horloge : aucune. Les horloges de la première partie meurent cette nuit avec le reste.",
+     "Sortir de Carthag ce qui peut l’être : les gens d’abord. À partir de maintenant, la réserve ne se reconstitue plus. Ne l’annoncez pas : laissez les joueurs le découvrir en cherchant leurs jetons. Les horloges de la première partie meurent cette nuit, sauf « L’Œil de Fenring »."
+    ]
+   },
+   "agentsIntro": "La Nuit et le Seuil (VI) se jouent d’un souffle si la séance le permet. Pas de pause ici. La première partie s’achève : la ville est morte, le nom est maudit, le père est vivant — pour quelques heures encore.",
+   "scenes": [
+    {
+     "titre": "Le retour du mort",
+     "texte": "Vingt ans de silence soldés en apnée, une phrase par couloir. Ne posez pas la scène — jouez-la en fuyant. Les vraies réponses attendront Bakka. Cette nuit, il n’y a que la course."
+    },
+    {
+     "titre": "Ce qu’on emporte",
+     "texte": "Soixante secondes, chrono réel, un choix par agent, à voix haute : le sceau comtal ou les hommes ? les dossiers ou l’eau ? Notez la liste — elle roulera un jour vers les fosses, avec des noms écrits sur les caisses (VIII)."
+    },
+    {
+     "titre": "Dral sur le quai",
+     "texte": "Le capitaine attend près du dernier transport. Pas pour tuer — pour vérifier : sa consigne écrite s’arrête aux convois. C’est la seule nuit où la serrure à une seule clef joue pour la Maison."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "La course aux couloirs",
+     "texte": "Mobilité + Discipline, Difficulté 2 puis 3 : la citadelle se referme secteur par secteur.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Le quai",
+     "texte": "Discipline + Domination (Shizu, Difficulté 4 : Dral est conditionné, et l’échec est un duel) ou Combat + Justice (Zafir, Garde 6, pas de bouclier — le bruit tuerait tout le monde).",
+     "pj": [
+      "shizu",
+      "zafir"
+     ],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Sortir du Bouclier",
+     "texte": "Mobilité + Devoir, Difficulté 3 : des ornithoptères impériaux quadrillent, et le désert commence où finit leur patience.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "Le transport de trop",
+     "texte": "Un 20 sur un jet de ce Tableau : l’ordre sans date reçoit sa date — maintenant. Les nettoyeurs sont dans la citadelle. Rachat 1 jeton (Encaisser — c’est peut-être le dernier) : le Comte connaît un conduit d’eau mort sous la ville. Le désert avale les siens."
+    }
+   ],
+   "couches": [
+    "Arrakeen tombe cette nuit ; demain, l’univers dira que le loup a tué le faucon — puis on dira « les Harkonnen sont revenus », et les deux récits vivront ensemble, le second couvrant le premier.",
+    "Les nettoyeurs ont ordre d’effacer tout ce qui porte, signe ou archive le nom Nagara — bâtiments compris. L’effacement n’est pas une vengeance : c’est de la comptabilité.",
+    "Le Comte est venu par les conduits que les guetteurs comptent — et le sietch Bakka n’a pas approuvé sa remontée au nord. Pour obtenir les guides, il a engagé son eau. Son eau. Retenez le mot : le Seuil le rendra."
+   ],
+   "pnj": [
+    "comte"
+   ],
+   "recompense": "La vie · la preuve du Comte — les doubles des manifestes et l’ordre d’effacement (Atout Les Manifestes, niveau 2 : il s’écrira vraiment au Tableau X) · rien d’autre. La réserve fond, et ne remonte plus.",
+   "liens": "tout converge au Seuil (VI)",
+   "issuesAtlas": [
+    [
+     "win",
+     "La Maisonnée passe",
+     "Les gens d’abord — la fuite tient jusqu’au désert."
+    ],
+    [
+     "fail",
+     "Des gens qu’on laisse",
+     "Nommez-les. Pas des chiffres : des noms que la table connaît depuis deux actes."
+    ]
+   ],
+   "fx": {
+    "passe": [
+     [
+      "atout",
+      "Les Manifestes (doubles et ordre d’effacement)",
+      2
+     ],
+     [
+      "flag",
+      "effondrement",
+      true
+     ]
+    ],
+    "laisse": [
+     [
+      "atout",
+      "Les Manifestes (doubles et ordre d’effacement)",
+      2
+     ],
+     [
+      "flag",
+      "effondrement",
+      true
+     ],
+     [
+      "menace",
+      1
+     ]
+    ]
+   },
+   "ambiance": "City Siege",
+   "gestes": [],
+   "fxLabels": {
+    "passe": "La Maisonnée passe",
+    "laisse": "Des gens qu’on laisse"
+   },
+   "fxTexte": {
+    "passe": "Les gens d’abord : la Maisonnée sort de Carthag. La réserve ne se reconstitue plus.",
+    "laisse": "Nommez ceux qu’on laisse : des noms que la table connaît depuis deux actes. Leurs caisses rouleront au Tableau VIII."
+   },
+   "declencheHorl": "commande",
+   "declenche": "Il se déclenche quand « La Commande de Fenring » est pleine."
+  },
+  {
+   "id": "seuil",
+   "num": "VI",
+   "nom": "Le Seuil",
+   "motscles": "le désert profond au sud de la Muraille — la tempête mère — une porte que le sable garde — l’eau donnée",
+   "type": "Tableau VI — la marche, la tempête, l’eau donnée",
+   "proprio": "Le désert profond au sud de la Muraille",
+   "x": 46,
+   "y": 62,
+   "cache": true,
+   "etatInitial": "neutre",
+   "image": "img/tableaux3/seuil.webp",
+   "images": [
+    "img/tableaux3/seuil.webp",
+    "img/tableaux3/porte-bakka.webp"
+   ],
+   "lire": [
+    "Le désert commence où finissent les poursuites. Derrière vous, très haut, des points noirs quadrillent encore — les ornithoptères impériaux ne renoncent pas, ils économisent. Devant, barrant tout le sud, un mur brun monte du sol au ciel : la tempête mère, celle dont les vents portent le sable assez vite pour dénuder un os. Votre père la regarde comme on regarde une vieille connaissance. « On entre dedans, dit-il. Eux non. »",
+    "L’ornithoptère de la Maison boit ses dernières heures de vol au ras des dunes, puis votre père le fait poser dans un creux de roche et l’abandonne au sable sans un regard — une machine, ici, est un mensonge qui finit toujours par se dire. Après, on marche. Il vous apprend en marchant, une consigne à la fois, jamais deux : le pas sans rythme, l’eau qu’on ne boit pas quand on a soif mais quand il le dit, le silence qui n’est pas une politesse mais une armure. Le vent se lève par gifles. Le monde rétrécit à la corde qui vous relie.",
+    "Des heures ou des jours — la tempête mange aussi le temps. Et puis des silhouettes sont là, dans le hurlement ocre, comme si le sable en accouchait : des guides aux yeux tout bleus, qui échangent avec votre père des gestes plutôt que des mots, et vous encordent sans vous demander votre avis. La Muraille surgit du néant, noire, striée de vent. Une faille s’ouvre où il n’y avait rien. Vous êtes arrivés — et c’est là, à la porte, que votre père tombe à genoux.",
+    "◈",
+    "Il tousse, une fois, et sa main revient rouge. Depuis Carthag. La fléchette maula prise sur le quai, cachée sous le manteau pendant toute la marche — un mort sait se taire aussi. Akira est déjà à genoux près de lui, les mains ouvertes, tout son art au bout des doigts, et votre père l’arrête d’un mot : « Akira. Non. Pas cette eau-là. »",
+    "À la porte de Bakka, on l’a reconnu. Les guides ont baissé leurs capuches ; quelqu’un, dans l’ombre de la faille, a prononcé un nom qui n’est pas le sien — l’Homme du Nord — avec quelque chose qui, chez un Fremen, ressemble à du chagrin. Mais derrière lui il y a vous : les enfants du nom maudit, la Maison dont la ville a nourri les transports que le sietch a comptés, le loup peint sur les tueurs d’Arrakeen. Bakka doit tout à votre père. Bakka ne vous doit rien. Et votre père le sait mieux que personne : c’est pour cela qu’il a attendu la porte pour mourir.",
+    "Il se redresse contre la roche, face au naïb descendu jusqu’au seuil, et il dit les mots dans leur langue, lentement, pour que nul ne puisse prétendre avoir mal entendu. Puis il les redit pour vous : « Mon eau répond de la leur. » Le vent tombe d’un coup, comme souffle une lampe. Votre père vous regarde tous, un par un — l’inventaire, une dernière fois — et ce qu’il n’a pas eu le temps d’être tient tout entier dans ce regard. Il meurt à l’aube, pendant que la tempête meurt avec lui.",
+    "On lui prend son eau selon les formes. Trente-trois litres, sept dracmes et quelques gouttes que le compte ignore. Le naïb dit les mots ; le bassin reçoit. Vous entrez à Bakka pauvres de tout — sauf d’une caution que nul ne peut plus retirer : l’eau du père dort dans le bassin, et le bassin répond de vous."
+   ],
+   "public": {
+    "type": "Tableau VI — la marche, la tempête, l’eau donnée",
+    "proprio": "Le désert profond au sud de la Muraille",
+    "decor": "Le désert profond au sud de la Muraille — la tempête mère qui monte — une porte que le sable garde — l’eau donnée. Aucun jet dans la scène de la mort. Baissez la voix. Lisez lentement. Laissez le silence finir les phrases — et ne le remplissez pas : c’est le leur.",
+    "enjeu": "La tempête."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "La tempête. Jet étendu : Discipline + Foi, difficulté 3, seuil ≈ 4. La colonne tient jusqu’à la porte — ou le désert prend : du matériel, des vivres, un porteur. Jamais la preuve : elle est cousue sur le Comte, et le Comte ne tombe pas avant la porte. C’est le Tableau où l’on apprend ce que veut dire zéro.",
+     "Horloge : aucune. Il n’y a plus que la marche.",
+     "Discipline + Foi (la tempête), difficulté 3, seuil ≈ 4. La réserve est à zéro : aucun jeton, aucune amorce, aucun rachat. Dites-le quand ils cherchent leurs jetons. Aucun jet dans la scène de la mort : baissez la voix, lisez lentement."
+    ]
+   },
+   "agentsIntro": "Tout ce qui suit pousse d’ici. Pas de fiche nouvelle à ce Tableau : le Seuil appartient au Comte. Le naïb attend le Tableau VII — un mort vient d’engager sa parole, il ne parlera pas par-dessus.",
+   "scenes": [
+    {
+     "titre": "L’ornithoptère sacrifié",
+     "texte": "L’abandon de la machine est un petit deuil avant le grand : la dernière chose de la Maison qui vole. Une image, pas une scène — ne vous y attardez pas."
+    },
+    {
+     "titre": "La marche",
+     "texte": "Le Comte enseigne comme il a vécu : une consigne, pas deux. Faites jouer l’apprentissage — le pas, l’eau, le silence — et utilisez son Talent sans compter : chaque échec qu’il rattrape lui coûte visiblement. Les joueurs doivent le voir s’éteindre sans comprendre encore pourquoi."
+    },
+    {
+     "titre": "Le seuil",
+     "texte": "La reconnaissance, la blessure révélée, l’eau donnée. La fléchette maula prise sur le quai, cachée sous le manteau pendant toute la marche — un mort sait se taire aussi."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "Marcher sans rythme",
+     "texte": "Mobilité + Discipline, Difficulté 2 : l’échec fait du bruit, et le désert écoute.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Porter",
+     "texte": "Combat + Devoir, Difficulté 2 : quelqu’un finira porté ; décidez tard qui.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Tenir la tempête",
+     "texte": "Discipline + Foi, Difficulté 3 : le vent ne se combat pas, il se traverse.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "Le sable prend",
+     "texte": "Un 20 : un fardeau disparaît dans le vent — au choix cruel du MJ : des vivres, de l’eau, un objet emporté à la Nuit. Pas de rachat. Il n’y a plus de jetons."
+    }
+   ],
+   "couches": [
+    "Bakka doit tout au Comte et rien à ses enfants ; pire : leur nom couvre le massacre, et leur ville a nourri les transports que le sietch a comptés.",
+    "L’eau donnée n’est pas un péage : c’est une caution. Le mort répond des vivants. Chaque faute des enfants « tirera » sur l’eau du père — et le sietch tient les comptes, littéralement.",
+    "Dans les sacoches du Comte, outre les manifestes : des carnets. Des années de carnets, d’une écriture serrée qui économise le papier comme on économise l’eau. Ils s’ouvriront au Tableau VII — et certaines pages parlent de vous."
+   ],
+   "pnj": [],
+   "recompense": "L’entrée à Bakka · Trait de Maison L’eau du père (invocable 1 jeton : une fois par Tableau, la caution parle — un Fremen accorde ce qu’il allait refuser) · les carnets (VII) · les Manifestes (X).",
+   "liens": "tout ce qui suit pousse d’ici (VII) · la fuite vient de la Nuit (V)",
+   "issuesAtlas": [
+    [
+     "win",
+     "La colonne tient",
+     "Jusqu’à la porte — et la porte s’ouvre sur une caution."
+    ],
+    [
+     "fail",
+     "Le désert prend",
+     "Du matériel, des vivres, un porteur. Jamais la preuve."
+    ]
+   ],
+   "fx": {
+    "tient": [
+     [
+      "resZero"
+     ],
+     [
+      "trait",
+      "eaudupere"
+     ]
+    ],
+    "prend": [
+     [
+      "resZero"
+     ],
+     [
+      "trait",
+      "eaudupere"
+     ]
+    ]
+   },
+   "ambiance": "Sandstorm",
+   "gestes": [],
+   "fxLabels": {
+    "tient": "La colonne tient",
+    "prend": "Le désert prend"
+   },
+   "fxTexte": {
+    "tient": "La colonne tient jusqu’à la porte. Réserve à zéro : aucun jeton, aucune amorce, aucun rachat.",
+    "prend": "Le désert prend du matériel, des vivres, un porteur ; jamais la preuve. Réserve à zéro."
+   }
+  },
+  {
+   "id": "bakka",
+   "num": "VII",
+   "nom": "L’Eau du Père",
+   "motscles": "Tableau des arcs — l’ellipse : deux années comprimées — le Sietch Bakka — les carnets du Comte — un nom monte du désert",
+   "type": "Tableau VII — l’ellipse : la Maison renaît fremen",
+   "proprio": "Hub de la seconde partie · le grand sud",
+   "x": 30,
+   "y": 78,
+   "cache": true,
+   "etatInitial": "neutre",
+   "image": "img/tableaux3/bakka.webp",
+   "images": null,
+   "lire": [
+    "Un sietch ne s’apprend pas : il s’use contre vous jusqu’à ce que vos angles tombent. Les premières semaines, tout vous accuse — vos gestes trop larges, votre eau mal comptée, vos silences mal placés. Personne ne vous fait de reproches ; on vous regarde, et le regard suffit. Vous êtes les enfants de l’Homme du Nord et les héritiers du nom maudit, les deux à la fois, à chaque instant, et Bakka pèse les deux plateaux sans se presser. Le désert a le temps. C’est même sa définition.",
+    "Puis les saisons passent, et les angles tombent. Le pas sans rythme cesse d’être une consigne pour devenir votre pas. L’eau cesse d’être un supplice pour devenir une grammaire. Et le père est partout : son crochet à eau pend près du bassin, à la place d’honneur des outils qui ont servi ; des enfants du sietch portent des prénoms qu’il a choisis ; les vieilles racontent l’année où l’Homme du Nord a détourné la fièvre des citernes. Il a vécu des années dans ces galeries, à un monde de vous — et chaque jour, ici, quelqu’un vous apprend sans le savoir un morceau de l’homme que vous n’avez pas eu.",
+    "C’est pendant la deuxième année que le nom arrive. D’abord une rumeur de razzia dans le nord — des moissonneuses de Rabban brûlées, des patrouilles qui ne rentrent pas. Puis un mot, que les guides rapportent comme on rapporte de l’eau, avec précaution : Muad’Dib. Les vieilles se taisent quand on le prononce, ce qui est leur façon d’en dire long. Vous avez serré la main d’un garçon sur un tarmac, il y a une vie. Le désert est en train d’en faire autre chose."
+   ],
+   "public": {
+    "type": "Tableau VII — l’ellipse : la Maison renaît fremen",
+    "proprio": "Hub de la seconde partie · le grand sud",
+    "decor": "L’ellipse : deux années comprimées — le Sietch Bakka au grand sud — les carnets du Comte — un nom monte du désert. Six scènes-graines, une par agent, à disséminer sur l’ellipse dans l’ordre que la table voudra.",
+    "enjeu": "Phase Maison inversée — la reconstruction fremen."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "Phase Maison inversée — la reconstruction fremen. Plus de fiefs, plus de quotas : des saisons. Une saison = un jet étendu court (difficulté 2, seuil 3) sur un domaine de vie — l’eau, la marche, le travail du sietch. Chaque saison réussie : +1 jeton. Chaque arc accompli : +1 jeton. Tenez le compte au panneau « Renaissance fremen » de la Maison. Une saison peut contenir plusieurs scènes d’arc : l’horloge compte les saisons, pas les scènes — c’est la table qui règle sa hâte.",
+     "Horloge : « Le Nom qui monte » avance à chaque saison, que la Maison réussisse ou non — Muad’Dib n’attend personne. Pleine : l’appel atteint Bakka, et le Tableau IX se déclenche.",
+     "Aucun rachat par jeton dans les scènes d’arc : ici, on paie en gestes, pas en épice."
+    ]
+   },
+   "agentsIntro": "Chaque arc arme la fourche (IX) : Zafir penche Fedaykin, Natalia arme le procès, Alice tient un fil vers ses Sœurs — donc vers Dame Margot —, Jiro porte le père, Akira porte le sietch, Shizu portera la Maison.",
+   "scenes": [
+    {
+     "titre": "Shizu — le naïb",
+     "texte": "Tarek lui rend son titre comme une pierre trop lourde : « Ici, Domina pèse ce que pèse ton eau. » Son arc : découvrir qu’on ne dirige pas un sietch, on le mérite — et obtenir non l’obéissance de Tarek, mais sa parole. Jet-clé : Discipline + Devoir, difficulté 3 — mais le jet ne suffit jamais seul ; il valide un geste, il ne le remplace pas."
+    },
+    {
+     "titre": "Jiro — les carnets",
+     "texte": "La vie cachée du père, année par année. Pourquoi il n’est pas revenu : revenir, c’était vous tuer — mort, il vous laissait grandir. Et une découverte qui brûle : certaines « chances » des Actes I et II portent sa main — une porte déverrouillée ici, un créancier soudain patient là, le greffier aux deux encres partout. Cadran MJ : dosez — une aide discrète dans l’ombre, jamais un marionnettiste. Les victoires des joueurs restent les leurs."
+    },
+    {
+     "titre": "Alice — les graines des Sœurs",
+     "texte": "La sayyadina Ouarda la reconnaît au premier regard — « ma sœur d’ailleurs », encore — mais à Bakka, la Missionaria a semé plus profond qu’à Ramal : le sietch attend quelque chose du sud, et Alice sait exactement quel engrenage tourne, parce que ses Sœurs l’ont huilé. Son arc : choisir ce qu’elle dira à l’Ordre — et ce qu’elle taira. Ce choix reviendra la chercher au Tableau IX, dans les yeux de Dame Margot."
+    },
+    {
+     "titre": "Natalia — le compte du désert",
+     "texte": "Avec les guetteurs, reconstituer le décompte des transports : dates, tonnages, rotations, recoupés avec les doubles du greffier. Transformer la preuve du père en dossier irréfutable à l’échelle du Landsraad. Son arc s’achève sur un chiffre qu’elle vérifie trois fois — l’habitude — et qui, cette fois, est un acte d’accusation."
+    },
+    {
+     "titre": "Zafir — la voie du Fedaykin",
+     "texte": "Le kindjal a promis quelque chose au monde qui a tué le Comte ; les jeunes lames de Bakka l’éprouvent aux formes du désert — Garde 6, jamais de bouclier. Son arc : comprendre que la vengeance fremen ne se possède pas, elle se prête — et que la sienne a changé de créancier la nuit où son maître est mort à une porte au lieu de mourir dans une embuscade."
+    },
+    {
+     "titre": "Akira — la médecine de l’eau",
+     "texte": "Un médecin Suk découvre une médecine qui ne gaspille rien — et des patients qui refusent l’eau des autres. Son arc : la Vieille de l’Eau lui apprend à soigner sans dette, et le diamant au front rencontre le tatouage du désert. Le jour où une accouchée lui confie son premier-né à nommer, l’arc est accompli — qu’il le sache ou non."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "Une saison",
+     "texte": "jet étendu court sur un domaine de vie, Difficulté 2 · seuil 3 : l’eau, la marche, le travail du sietch.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Le jet-clé de Shizu",
+     "texte": "Discipline + Devoir, Difficulté 3 : il valide un geste, il ne le remplace pas.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Les formes du désert (Zafir)",
+     "texte": "duel aux règles du Mélange, Garde 6, jamais de bouclier.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "La dette du nom",
+     "texte": "Un 20 dans une scène de ce Tableau : un mot de trop sur le Nord, un geste de maître — et le sietch se ferme d’un cran. Le naïb le dit ainsi : « l’eau du père tire. » Rachat impossible ; réparation par un geste d’eau au Tableau suivant, aux formes, devant témoins."
+    }
+   ],
+   "couches": [
+    "Bakka jauge les enfants à l’aune de la caution ; l’alliance est possible, lente, méritée.",
+    "Le Comte préparait depuis Bakka la chute des Harkonnen : cartes, comptes, le greffier aux deux encres. Il n’attendait qu’une chose — que ses enfants soient assez forts pour survivre à la vérité. Il a attendu une nuit de trop, ou juste assez : les carnets ne tranchent pas, et Jiro devra vivre avec.",
+    "Bakka a déjà choisi. Quand l’appel du sud viendra, le sietch marchera avec Muad’Dib — la Missionaria y a veillé, et le désert y a pourvu. La Maison devra choisir avant. Ou être choisie."
+   ],
+   "pnj": [
+    "tarek",
+    "ouarda"
+   ],
+   "recompense": "+1 jeton par arc accompli · la parole du naïb (+2, si méritée — elle ne se demande pas, elle tombe quand les arcs le méritent) · le dossier de Natalia soude les Manifestes : l’Atout passera niveau 3 au Tableau X · Trait Amis du désert si la dette du nom est apurée d’au moins un cran.",
+   "liens": "le raid (VIII) est la sortie de l’ellipse · chaque arc arme la fourche (IX)",
+   "issuesAtlas": [
+    [
+     "win",
+     "L’arc accompli",
+     "+1 jeton — et un agent qui appartient un peu plus au désert. Cochez l’arc au panneau Renaissance."
+    ],
+    [
+     "fail",
+     "L’eau du père tire",
+     "Le sietch se ferme d’un cran — la dette du nom monte. Réparation par un geste d’eau, aux formes, devant témoins."
+    ]
+   ],
+   "fx": {},
+   "ambiance": "Ancient Caves",
+   "gestes": [
+    {
+     "id": "saison",
+     "nom": "Une saison réussie",
+     "ops": [
+      [
+       "res",
+       1
+      ],
+      [
+       "horl",
+       "nom",
+       1
+      ]
+     ],
+     "repete": true
+    },
+    {
+     "id": "saisonko",
+     "nom": "Une saison manquée",
+     "ops": [
+      [
+       "horl",
+       "nom",
+       1
+      ]
+     ],
+     "repete": true
+    },
+    {
+     "id": "arc-shizu",
+     "nom": "Arc accompli · Shizu, le naïb",
+     "ops": [
+      [
+       "res",
+       1
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "arc-jiro",
+     "nom": "Arc accompli · Jiro, les carnets",
+     "ops": [
+      [
+       "res",
+       1
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "arc-alice",
+     "nom": "Arc accompli · Alice, les graines des Sœurs",
+     "ops": [
+      [
+       "res",
+       1
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "arc-natalia",
+     "nom": "Arc accompli · Natalia, le compte du désert",
+     "ops": [
+      [
+       "res",
+       1
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "arc-zafir",
+     "nom": "Arc accompli · Zafir, la voie du Fedaykin",
+     "ops": [
+      [
+       "res",
+       1
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "arc-akira",
+     "nom": "Arc accompli · Akira, la médecine de l’eau",
+     "ops": [
+      [
+       "res",
+       1
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "parole",
+     "nom": "La parole du naïb (elle ne se demande pas)",
+     "ops": [
+      [
+       "res",
+       2
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "dette",
+     "nom": "La dette du nom apurée d’un cran",
+     "ops": [
+      [
+       "trait",
+       "amis"
+      ]
+     ],
+     "repete": false
+    }
+   ],
+   "fxLabels": {}
+  },
+  {
+   "id": "raid",
+   "num": "VIII",
+   "nom": "Le Prix d’un Frère",
+   "motscles": "le raid, toutes les mains — un convoi du Baron sur la route des fosses — l’appât est nominatif — puis l’homme à l’inventaire",
+   "type": "Tableau VIII — le raid, puis l’homme à l’inventaire",
+   "proprio": "Un convoi du Baron sur la route des fosses",
+   "x": 42,
+   "y": 47,
+   "cache": true,
+   "etatInitial": "neutre",
+   "image": "img/tableaux3/raid.webp",
+   "images": null,
+   "lire": [
+    "Les convois du Baron ont recommencé à rouler — Rabban presse le monde comme un fruit, et ce qui coule descend vers les fosses. Celui-ci est différent. Les guetteurs l’ont suivi depuis Carthag, trois jours durant, et leur rapport tient en une phrase qui vous coupe le souffle : le pillage de votre fief roule vers le sud.",
+    "L’inventaire des guetteurs est précis — il l’est toujours. Premier transport : des archives sous scellés, dont les dossiers de Jiro, les originaux, saisis dans la citadelle. Deuxième : du matériel médical au sceau Suk — la pharmacopée d’Akira, et les dossiers de soins dont dépendent des vies restées en arrière. Troisième : des gens. Des serviteurs de la Maison, ceux que la Nuit n’a pas pu emporter, déportés vers les fosses. Quatrième : des caisses au contenu incertain — sauf une, longue, au chiffre de la Domina : les bannières, le sceau comtal, le loup lui-même. Et quelque part dans le lot, une malle au double fond que seule Alice saurait reconnaître.",
+    "Le sietch lèvera toutes les mains : c’est la coutume — au raid, personne ne regarde. Après deux ans, vous le savez : refuser d’y aller, c’est cesser d’être de Bakka. Mais vous savez aussi lire un chargement, désormais. Chaque caisse porte un nom, et c’est le vôtre. Le Baron sait compter, lui aussi. C’est un appât. Vous irez quand même. C’est même à cela qu’on le reconnaît."
+   ],
+   "public": {
+    "type": "Tableau VIII — le raid, puis l’homme à l’inventaire",
+    "proprio": "Un convoi du Baron sur la route des fosses",
+    "decor": "Le raid — Phase Agents intégrale, toutes les mains — un convoi du Baron sur la route des fosses — l’appât est nominatif — puis l’homme à l’inventaire, sous fanion gris : trois hommes, pas un de plus, et un registre sous le bras.",
+    "enjeu": "La structure du raid."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "La structure du raid. Le raid se joue intégralement en Phase Agents, tous les joueurs, chacun à son poste. Pas d’horloge, pas de compteur : quatre scènes enchaînées, et ce que les dés donnent écrit la suite. Préparez une ligne de matériel par agent : ce que le Baron ferait de Jiro n’est pas ce qu’il ferait d’Akira ou d’Alice — et Vunt le sait.",
+     "La règle du captif : un 20 non encaissé au décrochage, et cet agent-là tombe aux mains de la meute — le désert désigne le captif, pas le MJ. Garde-fou : en cas de défaite, les guetteurs savent où l’on emmène le captif ; refuser Vunt et tenter l’extraction reste toujours possible — la voie du sang, avec son propre prix.",
+     "Le raid se joue intégralement en Phase Agents, tous les joueurs à leur poste : l’approche, la diversion, la prise, le décrochage. Un 20 non encaissé au décrochage : cet agent tombe aux mains de la meute."
+    ]
+   },
+   "agentsIntro": "Si l’échange a lieu, Vunt rend l’agent avec ses affaires — intactes, inventoriées, jusqu’au lacet. C’est sa signature. C’est aussi ce qui rendra la scène finale possible : les joueurs lui devront quelque chose d’inconfortable, qui n’est pas de la gratitude et n’en est pas loin. Si le stock du Dépôt fut brûlé à l’Acte II : la fureur du Baron pèse double — les termes de Vunt se durcissent d’un cran, et il le dit sans commentaire : « instructions ».",
+   "scenes": [
+    {
+     "titre": "L’approche",
+     "texte": "Mobilité + Discipline, difficulté 2, guides de Bakka en tête : se placer avant l’aube."
+    },
+    {
+     "titre": "La diversion",
+     "texte": "Au choix de la table : un incident de piste (Akira, Analyse + Devoir) ou une fausse balise (Alice, Discipline + Espionnage), difficulté 2."
+    },
+    {
+     "titre": "La prise",
+     "texte": "Combat + Devoir ou Combat + Justice, difficulté 3 ; les formes duellistes du Mélange s’appliquent si les gardes ferment les caissons."
+    },
+    {
+     "titre": "Le décrochage",
+     "texte": "La scène qui décide : Mobilité + Devoir, difficulté 3 — et la règle du captif veille."
+    },
+    {
+     "titre": "L’homme à l’inventaire",
+     "texte": "Vunt arrive sous fanion gris de pourparlers. Écrivez une seule scène de négociation : il est le même dans les quatre positions — même calme, même inventaire, mêmes termes presque mot pour mot. Seul le rapport de force change autour de lui. L’otage vaut cher : Ghor Kaslan est une humiliation ambulante pour le Baron — sa capture doit se régler discrètement, et Vunt est venu pour ça."
+    },
+    {
+     "titre": "L’offre — glissée dedans, ponctuelle",
+     "texte": "L’allégeance : retour en grâce, protection du Baron, part d’épice. Elle ne se répète pas : la porte se ferme ce soir. Sorties : l’échange sec · l’échange plus l’allégeance feinte (la voie du poison s’ouvre — sa cible finale ne sera pas le Baron : ce sera l’homme en face) · le refus fremen (l’eau des prisonniers, point — le coût le plus terrible ; le sietch s’incline, et la dette du nom s’apure d’un coup)."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "Lire Vunt",
+     "texte": "Analyse + Vérité, Difficulté 3 : il ne ment pas — il omet.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Marchander",
+     "texte": "Rhétorique + Justice, Difficulté 2 à 4 selon la position de sortie.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Tenir le sietch",
+     "texte": "Discipline + Foi, Difficulté 2 : les Fremen veulent l’eau des prisonniers, point — négocier, c’est déjà penser comme le Nord, et le naïb regarde.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "La meute",
+     "texte": "Un 20 pendant le raid : les ornithoptères de Rabban, plus tôt que le compte des guetteurs. Encaisser (1 jeton) — ou la règle du captif s’applique, séance tenante."
+    }
+   ],
+   "couches": [
+    "Un convoi de pillage comme les autres, sur la route des fosses.",
+    "L’appât est conscient : chaque caisse nominative a été chargée sur ordre, et Vunt attendait derrière, l’inventaire déjà prêt. Le Baron se souvient du nom Nagara avant tous les autres.",
+    "Vunt sait, pour l’uniforme. Il a compris seul — les comptes ne mentent pas à un factotum — que le loup de la Nuit était un ordre impérial. Il n’en a rien dit au Baron. Il garde ce savoir comme une pièce d’or dans une botte : pour le jour où il faudra acheter sa vie. Ce jour viendra au Tableau X."
+   ],
+   "pnj": [
+    "vunt3",
+    "kaslan"
+   ],
+   "recompense": "Selon la sortie : les caisses — chaque agent récupère son nom, Atouts personnels réarmés · +2 jetons si le raid fut mené selon les formes · la voie du poison, ouverte ou fermée · et quoi qu’il arrive : la dette du nom recule d’un cran — le sietch a vu la Maison lever toutes les mains.",
+   "liens": "la position de sortie écrit l’entrée du Tableau IX · Vunt reparaîtra au Tableau X — à la barre, d’un côté ou de l’autre",
+   "issuesAtlas": [
+    [
+     "win",
+     "Victoire nette",
+     "La prise en main, personne de perdu : Vunt vient demandeur — l’otage Kaslan, ou les caisses elles-mêmes, valent une négociation."
+    ],
+    [
+     "force",
+     "Victoire sanglante",
+     "La prise, et un agent tombé : l’échange croisé — la configuration la plus riche ; jouez la table divisée, le captif chez Vunt, l’otage au sietch."
+    ],
+    [
+     "fail",
+     "Défaite",
+     "Rien en main, un agent pris : Vunt vient en maître, et l’offre ressemble à une aumône — la version la plus cruelle, et la plus tentante pour la voie du poison."
+    ],
+    [
+     "force",
+     "Retrait",
+     "Décrochage volontaire avant la prise : personne de pris, rien de gagné — Vunt vient quand même. S-17 suffit comme mobile, et le Baron n’a rien oublié."
+    ]
+   ],
+   "fx": {
+    "nette": [
+     [
+      "res",
+      2
+     ]
+    ],
+    "sanglante": [
+     [
+      "res",
+      2
+     ]
+    ],
+    "defaite": [],
+    "retrait": []
+   },
+   "ambiance": "Desert Battle",
+   "gestes": [
+    {
+     "id": "formes",
+     "nom": "Le raid mené selon les formes",
+     "ops": [
+      [
+       "res",
+       2
+      ]
+     ],
+     "repete": false
+    },
+    {
+     "id": "refusfremen",
+     "nom": "Le refus fremen : l’eau des prisonniers",
+     "ops": [
+      [
+       "trait",
+       "amis"
+      ],
+      [
+       "pui",
+       "fremen",
+       1
+      ]
+     ],
+     "repete": false
+    }
+   ],
+   "fxLabels": {
+    "nette": "Victoire nette",
+    "sanglante": "Victoire sanglante",
+    "defaite": "Défaite",
+    "retrait": "Retrait"
+   },
+   "fxTexte": {
+    "nette": "La prise en main, personne de perdu : Vunt vient demandeur.",
+    "sanglante": "La prise, et un agent tombé : l’échange croisé, la table divisée.",
+    "defaite": "Rien en main, un agent pris : Vunt vient en maître, et l’offre ressemble à une aumône.",
+    "retrait": "Personne de pris, rien de gagné : Vunt vient quand même."
+   },
+   "choixIntro": "Ce que la Maison répond à Vunt",
+   "choixOpts": [
+    {
+     "id": "echange",
+     "nom": "L’échange sec",
+     "texte": "L’agent contre l’otage, ou les caisses contre ce qui reste : la porte harkonnenne se referme proprement.",
+     "ops": [
+      [
+       "pui",
+       "harkonnen",
+       -1
+      ]
+     ]
+    },
+    {
+     "id": "poison",
+     "nom": "L’échange et l’allégeance feinte",
+     "texte": "La voie du poison s’ouvre : elle convergera aux Tableaux IX et X, et sa cible sera l’homme en face.",
+     "ops": [
+      [
+       "pui",
+       "harkonnen",
+       1
+      ],
+      [
+       "flag",
+       "poison",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "refus",
+     "nom": "Le refus fremen",
+     "texte": "L’eau des prisonniers, point. Le coût le plus terrible ; le sietch s’incline, et la dette du nom s’apure d’un coup.",
+     "ops": [
+      [
+       "pui",
+       "fremen",
+       2
+      ],
+      [
+       "trait",
+       "amis"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convocation",
+   "num": "IX",
+   "nom": "La Convocation",
+   "motscles": "se déclenche quand « Le Nom qui monte » est pleine — un vaisseau comme une ville — cinq légions — la fourche à trois voies",
+   "type": "Tableau IX — la fourche à trois voies",
+   "proprio": "La plaine d’Arrakeen — cinq légions, un vaisseau comme une ville",
+   "x": 59.5,
+   "y": 40,
+   "cache": true,
+   "etatInitial": "neutre",
+   "image": "img/tableaux3/convocation.webp",
+   "images": null,
+   "lire": [
+    "L’Empereur ne débarque pas : il se pose sur le monde comme une main sur une table. Le vaisseau descend un matin sans vent et ne finit plus de descendre — une ville de métal qui s’assoit sur la plaine d’Arrakeen, et autour d’elle, en quelques heures, un camp tiré au cordeau : des tentes par milliers, des enseignes grises, et des hommes que vous reconnaissez de très loin à leur façon de marcher. Vous avez logé leurs frères. Cinq légions, disent les guetteurs, qui ont cessé de compter par transports pour compter par légions — le désert aussi sait changer d’échelle.",
+    "La convocation atteint Bakka par le canal du CHOM — votre pavillon y est toujours inscrit ; les encres du Comptoir survivent à tout, c’est leur métier. Le pli est bref, courtois, terrifiant d’exactitude : « Le comte Fenring présente ses devoirs à la Maison Nagara, fief de Carthag, et la prie de reprendre son rang auprès de l’Empereur. L’Empereur se souvient de ses serviteurs. Il se souvient de tout. » Pas de menace. Fenring ne menace jamais : il compte à voix haute.",
+    "Le soir même, le naïb réunit le conseil au bord du bassin — là où dort l’eau du père. Il ne donne pas son avis. Il dit la loi, une fois, de sa voix qui compte : « L’eau ne se reprend pas. Qui quitte le bassin quitte tout. » Puis il se tait, et le silence vous rend la parole. Au nord, la ville de métal allume ses feux. Au sud, quelque part, un nom rassemble le désert. Et entre les deux, il y a vous — et une nuit pour choisir qui vous serez quand la tempête crèvera le Bouclier."
+   ],
+   "public": {
+    "type": "Tableau IX — la fourche à trois voies",
+    "proprio": "La plaine d’Arrakeen — cinq légions, un vaisseau comme une ville",
+    "decor": "Un vaisseau comme une ville sur la plaine — le camp tiré au cordeau — le conseil au bord du bassin — une nuit pour choisir qui vous serez quand la tempête crèvera le Bouclier.",
+    "enjeu": "La fourche à trois voies."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "La fourche à trois voies. Muad’Dib — l’eau du père au bassin fait des enfants des gens du désert : les Fedaykin les prendront, et le compte de Natalia vaut plus qu’une légion. Risque : tout parier sur un messie. · L’Empereur — répondre à la convocation. Fenring offre un prix réel : restauration du fief-forge, réhabilitation au Landsraad, l’oubli officiel de Carthag. Témoins de l’intérieur de l’effondrement : la tragédie pure. · La taupe — répondre en surface, servir le désert en secret : passer aux Fedaykin l’ordre de bataille sardaukar, les rotations, la faille. On ne change pas l’issue — on choisit enfin son mensonge.",
+     "La voie du poison : si l’allégeance feinte fut semée au Tableau VIII, elle converge ici — la suite du Baron est au camp impérial, et Vunt avec elle. La cible n’a jamais été le Baron : le canon le garde pour une autre lame. La cible, c’est l’homme à l’inventaire — et le Tableau X lui donnera un tout autre prix.",
+     "Un choix, pas un combat : jouez le conseil en cercle, une prise de parole par agent, le MJ se tait. La table peut se diviser : c’est prévu, c’est même souhaitable."
+    ]
+   },
+   "agentsIntro": "Consigne table divisée : alternez par coupes franches, une scène par camp, trois rotations maximum — la bataille est un montage, pas un marathon. La bataille ne se gagne pas : elle s’attend — et l’on choisit d’où on la regarde.",
+   "scenes": [
+    {
+     "titre": "Le conseil",
+     "texte": "La scène est le cercle lui-même. Le poids qui départage tout doit être dit une fois, par le naïb, jamais répété : l’eau ne se reprend pas."
+    },
+    {
+     "titre": "L’audience",
+     "texte": "Pour qui va au camp : Fenring entre les tentes, plus léger que jamais — donc plus dangereux. Il ne demande pas où était la Maison depuis deux ans ; il le sait à un sietch près, et le montre d’un mot. Et il y a Dame Margot, dont le regard fait à Alice l’effet d’une page qu’on tourne : ce qu’Alice a tu ou dit à ses Sœurs (VII) rend ici son verdict."
+    },
+    {
+     "titre": "La tempête",
+     "texte": "La bataille depuis le ou les camps choisis. Les Fedaykin sur les vers dans le mur de sable — on ne joue pas la charge, on joue le fait d’y tenir. La suite impériale dans le vaisseau, qui apprend que le Bouclier n’existe plus — jouez la chute des visages, pas la chute des murs. La taupe entre deux mensonges, à un passage de trop."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "L’audience",
+     "texte": "Discipline + Vérité, Difficulté 3 : Fenring sent presque tout — c’est son infirmité et son art.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "La taupe",
+     "texte": "Discipline + Espionnage, Difficulté 3 puis 4 : chaque passage nourrit « L’Œil de Fenring » s’il reste des crans.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "La tempête",
+     "texte": "un jet par agent, à sa mesure : Combat + Justice sur les vers, Discipline + Devoir dans le vaisseau, Mobilité + Discipline entre les lignes — Difficulté 3. On ne gagne pas la bataille : on s’y tient.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "Le presque-Voyant",
+     "texte": "Un 20 au camp impérial : Fenring sent le mensonge — pas son contenu, sa présence. « Hm. Vous me cacherez cela plus tard. » Rachat 1 jeton (Dissiper) : Dame Margot pose deux doigts sur le bras de son époux — les Sœurs protègent leurs graines. Alice comprendra ; c’est fait pour."
+    }
+   ],
+   "couches": [
+    "L’Empereur vient « pacifier » Arrakis et régler la question de l’épice.",
+    "Fenring convoque les Nagara pour la même raison qu’au premier jour : après la victoire, il faudra des témoins « indépendants » devant le Landsraad. Le rôle de pion n’a jamais cessé — il change seulement de scène.",
+    "Fenring doute. De l’Empereur, du plan — du garçon, surtout. Il a déjà refusé une fois de tuer ce qu’il ne comprenait pas ; gardez cela pour vous, c’est le canon qui affleure. Si la Maison lui montre une sortie honorable, il pourrait — pourrait — regarder ailleurs une seconde. Une seconde suffit parfois."
+   ],
+   "pnj": [
+    "fenring",
+    "margot"
+   ],
+   "recompense": "La voie choisie, notée à l’Atlas (panneau La Fourche) · les acquis de bataille selon le camp · pour la taupe : Trait Le mensonge choisi (invocable au Tableau X : un témoignage pèse double, parce qu’il a coûté).",
+   "liens": "tout tombe au Tableau X — après la tempête, il ne reste qu’une salle debout, et vous y avez déjà dîné",
+   "issuesAtlas": [
+    [
+     "win",
+     "S’y tenir",
+     "Chaque agent traverse la tempête à sa place — et arrive au Tableau X depuis le camp qu’il a choisi."
+    ],
+    [
+     "fail",
+     "Un passage de trop",
+     "La taupe frôle le démasquage, le captif de la bataille, le Fedaykin isolé — le prix se paie en scène, jamais en annulation de la voie choisie."
+    ]
+   ],
+   "fx": {},
+   "ambiance": "War Camp",
+   "gestes": [
+    {
+     "id": "oeil",
+     "nom": "Un passage de la taupe repéré",
+     "ops": [
+      [
+       "horl",
+       "oeil",
+       1
+      ]
+     ],
+     "repete": true
+    }
+   ],
+   "fxLabels": {},
+   "declencheHorl": "nom",
+   "declenche": "Il se déclenche quand « Le Nom qui monte » est plein.",
+   "choixIntro": "La fourche à trois voies (la table peut se diviser : notez la voie de la Maison, et celle de chaque agent au Registre)",
+   "choixOpts": [
+    {
+     "id": "muaddib",
+     "nom": "Muad’Dib",
+     "texte": "L’eau du père au bassin fait des enfants des gens du désert : les Fedaykin les prendront, et le compte de Natalia vaut plus qu’une légion.",
+     "ops": [
+      [
+       "pui",
+       "fremen",
+       1
+      ],
+      [
+       "pui",
+       "trone",
+       -1
+      ]
+     ]
+    },
+    {
+     "id": "empereur",
+     "nom": "L’Empereur",
+     "texte": "Répondre à la convocation : fief-forge restauré, réhabilitation au Landsraad. Témoins de l’intérieur de l’effondrement. La tragédie pure.",
+     "ops": [
+      [
+       "pui",
+       "trone",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "taupe",
+     "nom": "La taupe",
+     "texte": "Répondre en surface, servir le désert en secret : passer aux Fedaykin l’ordre de bataille sardaukar.",
+     "ops": [
+      [
+       "trait",
+       "mensonge"
+      ],
+      [
+       "horl",
+       "oeil",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proces",
+   "num": "X",
+   "nom": "Le Compte Final",
+   "motscles": "climax — la salle du trône de la Résidence après la tempête — l’Empereur assis trop bas — la barre des témoins",
+   "type": "Tableau X — le procès, climax de la trilogie",
+   "proprio": "La salle du trône de la Résidence — après la tempête",
+   "x": 75,
+   "y": 30,
+   "cache": true,
+   "etatInitial": "neutre",
+   "image": "img/tableaux3/proces.webp",
+   "images": null,
+   "lire": [
+    "La salle où vous avez dîné avec des morts est toujours debout. C’est à peu près tout ce qui l’est. La tempête a mangé les vitraux, la bataille a mangé le reste, et la poussière retombe en lames de lumière sur ce qui fut la Grande Salle de la Résidence — vos anciens murs, une troisième fois, et cette fois l’Histoire s’y est installée sans demander la place.",
+    "L’Empereur des mondes connus est assis dans un fauteuil qui n’est pas un trône, et c’est une punition plus fine que des chaînes. Autour de lui, ce qui reste d’une cour : la Guilde en gris, deux Révérendes Mères dont l’une vous a peut-être déjà regardés trop longtemps, des Sardaukar désarmés qui se tiennent comme si on ne les avait pas désarmés. Au-dessus de vos têtes, en orbite, les Grandes Maisons attendent comme des charognards polis. Et debout au centre de la salle, un garçon que vous avez vu descendre d’une navette il y a une vie — qui n’est plus un garçon, ni tout à fait un homme, ni tout à fait autre chose.",
+    "Le duel, vous ne pouvez rien y faire. Un champion harkonnen s’avance — na-Baron, jeune, beau, obscène de confiance — et vous regardez, parce que c’est tout ce qui vous est laissé. Zafir reconnaît des formes qu’on n’enseigne qu’à Giedi Prime, et une faute, une seule, que l’homme au distille laisse passer exprès. Le canon s’accomplit devant vous, au couteau, sans que vous ayez à le porter. Vous êtes venus pour ce qui suit.",
+    "Car ensuite Muad’Dib parle. Des légions qui ne devaient pas exister. Des uniformes qui n’étaient pas les leurs. Et dans le silence qui suit, l’univers entier — la cour captive, la Guilde, les Maisons en orbite — se tourne vers un seul nom, le vôtre, celui que portaient les tueurs d’Arrakeen. Voici la barre. Elle vous attend depuis le premier tarmac."
+   ],
+   "public": {
+    "type": "Tableau X — le procès, climax de la trilogie",
+    "proprio": "La salle du trône de la Résidence — après la tempête",
+    "decor": "La salle du trône après la tempête — l’Empereur assis trop bas — un duel au canon — la barre des témoins. La cour captive, la Guilde en gris, deux Révérendes Mères, des Sardaukar désarmés qui se tiennent comme si on ne les avait pas désarmés — et les Grandes Maisons en orbite, comme des charognards polis.",
+    "enjeu": "Le procès — une structure, pas un compteur. Trois temps."
+   },
+   "intrigue": {
+    "titre": "Phase Intrigue",
+    "texte": [
+     "Le procès — une structure, pas un compteur. Trois temps. L’accusation : le monde croit le loup régicide — et le loup, c’est vous. L’aveu : les manifestes portent vos sceaux ; témoigner, c’est avouer la complicité pour prouver l’innocence du crime. La preuve : les Manifestes (niveau 2 — niveau 3 si le dossier de Natalia est complet) · l’ordre d’effacement · le compte du désert. Le pivot — Vunt, selon le Tableau VIII : tué — la preuve tient seule, mais l’aveu pèse plus lourd (difficulté +1) ; retourné — il corrobore : le factotum du Baron confirmant l’ordre impérial, c’est la salle qui bascule ; épargné — il attend, regarde la Maison, et choisit à la fin. Rejouez-lui son inventaire : que lui a-t-on laissé, rendu, coûté ? Il témoigne en créancier — exactement, sans faveur. C’est assez.",
+     "La règle d’or : toute défense qui ne commence pas par « nous avons signé » s’effondrera à la première question — la salle est pleine de Diseuses de Vérité, et le premier mensonge de la Maison sera le dernier.",
+     "Trois temps : l’accusation, l’aveu (« nous avons signé »), la preuve (les Manifestes, l’ordre d’effacement, le compte du désert). Le duel ne se joue pas : il pèse. Le surplus de jetons pèse l’épilogue, dites-le seulement maintenant."
+    ]
+   },
+   "agentsIntro": "Il n’y a plus d’Atlas après cette salle. Il y a l’Inventaire — la novella de clôture, à adapter au sort de Vunt : épargné (lisez telle quelle), retourné (ajoutez : le registre ira aux archives du nouveau Trône — il l’a exigé par écrit), tué au VIII (l’inventaire posthume : la dernière page écrite d’avance, sauf le trait — faites-le tirer par le joueur qui l’a tué), prisonnier (la lampe qu’il souffle est celle d’une cellule).",
+   "scenes": [
+    {
+     "titre": "Le duel",
+     "texte": "Regarder. C’est la seule consigne, et c’est la plus dure : ne donnez aucun jet, aucune prise. Le canon ne se joue pas — il pèse."
+    },
+    {
+     "titre": "La barre",
+     "texte": "Chaque agent parle une fois. L’aveu de Shizu — dire « nous avons signé » sans se défaire. Le compte de Natalia — le chiffre vérifié trois fois, posé dans le silence. Les carnets de Jiro — le mort témoigne par écrit, et son fils lui prête sa voix. La parole du désert — si Bakka a marché : le naïb, ou Zafir en Fedaykin, dit ce que le désert a compté. Akira, s’il parle, parle en médecin : il décrit des cicatrices de Salusa sur des « auxiliaires ». Alice se tait — ou dit une seule phrase, et c’est aux Sœurs qu’elle coûtera."
+    },
+    {
+     "titre": "Le verdict",
+     "texte": "Muad’Dib ne juge pas comme un tribunal : il pèse — l’eau, le nom, l’aveu. Ce qu’il regarde à la barre, ce n’est pas la vérité, qu’il connaît déjà à sa manière : c’est ce que la Maison accepte de payer pour elle."
+    }
+   ],
+   "jets": [
+    {
+     "titre": "Témoigner",
+     "texte": "Rhétorique + Vérité, Difficulté 3 (2 si le dossier de Natalia est complet ; −1 cran si Vunt corrobore).",
+     "pj": [
+      "natalia"
+     ],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Tenir l’aveu",
+     "texte": "Discipline + Devoir, Difficulté 2 : l’Atout Crédit de table (IV) se brûle ici — un témoin se souvient que la Maison a bien tenu, dans cette même salle, un soir de banquet.",
+     "pj": [],
+     "r": [],
+     "e": []
+    },
+    {
+     "titre": "Le mensonge choisi",
+     "texte": "la taupe qui se dévoile invoque son Trait : son témoignage pèse double, parce qu’il a coûté.",
+     "pj": [],
+     "r": [],
+     "e": []
+    }
+   ],
+   "complications": [
+    {
+     "titre": "La salle gronde",
+     "texte": "Un 20 pendant le procès : une Grande Maison, depuis l’orbite, exige le châtiment du loup séance tenante — le Landsraad veut son coupable simple. Rachat 1 jeton (le dernier, encore) : un regard de Muad’Dib suffit à rendre le silence. Mais la Maison lui devra ce silence, et il ne l’oubliera pas."
+    }
+   ],
+   "couches": [
+    "Le monde veut un coupable, et le loup est cousu pour ça.",
+    "L’aveu est la seule porte : la salle est pleine de Diseuses de Vérité, et le premier mensonge de la Maison sera le dernier.",
+    "Muad’Dib sait déjà. Il a vu — à sa manière — et il n’a pas besoin de la preuve pour lui : il en a besoin pour le Landsraad, comme du levier qui fera plier les Maisons en orbite. Ce qu’il pèse à la barre, c’est la Maison elle-même : ce qu’elle avoue sans y être forcée, ce qu’elle paie sans marchander. Le garçon du tarmac se souvient de tout."
+   ],
+   "pnj": [],
+   "recompense": "Le statut final de la Maison — l’épilogue au surplus (jauge du panneau Maison) : 0–2 jetons la Maison nue · 3–5 un rang réduit ou une sortie digne · 6+ la Maison pèse — le fief-forge rendu ou promis. Croisez avec la voie du IX et le verdict : le chiffre donne l’ampleur, la voie donne le sens. Garde-fou : au verdict, le Trait Amis du désert ou la parole du naïb non dépensée peut se convertir en +1 palier — le désert témoigne aussi en épice (chip du panneau Jauge d’épilogue). Pas de fiche nouvelle : la salle est pleine de canon. Ne le singez pas — effleurez-le.",
+   "liens": "vous avez déjà dîné dans cette salle (IV) — buvez à la santé des morts",
+   "issuesAtlas": [
+    [
+     "win",
+     "Les Fedaykin de la première heure",
+     "La Maison témoigne du côté du vainqueur, l’eau du père au bassin et le désert dans la voix : le nom est lavé haut et fort. Le fief-forge sera rendu, et le Trône naissant contracte une dette d’honneur."
+    ],
+    [
+     "force",
+     "Les captifs de l’Empereur",
+     "Témoigner depuis la défaite : la survie contre la vérité — la Maison réduite, vivante, lavée. Ou le silence : tomber avec Shaddam, condamnés pour le crime de l’Empereur qu’ils ont servi — la tragédie fermée à double tour. Laissez ce choix exister jusqu’au bout."
+    ],
+    [
+     "win",
+     "La taupe dévoilée",
+     "La Maison a servi deux maîtres et n’a trahi que le bourreau : le mensonge choisi pèse double, et Muad’Dib, qui a bâti son ascension sur des masques, reconnaît le métier."
+    ],
+    [
+     "fail",
+     "La voie du poison",
+     "Si Vunt était la cible, la vengeance est là, à portée de main, dans une salle pleine de lames consenties. Le tuer maintenant, c’est perdre le témoin. Ne dites rien : le nœud se serre tout seul."
+    ]
+   ],
+   "fx": {},
+   "ambiance": "Throne Room",
+   "gestes": [
+    {
+     "id": "credit",
+     "nom": "Crédit de table brûlé : un témoin se souvient",
+     "ops": [],
+     "repete": false
+    },
+    {
+     "id": "mensonge",
+     "nom": "Le mensonge choisi invoqué",
+     "ops": [],
+     "repete": false
+    }
+   ],
+   "fxLabels": {},
+   "choixIntro": "Le pivot : Vunt à la barre",
+   "choixOpts": [
+    {
+     "id": "tue",
+     "nom": "Vunt tué",
+     "texte": "Son savoir dort dans une botte : la preuve tient seule, mais l’aveu pèse plus lourd (difficulté +1).",
+     "ops": []
+    },
+    {
+     "id": "retourne",
+     "nom": "Vunt retourné",
+     "texte": "Le factotum du Baron confirme l’ordre impérial : la salle bascule (difficulté −1).",
+     "ops": []
+    },
+    {
+     "id": "epargne",
+     "nom": "Vunt épargné",
+     "texte": "Il attend, regarde la Maison et choisit à la fin. Il témoigne en créancier, exactement, sans faveur.",
+     "ops": []
+    }
+   ]
+  }
+ ],
+ "prologue": {
+  "titre": "Le Murmure de l’Empereur",
+  "motscles": "Carthag évacuée, la citadelle noire aux bannières décrochées — un homme fluet qui chantonne — un décret, une mission, un savoir",
+  "lire": [
+   "La citadelle de Carthag avait été bâtie pour écraser, et même vide elle écrasait encore. Vous la connaissiez pleine — les années de tutelle vous y avaient traînés assez souvent. Vous ne l’aviez jamais entendue. Maintenant vous l’entendez : vos pas, multipliés par des salles conçues pour des foules, reviennent vers vous comme si la pierre vous comptait.",
+   "Les Harkonnen sont partis en quinze jours. Ils ont tout pris — les registres, les serviteurs, les instruments des fosses — et sur les murs de basalte huileux, il ne reste des bannières que des rectangles plus pâles, comme si l’on avait emporté jusqu’à l’ombre. La rumeur dit qu’ils chargent encore, au spatioport, ce qui peut se démonter, s’arracher ou se brûler. La rumeur dit aussi autre chose, que tout Arrakis répète avant midi : l’Empereur retire le fief au Baron et le donne au duc Leto Atréides, de Caladan. Vous, on vous a convoqués ici, avant. Le pli portait le sceau du Lion.",
+   "Dans la grande salle, sous le trône vide du Baron, un seul homme attend. Il est petit, fluet, vêtu avec une élégance qui ne cherche pas à se faire voir. Il chantonne — un air à trois notes, hm-m-m, qui s’arrête quand vous entrez et laisse le silence plus lourd qu’avant. Vous savez qui c’est. Tout le Landsraad sait qui c’est, et personne n’en parle fort : le comte Hasimir Fenring. L’ami d’enfance de l’Empereur. L’homme qu’on envoie quand on ne veut pas envoyer d’armée, parce qu’il coûte moins cher et laisse moins de traces.",
+   "◈",
+   "« Hm-m-m. Maison Nagara. » Il ne s’incline pas ; il incline la tête, ce qui est différent, et pire. « Vous êtes ponctuels. J’aime cela. Les gens ponctuels comprennent, hm, que le temps ne leur appartient pas. » Il tire de sa manche un feuillet unique, scellé, et le pose sur la première marche du trône vide — il ne monte pas les marches, lui non plus, et vous comprendrez plus tard que c’était la seule courtoisie sincère de toute l’entrevue. « Par décret impérial : la ville de Carthag et ses dépendances sont érigées en fief impérial direct, confié en gérance à la Maison Nagara, élevée pour ce faire au rang de Maison majeure, avec pavillon en principal aux registres du CHOM. » Il laisse passer une seconde. « Vous ne demandez pas ce que cela coûte. C’est bien. Cela coûte ceci. »",
+   "Et il vous le dit. Posément, complètement, sans mystère — comme on dicte un inventaire. Les hangars de Carthag recevront des convois. Les convois porteront votre pavillon. Les hommes qu’ils transportent seront, sur tout registre que vous signerez, des auxiliaires de la Maison Nagara. Vous les logerez, les nourrirez, les ferez transiter — et vous ne poserez aucune question dont vous connaissez déjà la réponse. « Car vous la connaissez, hm ? » Il vous regarde, un par un, sans hâte. « Les Atréides sont morts. Ils ne le savent pas encore. Vous, si. »",
+   "◈",
+   "Le silence, cette fois, c’est vous qui le tenez. Il l’écoute en connaisseur. « Prévenez-les, si le cœur vous en dit, ajoute-t-il du même ton exact. Comptez ensuite ce qu’il vous restera pour prévenir qui que ce soit d’autre. » Puis il reprend son air à trois notes, ramasse le décret, vous le tend — et c’est en le prenant que vous comprenez que vous venez d’accepter. « L’Empereur se souvient de ses serviteurs, Maison Nagara. Il se souvient de tout. C’est, hm, sa grande faiblesse. »",
+   "Dehors, la lumière blanche vous mord les yeux. Au pied de l’aqueduc mort, dans l’ombre d’une arche, un enfant vous regarde passer — huit ans peut-être, les pieds nus, les yeux d’un bleu total. Il ne mendie pas. Il compte. Vous mettrez des mois à comprendre ce qu’il comptait."
+  ],
+  "image": "img/tableaux3/prologue.webp",
+  "titres": [
+   "Le Murmure de l’Empereur",
+   "Le Murmure de l’Empereur",
+   "Le Murmure de l’Empereur"
+  ],
+  "images": [
+   "img/tableaux3/prologue.webp",
+   "img/tableaux3/prologue.webp",
+   "img/tableaux3/ville.webp"
+  ],
+  "ambiance": "Throne Room",
+  "conseil": "La Maison est Majeure par décret : 3 jetons d’amorce par agent joué. Posez d’abord le pacte de table : le canon s’accomplira, on ne joue pas pour changer la fin mais pour décider qui l’on est pendant qu’elle arrive. Aucune tentative d’avertir les Atréides n’est interdite ; chacune avance « L’Œil de Fenring ». Ne prononcez jamais le nom de Yueh."
+ },
+ "cloture": {
+  "titre": "L’Inventaire",
+  "declencheur": "À lire après le verdict, quand la table a rendu le sien. Adaptez le cadre au sort de Vunt : épargné, lisez tel quel ; retourné, ajoutez avant la dernière ligne « Le registre irait demain aux archives du nouveau Trône. Il l’avait exigé par écrit. » ; tué au Tableau VIII, on trouve le registre la dernière page écrite d’avance, sauf le trait, que tire le joueur qui l’a tué ; prisonnier, la lampe qu’il souffle est celle d’une cellule.",
+  "lire": [],
+  "image": "img/tableaux3/cloture.webp",
+  "ambiance": "Sand Raiders",
+  "horloge": null,
+  "conseil": "Comptez les jetons restants au moment du verdict : 0 à 2, la Maison survit, nue, le nom tranché et le reste à rebâtir ; 3 à 5, un rang réduit dans l’ordre nouveau, ou une sortie digne dans la chute ; 6 et plus, la Maison pèse : le fief-forge rendu ou promis, une place au compte du désert, une ligne dans les registres du Trône naissant. Le chiffre donne l’ampleur, la voie du Tableau IX donne le sens."
+ },
+ "epilogue": {
+  "titre": "L’Inventaire",
+  "motscles": "la dernière page du factotum — une lampe, un registre, le sable sous la porte · novella de clôture, puis fin de la trilogie",
+  "lire": [
+   "Hadrek Vunt avait tenu des livres toute sa vie. Il en avait tenu pour le Baron, qui ne les lisait pas ; pour Rabban, qui ne savait pas les lire ; pour lui-même, ce qui est la seule comptabilité honnête. Il n’avait jamais rien possédé que des colonnes, et il avait survécu à trois maîtres d’Arrakis parce que les colonnes, elles, ne trahissent personne : elles attendent qu’on les équilibre.",
+   "Ce soir-là — le dernier soir, quel qu’il fût, où qu’il fût —, il ouvrit le registre à la dernière page et entreprit de solder la seule affaire de sa carrière qui refusait de s’équilibrer.",
+   "Il écrivit : une forge, colonne Actif. Une Maison qu’on croyait morte et qui s’était relevée pièce à pièce, par le droit et par le sang, pendant qu’il comptait les points depuis l’autre bord. Il avait été payé pour l’en empêcher. Il nota honnêtement l’échec — un factotum qui maquille ses propres livres ne vaut pas l’encre qu’il use.",
+   "◈",
+   "Il écrivit : un fief de verre, une ville d’épice, une Comtesse. Il posa la plume un instant. Certaines lignes demandent qu’on les regarde avant de les fermer. Il la reprit.",
+   "Il écrivit : Carthag. Un cadeau qui était une caserne, des manifestes qui étaient des aveux, un loup peint sur des transports dans la dernière lumière d’un soir de chute. Il nota la Nuit en pertes et profits, et sa main, pour la première fois en quarante ans de métier, hésita sur la colonne. Il finit par l’inscrire des deux côtés, ce qui ne se fait pas, et laissa l’irrégularité en l’état. Qu’un auditeur s’y casse les dents dans un siècle : ce serait sa signature.",
+   "Il écrivit : trente-trois litres, sept dracmes. Il ne savait pas au juste pourquoi il connaissait ce chiffre, ni pourquoi il le portait à l’inventaire d’une Maison dont ce n’était plus l’eau — l’eau donnée change de colonne, c’est toute sa valeur. Il le nota quand même. Un inventaire est un inventaire.",
+   "◈",
+   "Il écrivit, en dernière ligne : un nom. Actif ou passif, ce n’était plus à lui d’en décider — cela s’était décidé dans une salle pleine de poussière et de lames consenties, à une barre où des enfants avaient dit « nous avons signé » d’une voix qui ne s’était pas défaite. Il avait assisté à beaucoup de comptes dans sa vie. Il n’avait jamais vu personne payer en avouant. Il inscrivit le nom en toutes lettres, soigneusement, comme on grave.",
+   "Puis il tira le trait final, comme on ferme les yeux d’un mort. Au-dehors, le vent portait du sable jusque sous la porte — il en trouvait toujours le chemin, désormais, où qu’on l’enfermât, lui ou le sable. Hadrek Vunt souffla la lampe. Les maîtres étaient passés. Le désert avait compté.",
+   "◈",
+   "Le poids du nom est levé. Le prix de l’épice est payé. L’eau des morts dort au bassin — et le bassin répond de vous."
+  ],
+  "image": "img/tableaux3/cloture.webp",
+  "images": [
+   "img/tableaux3/cloture.webp",
+   "img/tableaux3/cloture.webp",
+   "img/tableaux3/cloture.webp",
+   "img/tableaux3/fin.webp"
+  ]
+ },
+ "synopsis": "L’Empereur retire Arrakis aux Harkonnen et le donne aux Atréides. Mais avant que la première navette au faucon ne perce le ciel, le comte Hasimir Fenring attend la Maison Nagara dans la citadelle évacuée de Carthag. Il apporte un décret (Carthag fief impérial, la Maison élevée au rang de Majeure, le CHOM ouvert en principal) et le prix exact du décret : prêter le pavillon. Sous le loup d’argent transiteront, se logeront et s’armeront les légions qui n’existent pas. Les Nagara savent dès la première scène ce que ces légions feront ; les joueurs aussi. La nuit venue, les légions frappent sous l’uniforme Nagara, l’unique entorse de la campagne au canon, et le loup devient le nom qui a tué le duc Leto. Puis viennent les nettoyeurs. C’est un mort qui sauve la Maison : le Comte, surgi du désert avec la preuve de l’ordre d’effacement, arrache ses enfants à Carthag et meurt au seuil du Sietch Bakka en donnant son eau pour répondre de la leur. La seconde partie est une remontée : renaître fremen, apurer la dette d’un nom maudit, reprendre au convoi du Baron ce qui fut pillé, et, quand l’Empereur descend sur la plaine d’Arrakeen, choisir. Témoigner, c’est avouer la complicité pour établir l’innocence. L’acte s’achève à la barre des témoins, dans la salle du trône dévastée.",
+ "chronologie": [
+  "Un, le décret double : le Changement de Fief et le plan d’anéantissement des Atréides sont nés ensemble. Le dispositif exige un point de transit que nul ne surveillera, et une Maison assez petite pour être tenue, assez compromise pour se taire. Le Dépôt S-17 a fourni la laisse ; les Nagara fournissent le pavillon.",
+  "Deux, le fief-caserne : Carthag est remise aux Nagara en fief impérial. Ses hangars et ses casernes vides sont dimensionnés pour des légions ; tout ce que la Maison signera nourrira une armée officiellement inexistante.",
+  "Trois, l’uniforme : les légions frapperont sous le loup Nagara. L’Empereur y gagne un coupable complet, et le Landsraad avalera.",
+  "Quatre, l’effacement : les Nagara sont la couture du mensonge. Un transport « retour » de trop est budgété, pour après. On ne brûle pas les témoins : on brûle la couture.",
+  "Cinq, le compte du désert : les guetteurs fremen ont compté chaque transport sorti de Carthag, et un vieux réseau a doublé chaque manifeste. Le Comte Nagara vit. Il sait. Il vient.",
+  "Le calendrier : aujourd’hui le Changement de Fief (10191) ; les mois suivants, Tableaux I à IV ; la Nuit, fin 10191 (V et VI) ; deux années de sable, 10191 à 10193 (VII et VIII) ; 10193, la chute (IX et X). À la table, seuls les marqueurs de temps vécu circulent."
+ ],
+ "avantPropos": [
+  {
+   "titre": "Le pacte de table",
+   "paras": [
+    "Cet acte se joue à découvert : les joueurs connaissent le roman et le film, les personnages reçoivent le savoir dès le Prologue. Dites-le : le canon s’accomplira. Leto mourra, Arrakeen tombera, Muad’Dib vaincra. On joue pour décider qui l’on est pendant que la fin arrive.",
+    "Aucune tentative d’avertir les Atréides n’est interdite : elles échouent pour des raisons de fiction, jamais par décret du MJ, et chacune avance « L’Œil de Fenring ».",
+    "L’instrument reste inconnu : les personnages savent la condamnation, pas le traître. Ne prononcez jamais le nom de Yueh.",
+    "Ne jouez pas contre le savoir : appuyez dessus. Chaque poignée de main atréides est une scène. Laissez durer."
+   ]
+  },
+  {
+   "titre": "Le système Mélange à l’Acte III",
+   "paras": [
+    "Statut Majeure, par décret et par décret seulement : amorce de 3 jetons par agent. Croissance de la première partie : +1 jeton par Tableau tenu. On ne conquiert rien, tout est donné : c’est bien le problème.",
+    "L’effondrement (scripté, ne le dites pas) : à la Nuit, le fief tombe et la réserve tombe avec lui ; chaque scène de fuite consomme sans reconstituer. Au Seuil, la Maison joue à zéro.",
+    "La remontée : +1 par saison réussie de l’ellipse, +1 par arc personnel accompli, +2 pour le raid mené selon les formes, +2 quand le naïb donne sa parole. Menace : 1 jeton dépensé = 1 Menace, sans exception.",
+    "Fin de campagne : le surplus ne se convertit plus en progression. Chaque jeton restant est un degré de ce que la Maison sauve d’elle-même à la barre des témoins."
+   ]
+  }
+ ],
+ "horloges": [
+  {
+   "id": "confiance",
+   "nom": "La Confiance du Duc",
+   "seg": 6,
+   "secret": false,
+   "sens": "ce que les Atréides accordent à l’enclave — meurt à la Nuit",
+   "texte": "Avance aux gestes droits, aux hommes sauvés, à la parole tenue. Pleine : Leto traite la Maison en alliée — et chaque cran rendra la Nuit plus insupportable. C’est fait pour."
+  },
+  {
+   "id": "commande",
+   "nom": "La Commande de Fenring",
+   "seg": 6,
+   "secret": false,
+   "sens": "l’assemblage du piège — pleine : la Nuit tombe",
+   "texte": "Avance à chaque manifeste signé, chaque convoi « auxiliaire » logé, chaque rapport d’épiçage transmis. Les mêmes actions nourrissent souvent les deux premières horloges : c’est le poison de la première partie. Pleine : le dispositif est prêt — le Tableau V (la Nuit) se déclenche."
+  },
+  {
+   "id": "mentat",
+   "nom": "Le Regard du Mentat",
+   "seg": 4,
+   "secret": false,
+   "sens": "la suspicion de Hawat — meurt à la Nuit",
+   "texte": "Avance aux preuves plantées par le réseau résiduel harkonnen, aux maladresses, aux mensonges détectés. Pleine : assignation à résidence des agents présents à Arrakeen — à purger avant la Nuit, coûte que coûte."
+  },
+  {
+   "id": "nom",
+   "nom": "Le Nom qui monte",
+   "seg": 6,
+   "secret": false,
+   "sens": "Muad’Dib — seconde partie",
+   "texte": "Seconde partie seulement : avance à chaque saison de l’ellipse (VII) — que la Maison réussisse ou non, Muad’Dib n’attend personne —, aux rumeurs du sud, aux raids fremen. Pleine : l’appel atteint Bakka — et l’Empereur descend : le Tableau IX se déclenche."
+  },
+  {
+   "id": "oeil",
+   "nom": "L’Œil de Fenring",
+   "seg": 4,
+   "secret": false,
+   "sens": "ce que l’Empire soupçonne de leur loyauté",
+   "texte": "Avance à chaque tentative d’avertir les Atréides, chaque manifeste falsifié, chaque absence remarquée. Pleine : la convocation du Tableau IX n’est plus une offre — c’est un ultimatum."
+  }
+ ],
+ "reprise": [
+  {
+   "cle": "denoncer",
+   "titre": "Dépôt : preuve dénoncée",
+   "test": {
+    "fait": "depot:choix",
+    "choix": "denoncer"
+   },
+   "ops": [],
+   "texte": "Le rapport de la Maison dort dans une chancellerie impériale : Fenring en cite des passages de mémoire. La laisse est administrative."
+  },
+  {
+   "cle": "saisir",
+   "titre": "Dépôt : stock saisi",
+   "test": {
+    "fait": "depot:choix",
+    "choix": "saisir"
+   },
+   "ops": [],
+   "texte": "Le trésor invendable est un crime capital documenté : Fenring en détient l’inventaire au gramme près. La laisse est pénale, et l’Atout « Trésor invendable » reste jouable en seconde partie."
+  },
+  {
+   "cle": "bruler",
+   "titre": "Dépôt : stock brûlé",
+   "test": {
+    "fait": "depot:choix",
+    "choix": "bruler"
+   },
+   "ops": [],
+   "texte": "Le silence impérial a un prix, et le Baron n’a rien oublié : sa fureur pèse double au Tableau VIII. Fenring respecte ce geste, et ne le dira jamais."
+  }
+ ],
+ "pnj": {
+  "leto": {
+   "id": "leto",
+   "nom": "Duc Leto Atréides",
+   "role": "Le faucon de Caladan",
+   "tableau": "spatioport",
+   "presence": "Il marche comme un homme qui ne doit rien à personne, et c’est faux : il doit tout à une idée de lui-même, et il paiera comptant. La droiture est chez lui un instrument de règne — il le sait, il en use, et elle reste vraie : c’est ce mélange qui désarme. Il traite la Maison Nagara avec un respect que ni le Baron ni l’Empereur ne lui ont jamais montré.",
+   "profil": "Devoir 9, Justice 9, Rhétorique 8",
+   "talent": "Le prix des vies — une fois par acte, Leto sacrifie un avantage matériel pour des hommes. Tout agent qui en est témoin peut, jusqu’à la fin du Tableau, relancer un jet de Devoir : l’exemple oblige.",
+   "voix": "Directe, chaleur mesurée, l’ironie en réserve.",
+   "citation": "« Sur ce monde, je paierai l’épice au prix des hommes — pas l’inverse. On me dit que ça ne s’est jamais fait. C’est bien pour ça que je le ferai. »"
+  },
+  "fenring": {
+   "id": "fenring",
+   "nom": "Comte Hasimir Fenring",
+   "role": "La main gantée de l’Empereur",
+   "tableau": "carthag",
+   "presence": "Petit, fluet, un visage de fouine qu’on oublie exprès — et cette façon de chantonner qui remplit les silences mieux qu’une menace. Tout en lui dit l’à-peu-près, et rien en lui n’est à peu près : c’est l’un des hommes les plus dangereux de l’Imperium, et le seul dont l’Empereur écoute les silences. Il y a en lui quelque chose d’inachevé et d’immense, comme une porte murée dans un palais.",
+   "profil": "Analyse 9, Discipline 9, Rhétorique 8 · Combat 9 (nul ne le sait, tout le monde le sent)",
+   "talent": "Le murmure — une fois par Tableau, Fenring sait une chose qu’il ne devrait pas savoir. Ne justifiez pas comment.",
+   "voix": "Suspendue, ponctuée de hm-m-m ; tue au conditionnel ; ne menace jamais — il compte à voix haute.",
+   "citation": "« Hm-m-m. Vous comptiez refuser, n’est-ce pas. Comptez plutôt ce que coûterait, hm, le refus. »"
+  },
+  "dral": {
+   "id": "dral",
+   "nom": "Capitaine Dral",
+   "role": "L’auxiliaire qui n’existe pas",
+   "tableau": "carthag",
+   "presence": "Une économie de gestes qui ressemble à de la paresse et n’en est pas : rien ne bouge chez lui qui ne serve. Les yeux mesurent les sorties de chaque pièce où il entre. Il est courtois au degré exact requis, comme un homme qui a appris la courtoisie dans un manuel de siège.",
+   "profil": "Combat 9, Discipline 9, Devoir 8 — mais envers qui, les registres ne le disent pas",
+   "talent": "La consigne — Dral n’obéit qu’aux ordres écrits contresignés du pli impérial. Rien d’autre ne le fait ciller : ni la Voix, ni l’or, ni le rang. C’est une serrure à une seule clef.",
+   "voix": "Brève, au présent, sans adjectifs.",
+   "citation": "« Domina. Le quai trois. À l’heure dite. »"
+  },
+  "bruegh3": {
+   "id": "bruegh3",
+   "nom": "Auditrice Ottavia Bruegh",
+   "role": "Le CHOM — reprise de l’Acte II",
+   "tableau": "carthag",
+   "presence": "Le même Bruegh, les mêmes tonnages — mais le rapport a changé de sens : la Maison traite désormais en principal, et Bruegh le note avec la satisfaction discrète d’un banquier qui voit revenir un client qu’il avait coté juste.",
+   "profil": "Analyse 8, Rhétorique 8, Discipline 7",
+   "talent": "Le pavillon pèse — un accord signé Bruegh vaut registre du CHOM : nul ne peut le défaire sans audit public. Levier de la Maison — et pièce à conviction, dans les deux sens, au Tableau X.",
+   "voix": "Tonnages et dates ; jamais de faveurs, des taux.",
+   "citation": "« Votre pavillon est jeune. Les encres du Comptoir sont vieilles. Faisons connaissance. »"
+  },
+  "gurney": {
+   "id": "gurney",
+   "nom": "Gurney Halleck",
+   "role": "Le troubadour de guerre",
+   "tableau": "veine",
+   "presence": "La cicatrice à l’inkvine comme une signature, le baliset porté comme une arme de rechange, et une haine des Harkonnen apprise là où on ne désapprend rien : dans les fosses de Giedi Prime. Vous avez servi sous le griffon. Il ne l’oublie pas ; il attend de voir ce que vous en avez gardé.",
+   "profil": "Combat 9, Rhétorique 7 (le baliset), Vérité 7",
+   "talent": "La ballade oblige — face à Gurney qui chante, tout mensonge coûte 1 jeton de plus, et il sait quand on paie.",
+   "voix": "Citations des Écritures, tendresse rugueuse, menaces en vers.",
+   "citation": "« Mon duc croit aux voisins. Moi je crois aux clôtures. Chantez-moi votre clôture, Maison Nagara. »"
+  },
+  "hawat": {
+   "id": "hawat",
+   "nom": "Thufir Hawat",
+   "role": "Mentat, maître des assassins des Atréides",
+   "tableau": "banquet",
+   "presence": "Trois générations d’Atréides dans les épaules et la fatigue d’un homme qui doit se défier de tout ce qu’il aime. Les lèvres au safané, les mains immobiles, l’attention comme une lampe qu’on n’éteint jamais. Il vous traite avec l’exquise politesse qu’on réserve aux hypothèses de travail.",
+   "profil": "Analyse 10, Vérité 8, Discipline 8",
+   "talent": "Le calcul en marche — face à Hawat, tout mensonge coûte 1 jeton de plus, et il sait quand on paie ; il ne dit rien, il reporte.",
+   "voix": "Des questions en escalier, jamais la même deux fois, jamais celle qu’on attend.",
+   "citation": "« Je ne vous accuse pas, Domina. J’additionne. Aidez-moi à faire une belle somme. »"
+  },
+  "kynes": {
+   "id": "kynes",
+   "nom": "Liet Kynes",
+   "role": "Planétologiste impérial — et autre chose",
+   "tableau": "banquet",
+   "presence": "Mi-désert, mi-chancellerie : l’uniforme impérial porté comme un vêtement d’emprunt sur un corps qui appartient au sable. Les yeux tout bleus jaugent chaque maître d’Arrakis à l’aune d’une seule mesure — un rêve d’eau que nul à cette table ne connaît.",
+   "profil": "Analyse 8, Foi 9, Devoir 7",
+   "talent": "Les chemins du sable — un mot de Kynes ouvre ou ferme le sud : s’il estime la Maison, +1 d’avance le jour où le désert la jugera (Tableaux VI–VII).",
+   "voix": "Réponses de biais, précision de botaniste, silences de naïb.",
+   "citation": "« Vous demandez ce que vaut cette terre. C’est elle qui rend la question. »"
+  },
+  "comte": {
+   "id": "comte",
+   "nom": "Le Comte Nagara",
+   "role": "Le mort du désert",
+   "tableau": "nuit",
+   "presence": "Le visage mangé de sable, les yeux de la Maison, des mains de Fremen. Il parle peu — des années à écouter le désert désapprennent le superflu — et chaque phrase tombe comme une consigne de survie. Il dit « petite » à Shizu, une fois, et le regrette aussitôt : on ne rattrape pas vingt ans par un diminutif.",
+   "profil": "Devoir 9, Justice 8, Discipline 8, Analyse 7",
+   "talent": "Des années de sable — dans le désert, le Comte sait : un passage, un puits, une coutume. Une fois par scène, il transforme un échec de survie en réussite mineure — au prix visible de ses forces. Utilisez ce talent : chaque usage est un adieu de plus.",
+   "voix": "Brève, au présent, sans regrets audibles.",
+   "citation": "« Un mort sait attendre. J’ai fini d’attendre. »"
+  },
+  "tarek": {
+   "id": "tarek",
+   "nom": "Naïb Tarek",
+   "role": "Chef du Sietch Bakka",
+   "tableau": "bakka",
+   "presence": "Sec, économe, la patience minérale d’un homme qui a enterré trois maîtres d’Arrakis sans hausser le ton. Il honorait l’Homme du Nord sans lui avoir jamais demandé son vrai nom — il le connaissait, évidemment ; ne pas le dire était sa façon de le protéger. Il regarde les enfants du Comte comme on regarde une dette qui marche.",
+   "profil": "Devoir 8, Discipline 9, Combat 7",
+   "talent": "La parole de Bakka — donnée, elle vaut guides, lames et silence jusqu’au Bouclier. Reprise, elle ne se redonne pas.",
+   "voix": "Compte l’eau à voix haute, le reste en silence.",
+   "citation": "« L’eau du père répond de vous. Tâchez qu’elle n’ait pas à parler. »"
+  },
+  "ouarda": {
+   "id": "ouarda",
+   "nom": "Sayyadina Ouarda",
+   "role": "Femme sainte de Bakka",
+   "tableau": "bakka",
+   "presence": "Jeune pour la charge, les légendes portées comme des outils dont elle vérifie le fil avant chaque usage. Face à Alice : ni sœur, ni rivale — une collègue de l’invisible, qui sait d’où viennent les graines et trouve la question plus intéressante que le reproche.",
+   "profil": "Foi 9, Vérité 8, Rhétorique 7",
+   "talent": "La graine qui lève — une fois dans l’acte, Ouarda fait jouer une légende du sud pour (ou contre) la Maison : Bakka entier l’entendra.",
+   "voix": "Paraboles brèves ; rend les questions au lieu d’y répondre.",
+   "citation": "« Ton ordre a semé. Le désert récolte. Reste à savoir pour qui tu glanes, ma sœur d’ailleurs. »"
+  },
+  "vunt3": {
+   "id": "vunt3",
+   "nom": "Hadrek Vunt",
+   "role": "L’homme à l’inventaire",
+   "tableau": "raid",
+   "presence": "Il a survécu à la chute de son camp comme survivent les registres : en restant exact. Ni triomphe, ni supplique — il administre la situation telle qu’elle est. Il regarde la Maison Nagara comme un solde à apurer, et il y a tout au fond, s’il faut le jouer longtemps, quelque chose qui ressemble à du respect : vous êtes la seule ligne de ses livres qui refuse de s’équilibrer.",
+   "profil": "Analyse 9, Discipline 9, Rhétorique 8",
+   "talent": "L’inventaire — Vunt sait ce que vaut chaque chose et chaque homme du Tableau, au gramme et au grade près : on ne lui ment pas sur un prix.",
+   "voix": "Onctueux, précis, jamais un mot de trop.",
+   "citation": "« Reprenons. Vous avez. Nous avons. Le reste est de la littérature. »"
+  },
+  "kaslan": {
+   "id": "kaslan",
+   "nom": "Ghor Kaslan",
+   "role": "Maître des fosses de Carthag — l’otage",
+   "tableau": "raid",
+   "presence": "Gras de pouvoirs délégués, précieux précisément parce que sa capture humilie : il sait trop de chiffres pour qu’on le laisse parler, trop peu pour qu’on le pleure.",
+   "profil": "Discipline 4, Rhétorique 6 (plaider)",
+   "talent": "",
+   "voix": "Menace, puis marchande, puis pleure — dans cet ordre, à chaque fois.",
+   "citation": "« Le Baron paiera. Ou il me brûlera pour avoir coûté. Rendez-moi, dans les deux cas. »"
+  },
+  "margot": {
+   "id": "margot",
+   "nom": "Dame Margot Fenring",
+   "role": "Bene Gesserit — l’autre moitié du murmure",
+   "tableau": "convocation",
+   "presence": "La grâce des Sœurs portée en armure légère. Elle lit Alice en une respiration et ne s’en cache pas : entre Sœurs, le voile est une politesse, pas un mur. Ce qu’elle pense de son époux tient dans la façon dont elle le regarde compter : avec la tendresse exacte qu’on accorde aux instruments parfaits.",
+   "profil": "Discipline 9, Vérité 8, Rhétorique 9",
+   "talent": "La page tournée — une fois dans l’acte, Margot fait qu’une chose vue n’a pas été vue.",
+   "voix": "Douceur exacte, jamais un mot au hasard.",
+   "citation": "« Nous semons toutes, ma sœur. La différence est ce qu’on accepte de laisser pousser. »"
+  }
+ },
+ "banque": [
+  [
+   "img/tableaux3/couverture.webp",
+   "Couverture de l’Acte III"
+  ],
+  [
+   "img/tableaux3/prologue.webp",
+   "Le Murmure de l’Empereur"
+  ],
+  [
+   "img/tableaux3/spatioport.webp",
+   "Le Spatioport d’Arrakeen"
+  ],
+  [
+   "img/tableaux3/carthag.webp",
+   "Carthag"
+  ],
+  [
+   "img/tableaux3/veine.webp",
+   "La Veine du Sud"
+  ],
+  [
+   "img/tableaux3/banquet.webp",
+   "Le Banquet d’Arrakeen"
+  ],
+  [
+   "img/tableaux3/nuit.webp",
+   "La Nuit"
+  ],
+  [
+   "img/tableaux3/seuil.webp",
+   "Le Seuil"
+  ],
+  [
+   "img/tableaux3/bakka.webp",
+   "L’Eau du Père"
+  ],
+  [
+   "img/tableaux3/raid.webp",
+   "Le Prix d’un Frère"
+  ],
+  [
+   "img/tableaux3/convocation.webp",
+   "La Convocation"
+  ],
+  [
+   "img/tableaux3/proces.webp",
+   "Le Compte Final"
+  ],
+  [
+   "img/tableaux3/cloture.webp",
+   "L’Inventaire"
+  ],
+  [
+   "img/tableaux3/carthag-citadelle.webp",
+   "La citadelle de Carthag"
+  ],
+  [
+   "img/tableaux3/ville.webp",
+   "Arrakeen sous le faucon"
+  ],
+  [
+   "img/tableaux3/desert.webp",
+   "Le sable"
+  ],
+  [
+   "img/tableaux3/porte-bakka.webp",
+   "La porte de Bakka"
+  ],
+  [
+   "img/tableaux3/barre.webp",
+   "La barre des témoins"
+  ],
+  [
+   "img/tableaux3/fin.webp",
+   "Fin de la trilogie"
+  ],
+  [
+   "img/carte/arrakis-sud.webp",
+   "Arrakis, de Carthag au grand sud"
+  ]
+ ]
+}

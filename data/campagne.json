@@ -131,6 +131,27 @@
     "actif": false,
     "desc": "L’épice volée rendue au désert par le feu. Les Fremen ne l’oublieront pas ; le Baron non plus.",
     "acte": "II"
+   },
+   {
+    "id": "duc",
+    "nom": "Le duc compte les hommes",
+    "actif": false,
+    "desc": "Gagné à la Veine du Sud (III) si les hommes sont sauvés proprement. Les équipages arrakeens se souviendront — et le désert aussi.",
+    "acte": "III"
+   },
+   {
+    "id": "eaudupere",
+    "nom": "L’eau du père",
+    "actif": false,
+    "desc": "Gagné au Seuil (VI). Une fois par Tableau, la caution parle : un Fremen accorde ce qu’il allait refuser.",
+    "acte": "III"
+   },
+   {
+    "id": "mensonge",
+    "nom": "Le mensonge choisi",
+    "actif": false,
+    "desc": "Gagné à la Convocation (IX) par la taupe. Invocable au Tableau X : un témoignage pèse double, parce qu’il a coûté.",
+    "acte": "III"
    }
   ],
   "specs": [
@@ -1607,6 +1628,15 @@
    "n": 51,
    "pour": "mj",
    "couv": "img/scenes2/couverture.webp"
+  },
+  {
+   "id": "acte3",
+   "titre": "Livret du MJ · Acte III, L’Eau des Morts",
+   "pdf": "livres/Des_Cendres_au_Sang_Acte_III.pdf",
+   "pages": "livres/acte3/",
+   "n": 44,
+   "pour": "mj",
+   "couv": "img/tableaux3/couverture.webp"
   },
   {
    "id": "melange",

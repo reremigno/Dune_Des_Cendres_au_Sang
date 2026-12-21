@@ -134,6 +134,7 @@ const CHEMIN = {
   pui: o => [['rel', 'pui', o[1]], v => clamp(v + o[2], -2, 2)],
   pnj: o => [['rel', 'pnj', o[1]], v => clamp(v + o[2], -2, 2)],
   puiFixe: o => [['rel', 'pui', o[1]], () => o[2]],
+  resZero: o => [['maison', 'res'], () => 0],
   flag: o => [['maison', o[1]], () => o[2]],
   atout: o => [['maison', 'atouts'], v => [...v, { nom: o[1], niv: o[2], id: uid() }]],
 };
@@ -159,8 +160,9 @@ function fxTexte(ops) {
       case 'rev': return `révèle ${TAB[o[1]].nom}`;
       case 'pui': return `${PUID[o[1]].nom} ${signe(o[2])}`;
       case 'puiFixe': return `${PUID[o[1]].nom} à ${o[2]}`;
+      case 'resZero': return 'réserve à zéro';
       case 'pnj': return `${PNJ[o[1]].nom} ${signe(o[2])}`;
-      case 'flag': return ({ regence: 'régence affermie', production: 'production stabilisée', comtesseMorte: 'la Comtesse est morte' })[o[1]] || o[1];
+      case 'flag': return ({ regence: 'régence affermie', production: 'production stabilisée', comtesseMorte: 'la Comtesse est morte', effondrement: 'la réserve ne se reconstitue plus', poison: 'la voie du poison ouverte' })[o[1]] || o[1];
       case 'atout': return `Atout « ${o[1]} » (niv.${NB}${o[2]})`;
     }
   }).join(' · ');
@@ -348,7 +350,7 @@ function vChoix() {
    <div>
     <div class="carte coins"><h3>Où en est la Maison</h3>${resumeMaison()}</div>
     <div class="spoiler"><b>Le fil de l’Acte ${ACTE.num} · réservé au MJ</b><p>${esc(ACTE.synopsis)}</p>${(ACTE.avantPropos || []).map(x => `<details><summary>${esc(x.titre)}</summary>${x.paras.map(y => `<p>${esc(y)}</p>`).join('')}</details>`).join('')}
-     <details><summary>Chronologie, ce qui s’est vraiment passé</summary>${ACTE.chronologie.map(x => `<p>${esc(x)}</p>`).join('')}</details></div>
+     <details><summary>Chronologie, ce qui s’est vraiment passé</summary>${(ACTE.chronologie || []).map(x => `<p>${esc(x)}</p>`).join('')}</details></div>
    </div></div>`;
 }
 function resumeMaison() {
@@ -373,13 +375,14 @@ function etapes(cle) {
   }
   const t = TAB[cle];
   return [{ id: 'ouv', nom: 'Ouverture', auto: { type: 'tableau', id: cle, sub: 'ouverture' } },
-    { id: 'lire', nom: 'À lire', auto: { type: 'tableau', id: cle, sub: 'lire' } },
+    ...(t.lire.includes('◈') ? morceaux(t.lire).map((_, k) => ({ id: k ? 'lire' + k : 'lire', nom: k ? 'À lire ' + (k + 1) : 'À lire', auto: { type: 'tableau', id: cle, sub: 'lire', part: k } })) : [{ id: 'lire', nom: 'À lire', auto: { type: 'tableau', id: cle, sub: 'lire' } }]),
     { id: 'intrigue', nom: t.intrigue && t.intrigue.dp ? 'Phase Intrigue' : (t.intrigue && t.intrigue.titre) || 'Phase Intrigue' },
     ...t.scenes.map((s, i) => ({ id: 's' + i, nom: s.titre })),
     ...(t.scenes.length ? [] : [{ id: 's0', nom: 'Les jets' }]),
     ...(t.choixOpts ? [{ id: 'choix', nom: 'Le choix' }] : []),
     { id: 'compli', nom: 'Complications' }, { id: 'recolte', nom: 'Récolte' }];
 }
+function partieLire(t, k) { const l = t.lire || []; return l.includes('◈') ? morceaux(l)[k] || [] : l; }
 function morceaux(lst) { const r = [[]]; lst.forEach(p => { if (p === '◈') r.push([]); else r[r.length - 1].push(p); }); return r.filter(x => x.length); }
 function vPilote() {
   const p = E.pilote, et = etapes(p.cle), i = clamp(p.etape, 0, et.length - 1), e = et[i];
@@ -420,7 +423,7 @@ function etapeCloture(e) {
       + `<div class="grille">${opts.map(([id, n, d]) => `<div class="carte ${v === id ? 'coins' : ''}"><h4>${n}</h4><p class="petit">${d}.</p>${v === id ? '<span class="etiq vin">voie choisie</span>' : v ? '' : `<button class="b" data-act="ame" data-v="${id}">Noter ce choix</button>`}</div>`).join('')}</div>
       ${v ? `<div class="rang"><button class="b ko petit" data-act="annulerAme" data-arme="Annuler ce choix ?">Annuler le choix</button></div>` : ''}`;
   }
-  if (e.id === 'fin') return consigne(['Lancez le générique de fin.', ACTE.num === 'I' ? 'Laissez l’homme sur la dune à l’écran le temps du générique.' : 'Laissez la tempête à l’écran le temps du générique.', suivant() ? 'Passez ensuite à l’Acte ' + suivant() + '&nbsp;: la réserve restante devient progression.' : 'L’Acte suivant arrivera dans une prochaine version de la console.'])
+  if (e.id === 'fin') return consigne(['Lancez le générique de fin.', ACTE.num === 'I' ? 'Laissez l’homme sur la dune à l’écran le temps du générique.' : 'Laissez la tempête à l’écran le temps du générique.', suivant() ? 'Passez ensuite à l’Acte ' + suivant() + '&nbsp;: la réserve restante devient progression.' : 'C’est la fin de la trilogie.'])
     + `<div class="rang"><a class="b" href="${esc(ACTE.generique)}" target="_blank" rel="noopener">♪ Générique de fin</a><button class="b" data-act="intermede">Intermède</button><button class="b ok" data-act="finTableau" data-cle="cloture">Acte ${ACTE.num} terminé</button>${suivant() ? `<button class="b plein" data-act="acte" data-v="${suivant()}" data-arme="Passer à l’Acte ${suivant()} ?">Passer à l’Acte ${suivant()}</button>` : ''}</div>`;
   const k = +e.id.slice(1);
   return consigne(['Lisez l’Épilogue en générique de fin&nbsp;: chaque passage est projeté.', k === parts.length - 1 ? 'Dernier passage&nbsp;: les joueurs savent, les agents non. Laissez le silence.' : 'Un personnage par passage.', `Passage ${k + 1} sur ${parts.length}.`])
@@ -434,6 +437,13 @@ function noteSysteme(duel) {
 }
 function pnjDuJet(t, j) { return t.pnj.filter(id => j.texte.includes(PNJ[id].nom.split(' ').pop()) || j.titre.includes(PNJ[id].nom.split(' ').pop())); }
 const LIB_CHOIX = { majeure: 'réussite majeure ou magistrale', mineure: 'réussite mineure', echec: 'échec', r: 'réussite', e: 'échec' };
+function gestesHTML(t) {
+  if (!t.gestes || !t.gestes.length) return '';
+  return `<div class="encadre meca"><b>Gestes de l’acte</b><p class="petit doux">Chaque geste s’applique une fois par clic&nbsp;; le dernier s’annule en deux clics.</p>${t.gestes.map(g => {
+    const cles = Object.keys(E.faits).filter(k => k.startsWith(`${t.id}:g:${g.id}:`)).sort((a, b) => E.faits[a].ts - E.faits[b].ts), n = cles.length, der = cles[n - 1];
+    return `<div class="rang" style="justify-content:space-between;border-bottom:1px solid var(--filet);padding:4px 0"><span>${esc(g.nom)} <span class="petit doux">${esc(fxTexte(g.ops))}</span>${n ? ` <span class="etiq vin">${g.repete ? '×' + n : 'fait'}</span>` : ''}</span>
+     <span>${!n || g.repete ? `<button class="b petit" data-act="geste" data-t="${t.id}" data-g="${g.id}">${n && g.repete ? 'Encore' : 'Noter'}</button>` : ''}${n ? ` <button class="b petit ko" data-act="annuler" data-cle="${esc(der)}" data-arme="Annuler le dernier ?">Annuler</button>` : ''}</span></div>`; }).join('')}</div>`;
+}
 function boiteResultat(cle, choixOps, libelles) {
   const f = E.faits[cle];
   if (f) return `<p><span class="etiq ok">Appliqué&nbsp;: ${esc(libelles[f.choix] || f.choix)}</span></p><p class="fx">${esc(fxTexte(choixOps[f.choix]))}</p><div class="rang"><button class="b ko petit" data-act="annuler" data-cle="${esc(cle)}" data-arme="Annuler ce résultat ?">Annuler ce résultat</button></div>`;
@@ -450,18 +460,18 @@ function etapeTableau(t, e) {
       <p><b>Ambiance&nbsp;:</b> « ${esc(t.ambiance)} » <span class="doux">(Tabletop Audio)</span></p><div class="rang"><button class="b petit" data-act="ambiance" data-v="${esc(t.ambiance)}">Noter cette ambiance</button><a class="b petit" href="https://tabletopaudio.com/" target="_blank" rel="noopener">Ouvrir Tabletop Audio</a></div>
       ${!st.rev ? `<div class="encadre"><b>Lieu caché</b>Les joueurs ne le voient pas encore sur la carte. <button class="b petit" data-act="reveler" data-id="${t.id}">Le révéler</button></div>` : ''}
       ${t.id === 'depot' && !(E.lieux.port.etat === 'nagara' && E.maison.production && (E.maison.traits.amis || E.horl.desertjuge >= 6)) ? '<div class="spoiler"><b>Attention</b>Le Dépôt ne s’ouvre qu’aux trois verrous réunis&nbsp;: le Port à la Maison, la production stabilisée (Concession) et l’alliance du Sietch.</div>' : ''}
-      ${t.declenche ? `<div class="encadre"><b>Tableau déclenché</b>${esc(t.declenche)}${t.id === 'eau' ? ` <span class="etiq ${E.maison.production && E.horl.soif >= (HORL.soif || {}).seg ? 'vin' : ''}">${E.maison.production && E.horl.soif >= (HORL.soif || {}).seg ? 'conditions réunies' : 'pas encore'}</span>` : ''}</div>` : ''}
+      ${t.declenche ? `<div class="encadre"><b>Tableau déclenché</b>${esc(t.declenche)}${t.declencheHorl ? ` <span class="etiq ${E.horl[t.declencheHorl] >= HORL[t.declencheHorl].seg ? 'vin' : ''}">${E.horl[t.declencheHorl] >= HORL[t.declencheHorl].seg ? 'horloge pleine' : E.horl[t.declencheHorl] + '/' + HORL[t.declencheHorl].seg}</span>` : ''}${t.id === 'eau' ? ` <span class="etiq ${E.maison.production && E.horl.soif >= (HORL.soif || {}).seg ? 'vin' : ''}">${E.maison.production && E.horl.soif >= (HORL.soif || {}).seg ? 'conditions réunies' : 'pas encore'}</span>` : ''}</div>` : ''}
       ${t.id === 'cache' && !['puits', 'spatioport', 'scories'].every(x => E.lieux[x].etat === 'nagara') ? '<div class="spoiler"><b>Attention</b>On n’atteint la Cache qu’après avoir recoupé Les Puits, Le Spatioport et Le Comptoir.</div>' : ''}
       <p class="petit doux">Agents à mettre en avant&nbsp;: ${pj.map(nomPJ).join(', ') || 'au choix de la table'}.</p></div></div>`;
   }
-  if (e.id === 'lire') return consigne(['Lisez l’encadré à voix haute&nbsp;: il est projeté.', 'Laissez les joueurs réagir, puis dites ce que la Maison peut tenter ici.', 'Passez à la Phase Intrigue.'])
-    + lireBloc('À lire aux joueurs', t.lire, `tableaux.${t.id}.lire`) + `<p class="petit doux">Mots clés de l’illustration&nbsp;: ${esc(t.motscles)}</p>`;
+  if (e.id.startsWith('lire')) return consigne(['Lisez l’encadré à voix haute&nbsp;: il est projeté.', 'Laissez les joueurs réagir, puis dites ce que la Maison peut tenter ici.', 'Passez à l’étape suivante.'])
+    + lireBloc('À lire aux joueurs', partieLire(t, +e.id.slice(4) || 0), `tableaux.${t.id}.lire`) + `<p class="petit doux">Mots clés de l’illustration&nbsp;: ${esc(t.motscles)}</p>`;
   if (e.id === 'intrigue') {
     const I = t.intrigue || {}, lib = t.fxLabels || { majeure: 'Réussite majeure ou magistrale', mineure: 'Réussite mineure', echec: 'Échec' };
     if (!I.dp) return consigne(I.consigne || ['Lisez pour vous le texte ci-dessous.', 'Jouez la scène&nbsp;: la mécanique soutient, le jeu décide.', 'Choisissez l’issue&nbsp;: la console l’applique une seule fois.'])
       + `<div class="encadre meca"><b>${esc(I.titre || 'Phase Intrigue')}</b>${(I.texte || []).map((x, k) => ed(`tableaux.${t.id}.intrigue.${k}`, x)).join('')}</div>
       ${Object.keys(lib).map(k => t.fxTexte && t.fxTexte[k] ? `<p class="fx"><b>${esc(lib[k])}&nbsp;:</b> ${esc(t.fxTexte[k])}</p>` : '').join('')}
-      ${boiteResultat(t.id + ':intrigue', t.fx, lib)}${t.noteFx ? `<p class="petit doux">${esc(t.noteFx)}</p>` : ''}`;
+      ${Object.keys(lib).length ? boiteResultat(t.id + ':intrigue', t.fx, lib) : ''}${t.noteFx ? `<p class="petit doux">${esc(t.noteFx)}</p>` : ''}${gestesHTML(t)}`;
     const dom = Object.values(DOMS).find(d => I.dp.startsWith(d.nom)), v = dom ? E.maison.dom[dom.id] : null;
     const horlSeuil = I.horlogeSeuil && HORL[I.horlogeSeuil];
     const prog = horlSeuil ? E.horl[I.horlogeSeuil] : (E.intrigue[t.id] || {}).prog || 0, seuil = horlSeuil ? horlSeuil.seg : (E.intrigue[t.id] || {}).seuil || I.seuil;
@@ -477,7 +487,7 @@ function etapeTableau(t, e) {
       ${I.mineure ? `<p class="fx"><b>Mineure&nbsp;:</b> ${esc(I.mineure)}</p>` : ''}${I.majeure ? `<p class="fx"><b>Majeure ou magistrale&nbsp;:</b> ${esc(I.majeure)}</p>` : ''}${I.echec ? `<p class="fx"><b>Échec&nbsp;:</b> ${esc(I.echec)}</p>` : ''}
       ${boiteResultat(t.id + ':intrigue', t.fx, lib)}
       ${t.noteFx ? `<p class="petit doux">${esc(t.noteFx)}</p>` : ''}
-      ${I.horloge ? `<div class="encadre"><b>Horloge</b>${esc(I.horloge)}</div>` : ''}`;
+      ${I.horloge ? `<div class="encadre"><b>Horloge</b>${esc(I.horloge)}</div>` : ''}${gestesHTML(t)}`;
   }
   if (e.id.startsWith('s')) {
     const k = +e.id.slice(1), sc = t.scenes[k];
@@ -654,7 +664,7 @@ function vAtlas() {
      <p data-ed="lieuPerso.${id}">${esc(txt('lieuPerso.' + id, lp.texte || 'Description à écrire.'))}</p>
      <div class="rang exp"><button class="b petit" data-act="edition">${etatLocalVue.edition ? 'Terminer l’édition' : 'Modifier le texte'}</button><button class="b petit ko" data-act="supprLieu" data-id="${id}" data-arme="Supprimer ce lieu ?">Supprimer le lieu</button></div>`;
   }
-  return `<div class="titre-onglet"><h2>Atlas · ${esc(ACTE.carte.nom)}</h2><p>Les douze Tableaux de l’acte. ${expert() ? 'En Expérimenté, faites glisser un lieu pour le déplacer.' : 'Passez en Expérimenté (Cabinet) pour déplacer les lieux.'}</p></div>
+  return `<div class="titre-onglet"><h2>Atlas · ${esc(ACTE.carte.nom)}</h2><p>Les ${ACTE.tableaux.length} Tableaux de l’acte. ${expert() ? 'En Expérimenté, faites glisser un lieu pour le déplacer.' : 'Passez en Expérimenté (Cabinet) pour déplacer les lieux.'}</p></div>
   <div class="deux"><div>${carteHTML(false)}<div class="rang exp"><input id="nomLieu" placeholder="Nom d’un nouveau lieu" style="flex:1;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="ajoutLieu">Ajouter un lieu</button><button class="b" data-act="posDefaut" data-arme="Replacer tous les lieux ?">Replacer les lieux d’origine</button></div></div>
   <div class="carte coins">${panneau}</div></div>`;
 }
@@ -780,7 +790,7 @@ function aideOnglet(o) {
       `Ensuite, suis les étapes&nbsp;: <b>Étape suivante · projetée</b> montre aux joueurs l’image ou le texte, et te le signale.`,
       `À la <b>Phase Intrigue</b>, choisis l’aboutissement&nbsp;: la console applique les effets une seule fois, même si un co-MJ clique de son côté. Pour revenir en arrière, <b>Annuler ce résultat</b> (deux clics).`]
       : [`Tu as la liste complète. Chaque Tableau garde sa <b>Fiche complète (micro-gestion)</b> sous le pilote&nbsp;: branches, issues, suites, et <b>Modifier les textes</b>.`,
-      `Change d’acte avec les boutons <b>Acte I, II, III</b>&nbsp;: deux clics. L’Acte III arrivera dans une prochaine version.`],
+      `Change d’acte avec les boutons <b>Acte I, II, III</b>&nbsp;: deux clics. `],
     maison: [`La Maison est un personnage. Les <b>Domaines</b> montent par la conquête, jamais par l’entraînement.`,
       `<b>Dépenser 1 jeton (+1 Menace)</b> demande deux clics&nbsp;: chaque grain d’épice dépensé me revient, à moi, à toi, à Giedi Prime.`,
       `Les horloges se cochent d’un clic. « Le désert remue » reste secrète&nbsp;: les joueurs ne la voient jamais.`],
@@ -826,6 +836,7 @@ const ACTIONS = {
   fait: (d, el) => { const ops = JSON.parse(el.dataset.ops); resultat(d.cle, 'ok', ops); },
   intermede: d => { etatLocalVue.inter = (d && d.v) || etatLocalVue.inter || (ACTE.num === 'I' ? 'I' : 'II'); ouvrirFen('Intermède', interHTML(etatLocalVue.inter)); $('#fen').dataset.vue = 'inter'; },
   interVoir: d => { etatLocalVue.inter = d.v; $('#fen .corps').innerHTML = interHTML(d.v); },
+  geste: d => { const t = TAB[d.t], g = t.gestes.find(x => x.id === d.g); let n = 0; while (E.faits[`${t.id}:g:${g.id}:${n}`]) n++; resultat(`${t.id}:g:${g.id}:${n}`, 'ok', g.ops); },
   interTel: d => maj(E => { E.intermede = E.intermede === d.v ? null : d.v; }),
   interChoix: d => { maj(soumission); const S = INTER[d.n].saynetes.find(x => x.agent === d.a), c = S.choix.find(x => x.id === d.c); resultat('inter-' + d.n + ':' + d.a, d.c, c.ops); },
   pilote: d => maj(E => { E.pilote = { cle: d.cle, etape: 0 }; E.lieux[d.cle] && (E.ambiance = TAB[d.cle].ambiance); }) && (etatLocalVue.onglet = 'tableau', etapeAuto(0), rendre()),
@@ -988,8 +999,8 @@ function projection(m) {
   const T = TAB[m.id];
   switch (m.type) {
     case 'tableau': {
-      const lire = (T.lire || []).map((x, k) => txt(`tableaux.${T.id}.lire.${k}`, x));
-      if (m.sub === 'lire') return `<div class="proj"><img class="grand" src="${esc(imgTab(T.id))}" alt=""><div><div class="sur">Tableau ${T.num}</div><h1>${esc(T.nom)}</h1><div class="lire">${paras(lire)}</div></div></div>`;
+      const lire = partieLire(T, m.part || 0).map((x, k) => txt(`tableaux.${T.id}.lire.${k}`, x));
+      if (m.sub === 'lire') return `<div class="proj"><img class="grand" src="${esc((T.images && T.images[m.part || 0]) || imgTab(T.id))}" alt=""><div><div class="sur">Tableau ${T.num}</div><h1>${esc(T.nom)}</h1><div class="lire">${paras(lire)}</div></div></div>`;
       return `<div class="proj seul"><img class="grand" src="${esc(imgTab(T.id))}" alt=""><div style="text-align:center"><div class="sur">Tableau ${T.num} · ${esc(T.public.type)}</div><h1>${esc(T.nom)}</h1></div></div>`;
     }
     case 'recit': {
