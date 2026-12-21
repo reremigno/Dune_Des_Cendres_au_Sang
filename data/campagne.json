@@ -445,7 +445,9 @@
      "melange": "Avant un test de Combat, 1 jeton de Mélange : réussite automatique (usage Voir, manuel §10)."
     }
    ],
-   "secret": "Les Sœurs t’ont appris les premiers rudiments de la Voix. Personne au Donjon ne sait jusqu’où ils vont. Faire plier le Conseil d’un mot serait facile ; le cercle obéirait, et s’en souviendrait."
+   "secret": "Les Sœurs t’ont appris les premiers rudiments de la Voix. Personne au Donjon ne sait jusqu’où ils vont. Faire plier le Conseil d’un mot serait facile ; le cercle obéirait, et s’en souviendrait.",
+   "image": "img/portraits/shizu.webp",
+   "imagePied": "img/portraits/shizu-pied.webp"
   },
   {
    "id": "jiro",
@@ -517,7 +519,9 @@
      "melange": "Identique."
     }
    ],
-   "secret": "Les dossiers ne viennent pas de nulle part : tu les tiens d’avant la mort de ton père, et tu n’en as parlé à personne. Tu sais aussi ce que diront les bouches : que la mort de l’aîné tombait bien pour les enfants de la Comtesse. Sa mère à lui, la répudiée, le croira."
+   "secret": "Les dossiers ne viennent pas de nulle part : tu les tiens d’avant la mort de ton père, et tu n’en as parlé à personne. Tu sais aussi ce que diront les bouches : que la mort de l’aîné tombait bien pour les enfants de la Comtesse. Sa mère à lui, la répudiée, le croira.",
+   "image": "img/portraits/jiro.webp",
+   "imagePied": "img/portraits/jiro-pied.webp"
   },
   {
    "id": "alice",
@@ -589,7 +593,9 @@
      "melange": "Identique."
     }
    ],
-   "secret": "Une Sœur sert toujours deux maîtres. Ta mission était de conduire l’héritière à l’École ; une autre, plus ancienne, te demande de rapporter au Chapitre tout ce que fera la Maison. Sur la rampe, tu aurais pu la retenir d’un mot. Tu l’as laissée choisir, et tu as noté le choix."
+   "secret": "Une Sœur sert toujours deux maîtres. Ta mission était de conduire l’héritière à l’École ; une autre, plus ancienne, te demande de rapporter au Chapitre tout ce que fera la Maison. Sur la rampe, tu aurais pu la retenir d’un mot. Tu l’as laissée choisir, et tu as noté le choix.",
+   "image": "img/portraits/alice.webp",
+   "imagePied": "img/portraits/alice-pied.webp"
   },
   {
    "id": "natalia",
@@ -661,7 +667,9 @@
      "melange": "Une fois par scène, 1 jeton : l’allié qui a raté relance ses deux dés, avec votre Discipline à la place de sa Compétence."
     }
    ],
-   "secret": "Sur le tarmac, tu as fait le calcul : l’aîné mort était le fils de la concubine chassée. Probabilité que cette première épouse tienne les enfants de la Comtesse pour responsables : haute. Qu’elle ait raison : hors de propos. Tu as rangé cette ennemie qu’on ne voit pas venir derrière ton front lisse."
+   "secret": "Sur le tarmac, tu as fait le calcul : l’aîné mort était le fils de la concubine chassée. Probabilité que cette première épouse tienne les enfants de la Comtesse pour responsables : haute. Qu’elle ait raison : hors de propos. Tu as rangé cette ennemie qu’on ne voit pas venir derrière ton front lisse.",
+   "image": "img/portraits/natalia.webp",
+   "imagePied": "img/portraits/natalia-pied.webp"
   },
   {
    "id": "zafir",
@@ -733,7 +741,9 @@
      "melange": "Au début d’une scène, si la réserve de Maison est vide, 1d20 ≤ Discipline : +1 jeton, une fois par séance. C’est la seule exception à la règle sans régénération ; à valider à la table."
     }
    ],
-   "secret": "Le Comte t’a laissé sur le monde natal avec un ordre : garder ses enfants. Tu n’as pas vu l’embuscade. On dit le désert ; aucune version ne te satisfait, et tu sais pourquoi : l’ost est parti au complet, et personne n’en est revenu pour raconter."
+   "secret": "Le Comte t’a laissé sur le monde natal avec un ordre : garder ses enfants. Tu n’as pas vu l’embuscade. On dit le désert ; aucune version ne te satisfait, et tu sais pourquoi : l’ost est parti au complet, et personne n’en est revenu pour raconter.",
+   "image": "img/portraits/zafir.webp",
+   "imagePied": "img/portraits/zafir-pied.webp"
   },
   {
    "id": "akira",
