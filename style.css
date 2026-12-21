@@ -264,3 +264,23 @@ body.agents #scene{background:transparent}
 .proj h1{font-size:clamp(34px,4.4vw,60px);border-bottom:1px solid var(--filet);box-shadow:0 3px 0 -2px var(--filet);padding-bottom:8px}
 .proj img.grand{border:1px solid var(--filet)}
 .proj .lire{font-size:clamp(17px,1.6vw,22px)}
+
+/* ---------- Atlas holographique ---------- */
+.carto .scene{position:relative}
+.carto .iso{display:none}
+.carto .balayage{display:none}
+.carto.holo{background:radial-gradient(ellipse at 50% 55%,#0b2a30 0%,#061418 55%,#020708 100%);border-color:#1d4c50;perspective:1500px;padding:6% 2% 10%}
+.carto.holo .scene{transform:rotateX(38deg) scale(.94);transform-origin:50% 62%;transform-style:preserve-3d;animation:holo-flotte 9s ease-in-out infinite}
+.carto.holo .scene > img:first-child{filter:grayscale(1) contrast(1.25) brightness(.55) sepia(1) hue-rotate(130deg) saturate(2.4) blur(1.6px);opacity:.42;mix-blend-mode:screen}
+.carto.holo .scene > img{-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 50%,#000 60%,transparent 100%)}
+.carto.holo .iso{display:block;position:absolute;inset:0;width:100%;height:100%;filter:blur(.5px) drop-shadow(0 0 3px rgba(80,255,235,.85)) drop-shadow(0 0 10px rgba(40,220,210,.45));mix-blend-mode:screen;animation:holo-pulse 4.5s ease-in-out infinite}
+.carto.holo .balayage{display:block;position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(120,255,240,.05) 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 0%,rgba(110,255,235,.10) 48%,transparent 52%);background-size:100% 100%,100% 300%;animation:holo-balaye 7s linear infinite;mix-blend-mode:screen}
+.carto.holo .mk{transform:translate(-50%,-50%) rotateX(-38deg)}
+.carto.holo .mk i{box-shadow:0 0 0 2px rgba(2,10,12,.7),0 0 12px 3px var(--c,#5ff)}
+.carto.holo .mk span{background:rgba(3,18,20,.72);color:#c9fff7;border:1px solid rgba(110,255,235,.35);text-shadow:0 0 6px rgba(80,255,235,.7);backdrop-filter:blur(2px)}
+.carto.holo .mk.cachee{opacity:.45}
+@keyframes holo-flotte{0%,100%{transform:rotateX(38deg) scale(.94) translateY(0)}50%{transform:rotateX(36deg) scale(.94) translateY(-6px)}}
+@keyframes holo-pulse{0%,100%{opacity:.92}50%{opacity:.7}}
+@keyframes holo-balaye{from{background-position:0 0,0 100%}to{background-position:0 0,0 -200%}}
+@media (prefers-reduced-motion:reduce){.carto.holo .scene,.carto.holo .iso,.carto.holo .balayage{animation:none}}
+@media (max-width:700px){.carto.holo .mk span{font-size:9px;padding:0 2px}.carto.holo .mk i{width:12px;height:12px}}
