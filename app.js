@@ -627,7 +627,7 @@ function posLieu(id, l) { const p = E.pos[id]; return p ? p : { x: l.x, y: l.y }
 function lieuxTous() { return [...ACTE.tableaux.map(t => ({ id: t.id, nom: t.nom, x: t.x, y: t.y, perso: false })), ...E.lieuxPerso.filter(l => (l.acte || 'I') === ACTE.num).map(l => ({ ...l, perso: true }))]; }
 function carteHTML(joueurs) {
   const Z = zoomEtat();
-  return `<div class="carto ${E.holo ? 'holo' : ''} ${Z.z > 1 ? 'zoome' : ''}" id="carto"><div class="zoom" style="transform:translate(${Z.x}px,${Z.y}px) scale(${Z.z});--z:${Z.z}"><div class="scene"><img src="${esc(ACTE.carte.image)}" alt="${esc(ACTE.carte.nom)}" draggable="false"><img class="iso" src="${esc(ACTE.carte.image.replace('.webp', '-iso.webp'))}" alt="" draggable="false" ${E.holo ? '' : 'loading="lazy"'}></div><div class="marques">
+  return `<div class="carto ${Z.z > 1 ? 'zoome' : ''}" id="carto"><div class="zoom" style="transform:translate(${Z.x}px,${Z.y}px) scale(${Z.z});--z:${Z.z}"><div class="scene"><img src="${esc(ACTE.carte.image)}" alt="${esc(ACTE.carte.nom)}" draggable="false"></div><div class="marques">
    ${lieuxTous().filter(l => !joueurs || (l.perso ? l.rev : E.lieux[l.id].rev)).map(l => {
      const st = l.perso ? { etat: l.etat || 'neutre', rev: l.rev } : E.lieux[l.id], p = posLieu(l.id, l);
      const coul = ETATS[st.rev || l.perso ? st.etat : 'cache'] || ETATS.neutre;
@@ -655,29 +655,15 @@ function vAtlas() {
      <div class="rang exp"><button class="b petit" data-act="edition">${etatLocalVue.edition ? 'Terminer l’édition' : 'Modifier le texte'}</button><button class="b petit ko" data-act="supprLieu" data-id="${id}" data-arme="Supprimer ce lieu ?">Supprimer le lieu</button></div>`;
   }
   return `<div class="titre-onglet"><h2>Atlas · ${esc(ACTE.carte.nom)}</h2><p>Les douze Tableaux de l’acte. ${expert() ? 'En Expérimenté, faites glisser un lieu pour le déplacer.' : 'Passez en Expérimenté (Cabinet) pour déplacer les lieux.'}</p></div>
-  <div class="deux"><div><div class="rang" style="margin-bottom:8px"><span class="sur" style="margin:0">Rendu</span><div class="seg"><button aria-pressed="${!E.holo}" data-act="holo" data-v="0">Carte</button><button aria-pressed="${!!E.holo}" data-act="holo" data-v="1">Hologramme</button></div><span class="petit doux">${E.holo ? 'partagé avec l’écran et les téléphones · déplacement des lieux en mode Carte' : 'partagé avec l’écran et les téléphones'}</span></div>${carteHTML(false)}<div class="rang exp"><input id="nomLieu" placeholder="Nom d’un nouveau lieu" style="flex:1;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="ajoutLieu">Ajouter un lieu</button><button class="b" data-act="posDefaut" data-arme="Replacer tous les lieux ?">Replacer les lieux d’origine</button></div></div>
+  <div class="deux"><div>${carteHTML(false)}<div class="rang exp"><input id="nomLieu" placeholder="Nom d’un nouveau lieu" style="flex:1;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="ajoutLieu">Ajouter un lieu</button><button class="b" data-act="posDefaut" data-arme="Replacer tous les lieux ?">Replacer les lieux d’origine</button></div></div>
   <div class="carte coins">${panneau}</div></div>`;
 }
-// En hologramme, les repères restent à plat (texte net au zoom) : on projette leur position sur la carte inclinée.
-const HOLO = { angle: 38, echelle: 0.94, origineY: 0.62, perspective: 1500 };
-function holoPlacer() {
-  const c = $('#carto'); if (!c || !c.classList.contains('holo')) return;
-  const z = c.querySelector('.zoom'), W = z.offsetWidth, H = z.offsetHeight, a = HOLO.angle * Math.PI / 180;
-  if (!H) { const i = c.querySelector('.scene img'); if (i) i.addEventListener('load', holoPlacer, { once: true }); return; }
-  c.querySelectorAll('.mk').forEach(m => {
-    const dx = (m.dataset.x / 100 - 0.5) * W * HOLO.echelle, dy = (m.dataset.y / 100 - HOLO.origineY) * H * HOLO.echelle;
-    const X = W / 2 + dx, Y = H * HOLO.origineY + dy * Math.cos(a), Zp = dy * Math.sin(a), k = HOLO.perspective / (HOLO.perspective - Zp);
-    m.style.left = ((W / 2 + (X - W / 2) * k) / W * 100) + '%'; m.style.top = ((H / 2 + (Y - H / 2) * k) / H * 100) + '%';
-  });
-}
-window.addEventListener('resize', holoPlacer);
 function brancherCarte() {
   const c = $('#carto'); if (!c) return;
-  holoPlacer();
   c.querySelectorAll('.mk').forEach(m => {
     m.addEventListener('pointerdown', ev => {
       const id = m.dataset.lieu;
-      if (!expert() || AGENTS || E.holo) return;
+      if (!expert() || AGENTS) return;
       ev.preventDefault(); m.setPointerCapture(ev.pointerId);
       let bouge = false;
       const mv = e => { const r = m.closest('.zoom').getBoundingClientRect(); bouge = true; m.style.left = clamp((e.clientX - r.left) / r.width * 100, 0, 100) + '%'; m.style.top = clamp((e.clientY - r.top) / r.height * 100, 0, 100) + '%'; };
@@ -840,7 +826,6 @@ const ACTIONS = {
   fait: (d, el) => { const ops = JSON.parse(el.dataset.ops); resultat(d.cle, 'ok', ops); },
   intermede: d => { etatLocalVue.inter = (d && d.v) || etatLocalVue.inter || (ACTE.num === 'I' ? 'I' : 'II'); ouvrirFen('Intermède', interHTML(etatLocalVue.inter)); $('#fen').dataset.vue = 'inter'; },
   interVoir: d => { etatLocalVue.inter = d.v; $('#fen .corps').innerHTML = interHTML(d.v); },
-  holo: d => maj(E => { E.holo = d.v === '1'; }),
   interTel: d => maj(E => { E.intermede = E.intermede === d.v ? null : d.v; }),
   interChoix: d => { maj(soumission); const S = INTER[d.n].saynetes.find(x => x.agent === d.a), c = S.choix.find(x => x.id === d.c); resultat('inter-' + d.n + ':' + d.a, d.c, c.ops); },
   pilote: d => maj(E => { E.pilote = { cle: d.cle, etape: 0 }; E.lieux[d.cle] && (E.ambiance = TAB[d.cle].ambiance); }) && (etatLocalVue.onglet = 'tableau', etapeAuto(0), rendre()),
@@ -939,7 +924,7 @@ function encoderMaj() {
   const M = E.maison;
   const o = { A: E.acte, s: M.statut, d: MAI.domaines.map(d => M.dom[d.id]), r: M.res, i: M.infl, g: M.regence ? 1 : 0, t: Object.keys(M.traits).filter(k => M.traits[k]), a: M.atouts.map(a => [a.nom, a.niv]),
     h: ACTE.horloges.filter(h => !h.secret).map(h => E.horl[h.id]), l: Object.fromEntries(Object.entries(E.lieux).map(([k, v]) => [k, (v.rev ? 1 : 0) + ':' + v.etat])),
-    p: Object.keys(E.vus.pnj), u: E.rel.pui, j: Object.keys(E.joues).filter(k => E.joues[k]), n: E.intermede || 0, h: E.holo ? 1 : 0, q: E.registre.slice(-40).map(r => [r.type, r.id || '', r.sub ?? '', r.src || '', r.titre]) };
+    p: Object.keys(E.vus.pnj), u: E.rel.pui, j: Object.keys(E.joues).filter(k => E.joues[k]), n: E.intermede || 0, q: E.registre.slice(-40).map(r => [r.type, r.id || '', r.sub ?? '', r.src || '', r.titre]) };
   return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 function decoderMaj(s) {
@@ -951,7 +936,7 @@ function decoderMaj(s) {
   AA.horloges.filter(h => !h.secret).forEach((h, k) => e.horl[h.id] = o.h[k]);
   Object.entries(o.l).forEach(([k, v]) => { const [r, et] = v.split(':'); if (e.lieux[k]) { e.lieux[k].rev = r === '1'; e.lieux[k].etat = et; } });
   o.p.forEach(id => e.vus.pnj[id] = true); e.rel.pui = o.u; Object.keys(e.joues).forEach(k => e.joues[k] = o.j.includes(k));
-  e.intermede = o.n || null; e.holo = !!o.h;
+  e.intermede = o.n || null;
   e.registre = o.q.map(([type, id, sub, src, titre]) => ({ k: uid(), type, id, sub: sub === '' ? undefined : sub, src, titre, ts: 0 }));
   return e;
 }
