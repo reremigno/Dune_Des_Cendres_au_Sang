@@ -293,3 +293,20 @@ body.agents #scene{background:transparent}
 .zoomctl button:hover{background:#fff}
 .carto.holo .zoomctl button{background:rgba(3,18,20,.8);color:#bffcf3;border-color:rgba(110,255,235,.4)}
 .carto.holo:not(.zoome) .mk span{font-size:10px}.carto.holo:not(.zoome) .mk i{width:14px;height:14px}
+
+/* ---------- Barre du haut sur téléphone ---------- */
+#onglets.fin{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+#onglets.deb{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+#onglets.deb.fin{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+@media (max-width:700px){
+ #barre .l1{padding:6px 10px;gap:8px}
+ #barre .marque{min-width:0;gap:8px}
+ #barre .marque > div{min-width:0}
+ #barre .marque img{width:26px;height:26px}
+ #barre .marque b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ #barre .marque span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .b-guide{padding:3px;flex:none}.b-guide span{display:none}
+ .b-action{flex:none;padding:4px 10px;font-size:13px;white-space:nowrap}
+ #onglets{padding:0 4px;scrollbar-width:none}#onglets::-webkit-scrollbar{display:none}
+ #onglets button{padding:8px 10px 7px;font-size:12px}
+}

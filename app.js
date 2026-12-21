@@ -225,12 +225,18 @@ document.addEventListener('click', ev => {
 });
 
 /* ======================================================================== rendu général */
+function ongletsBords() { const n = $('#onglets'); if (!n) return; n.classList.toggle('deb', n.scrollLeft > 4); n.classList.toggle('fin', n.scrollLeft + n.clientWidth < n.scrollWidth - 4); }
+document.addEventListener('scroll', e => { if (e.target && e.target.id === 'onglets') ongletsBords(); }, true);
+window.addEventListener('resize', ongletsBords);
 function rendre() {
   if (AGENTS) { rendreAgents(); return; }
   { const d = $('#fen'); if (d && d.open && d.dataset.vue === 'inter') d.querySelector('.corps').innerHTML = interHTML(etatLocalVue.inter); }
   $('#sousTitre').textContent = `Acte ${ACTE.num} · ${ACTE.titre}`;
   $('#liberer').hidden = !E.montre;
-  $('#onglets').innerHTML = ONGLETS.map(([id, nom]) => `<button role="tab" aria-selected="${etatLocalVue.onglet === id}" data-onglet="${id}">${nom}</button>`).join('');
+  { const nav = $('#onglets'), h = ONGLETS.map(([id, nom]) => `<button role="tab" aria-selected="${etatLocalVue.onglet === id}" data-onglet="${id}">${nom}</button>`).join('');
+    if (nav.dataset.h !== h) { const sl = nav.scrollLeft, change = nav.dataset.o !== etatLocalVue.onglet; nav.innerHTML = h; nav.dataset.h = h; nav.dataset.o = etatLocalVue.onglet; nav.scrollLeft = sl;
+      const sel = nav.querySelector('[aria-selected=true]'); if (sel && change) { const r = sel.offsetLeft + sel.offsetWidth / 2 - nav.clientWidth / 2; nav.scrollTo({ left: r, behavior: 'smooth' }); }
+      ongletsBords(); } }
   $$('.vue').forEach(v => v.classList.toggle('on', v.id === 'v-' + etatLocalVue.onglet));
   const f = VUES[etatLocalVue.onglet];
   const el = $('#v-' + etatLocalVue.onglet);
