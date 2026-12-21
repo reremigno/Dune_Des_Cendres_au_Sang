@@ -619,12 +619,14 @@ function vMaisonnee() {
 function posLieu(id, l) { const p = E.pos[id]; return p ? p : { x: l.x, y: l.y }; }
 function lieuxTous() { return [...ACTE.tableaux.map(t => ({ id: t.id, nom: t.nom, x: t.x, y: t.y, perso: false })), ...E.lieuxPerso.filter(l => (l.acte || 'I') === ACTE.num).map(l => ({ ...l, perso: true }))]; }
 function carteHTML(joueurs) {
-  return `<div class="carto ${E.holo ? 'holo' : ''}" id="carto"><div class="scene"><img src="${esc(ACTE.carte.image)}" alt="${esc(ACTE.carte.nom)}" draggable="false"><img class="iso" src="${esc(ACTE.carte.image.replace('.webp', '-iso.webp'))}" alt="" draggable="false" ${E.holo ? '' : 'loading="lazy"'}>
+  const Z = zoomEtat();
+  return `<div class="carto ${E.holo ? 'holo' : ''} ${Z.z > 1 ? 'zoome' : ''}" id="carto"><div class="zoom" style="transform:translate(${Z.x}px,${Z.y}px) scale(${Z.z});--z:${Z.z}"><div class="scene"><img src="${esc(ACTE.carte.image)}" alt="${esc(ACTE.carte.nom)}" draggable="false"><img class="iso" src="${esc(ACTE.carte.image.replace('.webp', '-iso.webp'))}" alt="" draggable="false" ${E.holo ? '' : 'loading="lazy"'}></div><div class="marques">
    ${lieuxTous().filter(l => !joueurs || (l.perso ? l.rev : E.lieux[l.id].rev)).map(l => {
      const st = l.perso ? { etat: l.etat || 'neutre', rev: l.rev } : E.lieux[l.id], p = posLieu(l.id, l);
      const coul = ETATS[st.rev || l.perso ? st.etat : 'cache'] || ETATS.neutre;
-     return `<button class="mk ${etatLocalVue.sel === l.id ? 'sel' : ''} ${!st.rev ? 'cachee' : ''}" data-lieu="${l.id}" style="left:${p.x}%;top:${p.y}%;--c:${coul[1]}"><i style="background:${coul[1]}"></i><span>${esc(l.nom)}</span></button>`;
-   }).join('')}</div><div class="balayage"></div></div>
+     return `<button class="mk ${etatLocalVue.sel === l.id ? 'sel' : ''} ${!st.rev ? 'cachee' : ''}" data-lieu="${l.id}" data-x="${p.x}" data-y="${p.y}" style="left:${p.x}%;top:${p.y}%;--c:${coul[1]}"><i style="background:${coul[1]}"></i><span>${esc(l.nom)}</span></button>`;
+   }).join('')}</div></div><div class="balayage"></div>
+   <div class="zoomctl"><button data-zoom="1" title="Zoomer" aria-label="Zoomer">+</button><button data-zoom="-1" title="Dézoomer" aria-label="Dézoomer">−</button><button data-zoom="0" title="Vue d’ensemble" aria-label="Vue d’ensemble">⤢</button></div></div>
    <div class="leg">${Object.entries(ETATS).filter(([k]) => !joueurs || k !== 'cache').map(([k, v]) => `<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join('')}</div>`;
 }
 function vAtlas() {
@@ -649,15 +651,29 @@ function vAtlas() {
   <div class="deux"><div><div class="rang" style="margin-bottom:8px"><span class="sur" style="margin:0">Rendu</span><div class="seg"><button aria-pressed="${!E.holo}" data-act="holo" data-v="0">Carte</button><button aria-pressed="${!!E.holo}" data-act="holo" data-v="1">Hologramme</button></div><span class="petit doux">${E.holo ? 'partagé avec l’écran et les téléphones · déplacement des lieux en mode Carte' : 'partagé avec l’écran et les téléphones'}</span></div>${carteHTML(false)}<div class="rang exp"><input id="nomLieu" placeholder="Nom d’un nouveau lieu" style="flex:1;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="ajoutLieu">Ajouter un lieu</button><button class="b" data-act="posDefaut" data-arme="Replacer tous les lieux ?">Replacer les lieux d’origine</button></div></div>
   <div class="carte coins">${panneau}</div></div>`;
 }
+// En hologramme, les repères restent à plat (texte net au zoom) : on projette leur position sur la carte inclinée.
+const HOLO = { angle: 38, echelle: 0.94, origineY: 0.62, perspective: 1500 };
+function holoPlacer() {
+  const c = $('#carto'); if (!c || !c.classList.contains('holo')) return;
+  const z = c.querySelector('.zoom'), W = z.offsetWidth, H = z.offsetHeight, a = HOLO.angle * Math.PI / 180;
+  if (!H) { const i = c.querySelector('.scene img'); if (i) i.addEventListener('load', holoPlacer, { once: true }); return; }
+  c.querySelectorAll('.mk').forEach(m => {
+    const dx = (m.dataset.x / 100 - 0.5) * W * HOLO.echelle, dy = (m.dataset.y / 100 - HOLO.origineY) * H * HOLO.echelle;
+    const X = W / 2 + dx, Y = H * HOLO.origineY + dy * Math.cos(a), Zp = dy * Math.sin(a), k = HOLO.perspective / (HOLO.perspective - Zp);
+    m.style.left = ((W / 2 + (X - W / 2) * k) / W * 100) + '%'; m.style.top = ((H / 2 + (Y - H / 2) * k) / H * 100) + '%';
+  });
+}
+window.addEventListener('resize', holoPlacer);
 function brancherCarte() {
   const c = $('#carto'); if (!c) return;
+  holoPlacer();
   c.querySelectorAll('.mk').forEach(m => {
     m.addEventListener('pointerdown', ev => {
       const id = m.dataset.lieu;
       if (!expert() || AGENTS || E.holo) return;
       ev.preventDefault(); m.setPointerCapture(ev.pointerId);
       let bouge = false;
-      const mv = e => { const r = c.getBoundingClientRect(); bouge = true; m.style.left = clamp((e.clientX - r.left) / r.width * 100, 0, 100) + '%'; m.style.top = clamp((e.clientY - r.top) / r.height * 100, 0, 100) + '%'; };
+      const mv = e => { const r = m.closest('.zoom').getBoundingClientRect(); bouge = true; m.style.left = clamp((e.clientX - r.left) / r.width * 100, 0, 100) + '%'; m.style.top = clamp((e.clientY - r.top) / r.height * 100, 0, 100) + '%'; };
       const up = e => { m.removeEventListener('pointermove', mv); m.removeEventListener('pointerup', up);
         if (bouge) { const x = parseFloat(m.style.left), y = parseFloat(m.style.top); maj(E => { const lp = E.lieuxPerso.find(l => l.id === id); if (lp) { lp.x = +x.toFixed(2); lp.y = +y.toFixed(2); } else E.pos[id] = { x: +x.toFixed(2), y: +y.toFixed(2) }; }); }
         else { etatLocalVue.sel = id; rendre(); } };
@@ -665,6 +681,48 @@ function brancherCarte() {
     });
     m.addEventListener('click', () => { if (expert() && !AGENTS) return; if (AGENTS) { etatLocalVue.selJ = m.dataset.lieu; rendreAgents(); } else { etatLocalVue.sel = m.dataset.lieu; rendre(); } });
   });
+}
+
+/* ---------- Zoom et déplacement de la carte (molette, pincement, glisser, boutons) ---------- */
+function zoomEtat() { etatLocalVue.zoom = etatLocalVue.zoom || {}; return etatLocalVue.zoom[ACTE.num] = etatLocalVue.zoom[ACTE.num] || { z: 1, x: 0, y: 0 }; }
+function zoomAppliquer(nz, cx, cy) {
+  const c = $('#carto'), w = c && c.querySelector('.zoom'); if (!w) return;
+  const Z = zoomEtat(), W = w.offsetWidth, H = w.offsetHeight;
+  nz = clamp(nz, 1, 5);
+  if (cx == null) { cx = W / 2; cy = H / 2; }
+  Z.x = cx - (cx - Z.x) * nz / Z.z; Z.y = cy - (cy - Z.y) * nz / Z.z; Z.z = nz;
+  Z.x = clamp(Z.x, W * (1 - Z.z), 0); Z.y = clamp(Z.y, H * (1 - Z.z), 0);
+  w.style.transform = `translate(${Z.x}px,${Z.y}px) scale(${Z.z})`; w.style.setProperty('--z', Z.z);
+  c.classList.toggle('zoome', Z.z > 1);
+}
+function zoomLocal(c, e) { const r = c.querySelector('.zoom').getBoundingClientRect(), Z = zoomEtat(); return [e.clientX - r.left + Z.x, e.clientY - r.top + Z.y]; }
+document.addEventListener('wheel', e => {
+  const c = e.target.closest && e.target.closest('#carto'); if (!c) return;
+  const Z = zoomEtat(); if (Z.z === 1 && e.deltaY > 0) return;
+  e.preventDefault(); const [x, y] = zoomLocal(c, e); zoomAppliquer(Z.z * (e.deltaY < 0 ? 1.18 : 1 / 1.18), x, y);
+}, { passive: false });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-zoom]'); if (!b) return; const Z = zoomEtat(), k = +b.dataset.zoom; zoomAppliquer(k === 0 ? 1 : Z.z * (k > 0 ? 1.5 : 1 / 1.5)); });
+document.addEventListener('dblclick', e => { const c = e.target.closest && e.target.closest('#carto'); if (!c || e.target.closest('.mk,.zoomctl')) return; const [x, y] = zoomLocal(c, e); zoomAppliquer(zoomEtat().z * 1.8, x, y); });
+{ const pts = new Map(); let base = null;
+  document.addEventListener('pointerdown', e => {
+    const c = e.target.closest && e.target.closest('#carto'); if (!c || e.target.closest('.mk,.zoomctl')) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { c.setPointerCapture(e.pointerId); } catch (_) {}
+    base = null;
+  });
+  document.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; const c = $('#carto'); if (!c) { pts.clear(); return; }
+    const av = pts.get(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const Z = zoomEtat();
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = { clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 };
+      if (base) { const [x, y] = zoomLocal(c, m); zoomAppliquer(Z.z * d / base, x, y); }
+      base = d; e.preventDefault();
+    } else if (pts.size === 1 && Z.z > 1) {
+      Z.x += e.clientX - av.x; Z.y += e.clientY - av.y; zoomAppliquer(Z.z); e.preventDefault();
+    }
+  });
+  const fin = e => { pts.delete(e.pointerId); base = null; };
+  document.addEventListener('pointerup', fin); document.addEventListener('pointercancel', fin);
 }
 
 /* ======================================================================== VISAGES et PUISSANCES */
