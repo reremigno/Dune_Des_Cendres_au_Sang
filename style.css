@@ -149,9 +149,9 @@ main{max-width:1320px;margin:0 auto;padding:20px 16px 80px}
 .carto .marques{position:absolute;inset:0}
 .carto img{display:block;width:100%;height:auto}
 .mk{position:absolute;transform:translate(-50%,-50%) scale(calc(1 / var(--z,1)));display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border:0;background:none;padding:0}
-.mk i{width:18px;height:18px;border:2px solid #fff;transform:rotate(45deg);box-shadow:0 0 0 1px rgba(0,0,0,.5);display:block}
+.mk i{width:12px;height:12px;border:1px solid #fff;transform:rotate(45deg);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5);display:block;margin:3px 0 2px}
 .mk span{font:600 12px var(--titre);color:#fff;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:nowrap;background:rgba(0,0,0,.35);padding:0 4px}
-.mk.sel i{outline:3px solid var(--or)}
+.mk.sel i{outline:2px solid var(--or);outline-offset:2px}
 .mk.cachee{opacity:.55}
 .leg{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--doux);margin:8px 0}
 .leg i{display:inline-block;width:11px;height:11px;transform:rotate(45deg);margin-right:6px;border:1px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
@@ -239,7 +239,7 @@ body,:root:not([data-theme=sombre]) body{background:var(--fond) var(--treillis) 
 *{border-radius:0!important}
 .carte.coins::before,.carte.coins::after{display:none}
 .carte{box-shadow:none;border:1px solid var(--filet);background:var(--papier)}
-.pips button,.monogramme,.mk i{transform:none}.monogramme span{transform:none}
+.pips button,.monogramme{transform:none}.monogramme span{transform:none}
 main{background:var(--voile);box-shadow:0 0 0 1px var(--filet);margin-top:18px;margin-bottom:18px}
 h1,h2,h3,h4{letter-spacing:.03em}
 h2{font-size:clamp(28px,3.2vw,40px)}
