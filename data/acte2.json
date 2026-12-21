@@ -2382,7 +2382,8 @@
      6,
      ""
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/neva.webp"
   },
   "kira": {
    "id": "kira",
@@ -2792,7 +2793,8 @@
      6,
      "Détecte le mensonge en affaires"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/corvath.webp"
   },
   "comtesse": {
    "id": "comtesse",
@@ -2874,7 +2876,8 @@
      6,
      "Aveuglée sur un point, lucide sur tout le reste"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/orin.webp"
   }
  },
  "banque": [

@@ -593,6 +593,7 @@ function vRegistre() {
 }
 
 /* ======================================================================== MAISONNÉE */
+function visage(p, cl) { return p.image ? `<img class="portrait ${cl || ''}" src="${esc(p.image)}" alt="">` : monogramme(p.nom); }
 function monogramme(nom) { return `<div class="monogramme"><span>${esc(nom.split(' ').map(x => x[0]).join('').slice(0, 2))}</span></div>`; }
 function codeSecret(id) { let h = 7; for (const c of id + 'nagara-wolf') h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36).slice(0, 5); }
 function ficheHTML(p, mj) {
@@ -740,7 +741,7 @@ function vVisages() {
 }
 function cartePnj(p) {
   const r = E.rel.pnj[p.id] || 0;
-  return `<div class="carte coins pnj"><div class="rang" style="flex-wrap:nowrap;align-items:flex-start">${monogramme(p.nom)}<div style="flex:1"><h3>${esc(p.nom)}</h3><div class="role">${esc(p.role)}</div>
+  return `<div class="carte coins pnj"><div class="rang" style="flex-wrap:nowrap;align-items:flex-start">${visage(p)}<div style="flex:1"><h3>${esc(p.nom)}</h3><div class="role">${esc(p.role)}</div>
    <div class="rang">${jauge('pnj', p.id, r)}${oeil({ type: 'pnj', id: p.id })}</div><p class="petit">Seuil d’interaction&nbsp;: <b>${signe(r) || '±0'}</b>${E.vus.pnj[p.id] ? ' · <span class="etiq ok">connu des joueurs</span>' : ''}</p></div></div>
    ${p.presence ? `<p class="petit"><b>Présence&nbsp;:</b> ${esc(p.presence)}</p>` : ''}
    ${p.profil ? `<p class="petit"><b>Profil&nbsp;:</b> ${esc(p.profil)}</p>` : ''}${p.talent ? `<p class="petit"><b>Talent&nbsp;:</b> ${esc(p.talent)}</p>` : ''}
@@ -1012,7 +1013,7 @@ function projection(m) {
       return `<div class="proj recit"><img class="grand" src="${esc((R.images && R.images[k]) || R.image)}" alt=""><div><div class="sur">${m.id === 'prologue' ? 'Prologue' : m.id === 'epilogue' ? 'Épilogue' : 'Clôture de l’Acte ' + AA.num}</div><h1>${esc(R.titre)}</h1><div class="lire">${paras(lst)}</div></div></div>`;
     }
     case 'image': return `<div class="proj seul"><img class="grand" src="${esc(m.src)}" alt="">${m.legende ? `<p style="text-align:center" class="sur">${esc(m.legende)}</p>` : ''}</div>`;
-    case 'pnj': { const p = PNJ[m.id]; return `<div class="proj seul"><div class="carte coins" style="text-align:center">${monogramme(p.nom)}<h1>${esc(p.nom)}</h1><p class="doux"><i>${esc(p.rolePublic || p.role)}</i></p><p style="font-size:20px">${esc(p.public || '')}</p></div></div>`; }
+    case 'pnj': { const p = PNJ[m.id]; return `<div class="proj seul"><div class="carte coins" style="text-align:center">${visage(p, 'grand-p')}<h1>${esc(p.nom)}</h1><p class="doux"><i>${esc(p.rolePublic || p.role)}</i></p><p style="font-size:20px">${esc(p.public || '')}</p></div></div>`; }
     case 'pui': { const p = PUID[m.id]; return `<div class="proj seul"><div class="carte coins" style="text-align:center"><div style="display:flex;justify-content:center">${emblem(p.id).replace('class="emb"', 'class="emb" style="width:120px;height:120px;color:' + esc(p.couleur) + '"')}</div><h1>${esc(p.nom)}</h1><p class="doux">${esc(p.sous)}</p>${p.texte && p.texte.presence ? `<p style="font-size:20px">${esc(p.texte.presence)}</p>` : ''}</div></div>`; }
     case 'lieu': {
       if (!T) { const l = E.lieuxPerso.find(x => x.id === m.id) || { nom: 'Lieu' }; return `<div class="proj seul"><div class="carte coins"><h1>${esc(l.nom)}</h1><p style="font-size:20px">${esc(txt('lieuPerso.' + m.id, l.texte || ''))}</p></div></div>`; }

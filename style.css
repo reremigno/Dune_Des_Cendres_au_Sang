@@ -310,3 +310,5 @@ body.agents #scene{background:transparent}
  #onglets{padding:0 4px;scrollbar-width:none}#onglets::-webkit-scrollbar{display:none}
  #onglets button{padding:8px 10px 7px;font-size:12px}
 }
+.portrait.grand-p{width:220px;height:220px;margin:0 auto 10px;display:block}
+.proj img.grand[src*="-pied"]{background:none;border:0;box-shadow:none;object-fit:contain}
