@@ -2000,7 +2000,7 @@
    "Shizu ne répondit pas. Elle regardait, au loin, par-delà les hangars et les grues, la ligne sombre des montagnes derrière lesquelles dormaient les Puits, l’Arsenal, les Greniers… son monde, son monde volé, qu’il allait falloir reprendre une étape à la fois.",
    "Le ciel d’ardoise ne connaissait pas le bleu. Mais pour la première fois, Shizu Nagara le regarda comme une chose qui lui appartenait. Et le poids du nom, sur ses épaules, cessa peu à peu d’être un fardeau pour devenir ce qu’il avait toujours été, sous le deuil et sous la peur : une arme."
   ],
-  "conseil": "Ce prologue s’adresse aux joueurs, pas seulement aux personnages : il installe le deuil, l’injustice et l’enjeu du nom. Enchaînez sur la première Phase Intrigue au Donjon (Tableau I), où la table choisira ses premières cibles sur l’Atlas. Posez d’emblée les horloges à zéro et la Maison au statut Naissante (1 jeton par agent). Le ton de l’Acte I est intime et politique : le danger vient d’en haut, pas des armées.",
+  "conseil": "Ce prologue s’adresse aux joueurs, pas seulement aux personnages : il installe le deuil, l’injustice et l’enjeu du nom. Enchaînez sur la scène d’introduction, La Hayate, qui apprend les règles pas à pas, puis sur la première Phase Intrigue au Donjon (Tableau I), où la table choisira ses premières cibles sur l’Atlas. Posez d’emblée les horloges à zéro et la Maison au statut Naissante (1 jeton par agent). Le ton de l’Acte I est intime et politique : le danger vient d’en haut, pas des armées.",
   "image": "img/scenes/prologue.webp",
   "ambiance": "Nordic Noir"
  },
@@ -2096,5 +2096,384 @@
    "sens": "la vérité de l’épice affleure",
    "texte": "Le MJ la coche en secret, surtout à la Cache. Pleine : des yeux harkonnen cherchent activement la fuite."
   }
- ]
+ ],
+ "navette": {
+  "titre": "La Hayate",
+  "sur": "Scène d’introduction",
+  "image": "img/tableaux/spatioport.webp",
+  "images": [
+   "img/tableaux/spatioport.webp",
+   "img/scenes/donjon-falaise.webp",
+   "img/scenes/donjon-eperon.webp"
+  ],
+  "titres": [
+   "L’embarquement",
+   "L’alerte",
+   "Le Donjon"
+  ],
+  "ambiance": "Starship Bridge",
+  "resume": "La famille gagne le Donjon à bord de la navette des Nagara. En vol, les pilotes tombent, un moteur tousse, un homme se tient à la trappe. Chaque agent a un geste à faire, et chaque geste apprend une règle.",
+  "lire": [
+   "La Hayate attend au bout de la piste, à l’écart des cargos de la Guilde. C’est la navette de la famille, un fuseau gris de quarante mètres que le Comte avait fait repeindre aux couleurs de la Maison : noir et indigo, le loup blanc sur la dérive. Elle a vingt ans, des sièges de cuir craquelé et une odeur de graisse chaude qu’aucun filtre n’a jamais chassée.",
+   "Les pilotes vous attendent au pied de la passerelle. Ren et Tamaki Oshiro, frère et sœur, ont conduit le Comte sur tous les mondes où il avait affaire. Ren s’incline devant Shizu plus bas qu’il ne l’a jamais fait. Tamaki regarde Jiro, puis Shizu, puis de nouveau Jiro, comme si elle venait de comprendre quelque chose qu’elle aurait préféré ignorer.",
+   "Sous l’aile bâbord, un mécanicien en combinaison grise referme un capot et se glisse par la trappe de service dans la soute moteur. « La vérification d’usage, dit Ren. Il redescend avant qu’on ferme. » Personne ne le voit redescendre. Plus tard, aucun de vous ne saura dire s’il portait une barbe.",
+   "La Comtesse n’est pas venue. Elle vous attend au Donjon, disait son message, à une heure de vol au-delà des falaises. La passerelle se replie, les moteurs prennent leur souffle, et le ciel d’ardoise vous avale.",
+   "◈",
+   "Vingt minutes de vol. Sous la carlingue défilent les terrasses grises, puis les premières failles, puis le vide bleu-noir des gorges qui mènent au Donjon.",
+   "Une odeur d’abord. Douceâtre, presque agréable, comme un clou de girofle oublié sur la braise. Elle sort des bouches d’aération du poste de pilotage.",
+   "Tamaki tousse une fois. Sa main glisse du manche et retombe sur sa cuisse, paume ouverte. Ren se tourne vers sa sœur, ouvre la bouche, et ce qui en sort n’est pas un mot. Il s’affaisse contre la verrière, les doigts encore crispés sur la manette des gaz.",
+   "Le moteur bâbord tousse à son tour. Un hoquet, un silence, un hoquet. La Hayate penche sur l’aile avec la patience des choses lourdes, et son nez descend vers la gorge.",
+   "Au fond de la cabine, la trappe de la soute moteur est ouverte. Le vent s’y engouffre en hurlant. Dans l’encadrement, un homme en combinaison grise boucle une ceinture à sa taille et vous regarde, sans hâte, comme on vérifie qu’un travail est fait.",
+   "Les deux héritiers de la Maison Nagara sont dans la même carlingue. La carlingue tombe.",
+   "◈",
+   "Le Donjon apparaît sur son éperon comme il apparaît toujours, sans grâce, enclume posée au bord du vide. Sur l’esplanade, la garnison court entre des fanaux allumés en plein jour.",
+   "La Hayate se pose. Ou plutôt, elle cesse de tomber, ce qui n’est pas tout à fait la même chose.",
+   "Quand la passerelle s’abaisse, la Comtesse est sur les marches. Elle n’a pas couru ; elle ne court jamais. Elle regarde ses enfants descendre l’un après l’autre, et vous la voyez compter. Une fois. Deux fois.",
+   "Derrière vous, on porte les pilotes hors de la carlingue. Quelqu’un, dans la garnison, demande à voix basse si l’on doit fermer les portes du hangar. Personne ne lui répond, parce que tout le monde pense la même chose : celui qui a fait cela connaissait l’heure du vol, le nom des pilotes et la place des sièges. Il savait que les deux héritiers monteraient ensemble. Il comptait là-dessus."
+  ],
+  "ouverture": [
+   "La famille au complet, sauf la Comtesse, regagne le Donjon à bord de la Hayate. Tous les agents joués sont à bord, avec les deux pilotes.",
+   "La scène dure une minute de fiction et une heure de jeu : le temps se fige entre les leçons, comme une suite de plans serrés.",
+   "Chaque leçon confie un geste à un agent et projette une règle. On peut changer l’ordre ; le compteur et l’horloge tiennent les comptes."
+  ],
+  "piste": {
+   "tenue": {
+    "nom": "Tenir la navette",
+    "seg": 6
+   },
+   "chute": {
+    "nom": "La chute",
+    "seg": 6
+   }
+  },
+  "lecons": [
+   {
+    "id": "test",
+    "pj": [
+     "akira",
+     "natalia",
+     "alice"
+    ],
+    "titre": "Le test",
+    "geste": "Nommer le poison",
+    "fiction": "Avant toute chose, savoir ce qui tue les pilotes, et si cela vous tue aussi.",
+    "comp": "analyse",
+    "diff": 1,
+    "princ": [
+     "verite",
+     "devoir"
+    ],
+    "jet": "Analyse, difficulté 1 (moyenne). Le joueur choisit son Principe : Vérité ou Devoir conviennent à un médecin.",
+    "regle": [
+     "Tu décris ce que fait ton agent.",
+     "Le MJ choisit la compétence et la difficulté, de 0 à 5.",
+     "Tu choisis un Principe. Si sa maxime colle à ton geste, elle compte.",
+     "Seuil = Compétence + Principe. Tu lances 2d20 : chaque dé égal ou inférieur au seuil est un succès.",
+     "Autant de succès que la difficulté, ou davantage : c’est réussi."
+    ],
+    "mj": "Laissez le joueur dire son geste avant de nommer la compétence. Faites-lui calculer son seuil à voix haute : c’est la seule fois.",
+    "issues": {
+     "r": "Le poison est nommé : un neurotoxique volatil, dosé pour un espace clos. Masques sur les visages. Tamaki survivra et pourra parler au Donjon.",
+     "e": "Les masques arrivent tard. Tout le monde a la tête lourde, et Tamaki ne se réveillera pas."
+    },
+    "ops": {
+     "r": [
+      [
+       "nav",
+       "tenue",
+       1
+      ]
+     ],
+     "e": [
+      [
+       "nav",
+       "chute",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "etendue",
+    "pj": [
+     "shizu",
+     "zafir",
+     "alice"
+    ],
+    "titre": "La tâche étendue",
+    "geste": "Prendre les commandes",
+    "fiction": "Ren ne lâche pas la manette. Il faut lui ouvrir les doigts un à un, puis tenir le manche contre le vent.",
+    "comp": "mobilite",
+    "diff": 2,
+    "princ": [
+     "devoir",
+     "domination"
+    ],
+    "spec": "Pilotage",
+    "jet": "Mobilité, difficulté 2, à chaque jet. Shizu a la Spécialisation Pilotage (ornithoptère) : on l’accepte pour la navette. Chaque succès noircit une case de « Tenir la navette ».",
+    "regle": [
+     "Certaines actions demandent plusieurs jets : les succès s’accumulent d’un jet à l’autre. Ici, Tenir la navette : 6 succès.",
+     "Pendant ce temps, une horloge avance : La chute prend 1 case à chaque tour. Six cases, c’est l’impact.",
+     "Si une Spécialisation s’applique, ou la maxime de ton Principe, chaque 1 vaut deux succès.",
+     "Un 20 sur un dé : complication. Le MJ en tire une conséquence."
+    ],
+    "regleOff": [
+     "Certaines actions demandent plusieurs jets : les succès s’accumulent d’un jet à l’autre. Ici, Tenir la navette : 6 succès.",
+     "Pendant ce temps, une horloge avance : La chute prend 1 case à chaque tour.",
+     "Avec une Spécialisation, chaque dé égal ou inférieur à la Compétence vaut deux succès.",
+     "Un 20 sur un dé : complication."
+    ],
+    "mj": "Le pilote lance à chaque tour ; après chaque jet, noircissez autant de cases que de succès, puis avancez La chute d’une case. Les autres leçons se glissent entre deux tours.",
+    "piste": true
+   },
+   {
+    "id": "aide",
+    "pj": [
+     "natalia",
+     "jiro",
+     "akira"
+    ],
+    "titre": "L’aide",
+    "geste": "Calculer la descente",
+    "fiction": "La gorge se resserre. Quelqu’un doit lire les instruments, compter les secondes et dire au pilote quand tirer.",
+    "comp": "analyse",
+    "diff": null,
+    "princ": [
+     "verite",
+     "foi"
+    ],
+    "jet": "L’agent aide le prochain jet de pilotage : il lance 1d20 à son propre seuil (Analyse + Principe).",
+    "regle": [
+     "Un agent peut aider le jet d’un autre : il lance 1d20, à son propre seuil.",
+     "Ses succès s’ajoutent à ceux de l’agent principal, à condition que celui-ci en obtienne au moins un.",
+     "On peut aider avec une autre compétence que celle du jet, si la fiction s’y prête."
+    ],
+    "mj": "Faites lancer l’aide en même temps que le pilote. Reportez les succès cumulés sur « Tenir la navette ».",
+    "piste": true
+   },
+   {
+    "id": "traits",
+    "pj": [
+     "alice",
+     "akira",
+     "zafir"
+    ],
+    "titre": "Les Traits",
+    "geste": "Fermer la soupape",
+    "fiction": "Dans la soute moteur, une cartouche est fixée sur l’échangeur de chaleur. Elle souffle le poison vers le cockpit. Il faut l’arracher sans respirer.",
+    "comp": "discipline",
+    "diff": 3,
+    "princ": [
+     "foi",
+     "domination"
+    ],
+    "trait": "Bene Gesserit",
+    "jet": "Discipline, difficulté 3 (ardue). Le Trait Bene Gesserit d’Alice (maîtrise du souffle) la ramène à 2.",
+    "regle": [
+     "Un Trait dit ce que l’on est : Bene Gesserit, Mentat, Noble, Honorable…",
+     "S’il aide, la difficulté baisse de 1. S’il gêne, elle monte de 1.",
+     "Il peut aussi rendre possible ce qui ne l’était pas, ou l’interdire.",
+     "Les Traits de la Maison jouent de même pour les jets de Maison."
+    ],
+    "mj": "Demandez au joueur quel Trait de sa fiche pourrait servir. S’il trouve, baissez la difficulté devant toute la table.",
+    "issues": {
+     "r": "La cartouche cède. Le moteur bâbord repart à mi-régime : La chute recule d’une case.",
+     "e": "L’agent respire le gaz. Le moteur reste muet, et son prochain jet prend +1 de difficulté."
+    },
+    "ops": {
+     "r": [
+      [
+       "nav",
+       "chute",
+       -1
+      ]
+     ],
+     "e": [
+      [
+       "nav",
+       "chute",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "id": "melange",
+    "pj": [
+     "zafir",
+     "alice",
+     "shizu"
+    ],
+    "titre": "Le Mélange et la Menace",
+    "geste": "L’homme à la trappe",
+    "fiction": "L’homme en gris a bouclé sa ceinture. Il va sauter. On ne l’arrêtera pas, mais on peut lui arracher quelque chose.",
+    "comp": "combat",
+    "diff": 3,
+    "princ": [
+     "justice",
+     "verite"
+    ],
+    "jet": "Combat ou Mobilité, difficulté 3. L’homme s’enfuit quoi qu’il arrive : le jet décide de ce qu’on lui arrache. Un jeton de la réserve donne un succès automatique.",
+    "regle": [
+     "La Maison a une réserve commune de Mélange : un jeton par agent au départ. Elle ne se reconstitue jamais d’elle-même.",
+     "Un jeton dépensé donne un succès automatique, ou rachète une complication.",
+     "Tout jeton dépensé passe au MJ en Menace, un pour un. La Menace, c’est ce qu’il vous opposera.",
+     "Un jeton gardé jusqu’à la fin de l’acte devient un point de progression."
+    ],
+    "regleOff": [
+     "Les succès en trop deviennent de l’Impulsion, réserve commune du groupe.",
+     "L’Impulsion achète des d20 supplémentaires (5 dés au plus) ou des informations.",
+     "Le MJ dispose de la Menace pour compliquer vos vies ; certains choix la nourrissent.",
+     "La Détermination, rare, donne une réussite automatique quand un Principe est en jeu."
+    ],
+    "mj": "Proposez le jeton avant le jet : c’est le moment de montrer qu’une victoire peut coûter cher plus tard. Si la réserve n’est pas amorcée, faites-le au Prologue.",
+    "issues": {
+     "r": "L’agent arrache un lambeau de manche avant le saut. Cousue dedans, une étiquette de stock du Spatioport. L’homme s’éloigne sous son suspenseur, porté contre le ciel comme une feuille morte qui aurait choisi sa direction.",
+     "e": "La main se referme sur le vide. L’homme s’éloigne sous son suspenseur, et la trappe ouverte secoue la carlingue."
+    },
+    "ops": {
+     "r": [],
+     "e": [
+      [
+       "nav",
+       "chute",
+       1
+      ]
+     ]
+    },
+    "jeton": true
+   },
+   {
+    "id": "compli",
+    "pj": [
+     "jiro",
+     "natalia",
+     "shizu"
+    ],
+    "titre": "La complication",
+    "geste": "Parler au Donjon",
+    "fiction": "La fréquence du Donjon grésille. Il faut qu’on allume l’éperon et qu’on enferme les mécaniciens du hangar, sans annoncer à toute la planète que les héritiers sont en train de mourir.",
+    "comp": "rhetorique",
+    "diff": 2,
+    "princ": [
+     "devoir",
+     "foi"
+    ],
+    "jet": "Rhétorique, difficulté 2. Sur un échec de peu, le joueur peut accepter une réussite mitigée : la fréquence était écoutée.",
+    "regle": [
+     "Un 20 sur un dé : complication. Le jet peut réussir quand même, mais quelque chose se gâte.",
+     "Raté de peu ? Tu peux transformer l’échec en réussite mitigée en acceptant une complication.",
+     "Une complication se rachète avec un jeton de Mélange."
+    ],
+    "mj": "Annoncez la complication avant d’offrir la réussite mitigée : le joueur choisit en connaissant le prix.",
+    "issues": {
+     "r": "L’éperon s’allume, le hangar est bouclé. La garnison guide la descente.",
+     "m": "L’éperon s’allume, mais la fréquence était écoutée : Vael saura avant la nuit que les héritiers ont survécu.",
+     "e": "La liaison se perd dans le grésillement. Vous descendrez sans guide."
+    },
+    "ops": {
+     "r": [
+      [
+       "nav",
+       "tenue",
+       1
+      ]
+     ],
+     "m": [
+      [
+       "nav",
+       "tenue",
+       1
+      ],
+      [
+       "horl",
+       "vael",
+       1
+      ]
+     ],
+     "e": [
+      [
+       "nav",
+       "chute",
+       1
+      ]
+     ]
+    }
+   }
+  ],
+  "pose": {
+   "texte": "Quand « Tenir la navette » atteint 6 avant « La chute », la Hayate se pose sur l’éperon. Si La chute arrive à 6 la première, elle s’écrase dans les éboulis au pied du Donjon : personne ne meurt, mais chaque agent garde une blessure à décrire et la garnison a tout vu.",
+   "lib": {
+    "pose": "Posée sur l’éperon",
+    "dure": "Écrasée dans les éboulis"
+   },
+   "ops": {
+    "pose": [
+     [
+      "infl",
+      1
+     ]
+    ],
+    "dure": [
+     [
+      "menace",
+      1
+     ],
+     [
+      "horl",
+      "cercle",
+      1
+     ]
+    ]
+   },
+   "fx": {
+    "pose": "Les vassaux ont vu l’héritière poser la navette elle-même : Influence +1.",
+    "dure": "On a vu la Maison tomber du ciel : Menace +1 et « Soupçons du cercle » +1."
+   }
+  },
+  "indices": [
+   "Le poison : un neurotoxique volatil, dosé pour un cockpit. Pas un produit de contrebande : du matériel de professionnel.",
+   "La cartouche : fixée sur l’échangeur de chaleur, réglée pour se vider vingt minutes après le décollage. L’homme savait la durée du vol.",
+   "L’étiquette de stock (si Zafir ou un autre l’a arrachée) : du matériel du Spatioport. Elle mène au Tableau IV.",
+   "Tamaki (si elle survit) : l’homme avait un badge d’équipe du hangar. Elle ne l’avait jamais vu avant ce matin."
+  ],
+  "verite": "Ce qui s’est vraiment passé (MJ seul) : Vael a payé l’homme, sur ordre venu d’en haut. Avec les deux héritiers morts, la Comtesse resterait seule, la lignée éteinte, et l’annexion des fiefs deviendrait une simple formalité. L’assassin a quitté le monde par le Spatioport le soir même ; ne le faites reparaître que si la table remonte sa piste.",
+  "choix": {
+   "intro": "Au Donjon, quelqu’un finit par le dire à voix haute : tant que Shizu et Jiro voyagent ensemble, un seul coup suffit à éteindre la Maison.",
+   "conseil": "Poussez la table vers ce choix sans le lui imposer. Natalia peut le formuler en Mentat (« deux héritiers dans une carlingue, c’est une seule cible »), Zafir en garde du corps, la Comtesse en mère qui a compté deux fois sur les marches.",
+   "opts": [
+    {
+     "id": "separer",
+     "nom": "Séparer les héritiers",
+     "texte": "Shizu et Jiro ne voyagent plus ensemble et ne siègent plus ensemble hors du Donjon. Chaque expédition emporte l’un ou l’autre, jamais les deux. La table doit désormais se partager."
+    },
+    {
+     "id": "ensemble",
+     "nom": "Rester ensemble",
+     "texte": "La famille refuse de céder à la peur. Les héritiers restent côte à côte, et l’ennemi garde sa cible unique."
+    }
+   ],
+   "ops": {
+    "separer": [
+     [
+      "flag",
+      "separes",
+      true
+     ]
+    ],
+    "ensemble": [
+     [
+      "menace",
+      1
+     ],
+     [
+      "horl",
+      "cercle",
+      1
+     ]
+    ]
+   }
+  },
+  "liberte": "La Maison est rentrée. À partir d’ici, la table choisit ses cibles sur l’Atlas, en commençant par le premier Conseil au Donjon (Tableau I)."
+ }
 }

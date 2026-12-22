@@ -26,6 +26,10 @@ const MAI = CAMP.maison;
 const FORGE = window.DUNE_DONNEES.forge || null;
 if (FORGE) FORGE.traits.forEach(t => { if (!MAI.traits.some(x => x.id === t.id)) MAI.traits.push(t); });
 const FX = () => E.forge || {};
+const NAV = () => ACTE.num === 'I' ? ACTE.navette || null : null;
+const NAVD = () => (ACTES.I || {}).navette;
+const COMPN = { analyse: 'Analyse', combat: 'Combat', discipline: 'Discipline', mobilite: 'Mobilité', rhetorique: 'Rhétorique' };
+const PRINN = { devoir: 'Devoir', domination: 'Domination', foi: 'Foi', justice: 'Justice', verite: 'Vérité' };
 const forgeScellee = () => !!(E.faits && E.faits.forge);
 const devise = () => (FX().devise || '').trim();
 const mondeNatal = () => (FX().monde || '').trim();
@@ -144,6 +148,7 @@ const CHEMIN = {
   domFixe: o => [['maison', 'dom', o[1]], () => o[2]],
   spec: o => [['maison', 'spec'], () => o[1]],
   flag: o => [['maison', o[1]], () => o[2]],
+  nav: o => [['navette', o[1]], v => clamp(v + o[2], 0, 6)],
   atout: o => [['maison', 'atouts'], v => [...v, { nom: o[1], niv: o[2], id: uid() }]],
 };
 const lirePath = p => p.reduce((a, k) => a == null ? a : a[k], E);
@@ -169,10 +174,11 @@ function fxTexte(ops) {
       case 'pui': return `${PUID[o[1]].nom} ${signe(o[2])}`;
       case 'puiFixe': return `${PUID[o[1]].nom} à ${o[2]}`;
       case 'resZero': return 'réserve à zéro';
+      case 'nav': return `« ${o[1] === 'tenue' ? 'Tenir la navette' : 'La chute'} » ${signe(o[2])}`;
       case 'domFixe': return `${(MAI.domaines.find(d => d.id === o[1]) || {}).nom} ${o[2]}`;
       case 'spec': return 'vocation ' + ((FORGE.vocs.find(v => v.id === o[1]) || {}).nom || o[1]);
       case 'pnj': return `${PNJ[o[1]].nom} ${signe(o[2])}`;
-      case 'flag': return ({ regence: 'régence affermie', production: 'production stabilisée', comtesseMorte: 'la Comtesse est morte', effondrement: 'la réserve ne se reconstitue plus', poison: 'la voie du poison ouverte' })[o[1]] || o[1];
+      case 'flag': return ({ regence: 'régence affermie', production: 'production stabilisée', comtesseMorte: 'la Comtesse est morte', effondrement: 'la réserve ne se reconstitue plus', poison: 'la voie du poison ouverte', separes: 'les héritiers voyagent séparément' })[o[1]] || o[1];
       case 'atout': return `Atout « ${o[1]} » (niv.${NB}${o[2]})`;
     }
   }).join(' · ');
@@ -202,6 +208,8 @@ function titreMontre(m) {
     case 'pj': return PJID[m.id].nom;
     case 'maison': return 'La Maison Nagara';
     case 'forge': return 'La fiche de la Maison';
+    case 'regle': return 'Leçon ' + (+m.id + 1) + ' · ' + NAVD().lecons[m.id].titre;
+    case 'navpiste': return 'La Hayate · la descente';
     case 'horloges': return 'Les horloges';
     default: return m.type;
   }
@@ -349,10 +357,10 @@ function vTableau() {
 }
 const cleJ = cle => ['prologue', 'cloture', 'epilogue'].includes(cle) ? cle + '-' + ACTE.num : cle;
 const suivant = () => ({ I: 'II', II: 'III' })[ACTE.num] && ACTES[({ I: 'II', II: 'III' })[ACTE.num]] ? ({ I: 'II', II: 'III' })[ACTE.num] : null;
-function nomPilote(cle) { return cle === 'prologue' ? 'Prologue · ' + ACTE.prologue.titre : cle === 'cloture' ? 'Clôture et Épilogue' : `Tableau ${TAB[cle].num} · ${TAB[cle].nom}`; }
+function nomPilote(cle) { return cle === 'navette' ? NAV().sur + ' · ' + NAV().titre : cle === 'prologue' ? 'Prologue · ' + ACTE.prologue.titre : cle === 'cloture' ? 'Clôture et Épilogue' : `Tableau ${TAB[cle].num} · ${TAB[cle].nom}`; }
 function reco() { return (ACTE.ordre || ORDRE_RECO).find(id => E.tableaux[id] !== 'joue' && TAB[id] && !TAB[id].declenche && (E.lieux[id] || {}).rev !== false); }
 function vChoix() {
-  const r = E.tableaux[cleJ('prologue')] === 'joue' ? reco() : 'prologue';
+  const r = E.tableaux[cleJ('prologue')] === 'joue' ? (NAV() && E.tableaux.navette !== 'joue' ? 'navette' : reco()) : 'prologue';
   const carteT = t => {
     const st = E.lieux[t.id] || {}, joue = E.tableaux[t.id] === 'joue';
     const cache = !st.rev;
@@ -366,6 +374,7 @@ function vChoix() {
    <div class="choix-t" style="margin-top:14px">
     ${ACTE.num === 'I' && FORGE ? `<button class="tcarte ${forgeScellee() ? 'fini' : 'reco'}" data-act="forge"><img src="img/blason/loup-grand.png" alt="" style="object-fit:contain;background:var(--papier2)"><span><span class="sur">Séance zéro · avant tout</span><b>La Forge</b>${forgeScellee() ? `${esc(mondeNatal())} · «${NB}${esc(devise())}${NB}»<span class="etiq ok">scellée</span>` : 'La table crée le monde natal et la Maison <span class="etiq vin">à faire en premier</span>'}</span></button>` : ''}
     <button class="tcarte ${r === 'prologue' && forgeScellee() ? 'reco' : ''} ${E.tableaux[cleJ('prologue')] === 'joue' ? 'fini' : ''}" data-act="pilote" data-cle="prologue"><img src="${esc(ACTE.prologue.image)}" alt=""><span><span class="sur">Ouverture</span><b>Prologue</b>${esc(ACTE.prologue.titre)}${r === 'prologue' ? ' <span class="etiq vin">conseillé</span>' : ''}</span></button>
+    ${NAV() ? `<button class="tcarte ${r === 'navette' ? 'reco' : ''} ${E.tableaux.navette === 'joue' ? 'fini' : ''}" data-act="pilote" data-cle="navette"><img src="${esc(NAV().images[0])}" alt=""><span><span class="sur">${esc(NAV().sur)}</span><b>${esc(NAV().titre)}</b>Six leçons pour apprendre les règles${r === 'navette' ? ' <span class="etiq vin">conseillé</span>' : ''}${E.tableaux.navette === 'joue' ? '<span class="etiq ok">jouée</span>' : ''}</span></button>` : ''}
     ${ACTE.tableaux.map(carteT).join('')}
     <button class="tcarte ${E.tableaux[cleJ('cloture')] === 'joue' ? 'fini' : ''}" data-act="pilote" data-cle="cloture"><img src="${esc(ACTE.cloture.image)}" alt=""><span><span class="sur">Fin de l’acte</span><b>Clôture et Épilogue</b>${esc(ACTE.epilogue.titre)}</span></button>
    </div></div>
@@ -377,7 +386,7 @@ function vChoix() {
 }
 function resumeMaison() {
   const M = E.maison;
-  return `<p><b>Statut&nbsp;:</b> ${esc((MAI.statuts.find(s => s.id === M.statut) || {}).nom)} · <b>Réserve&nbsp;:</b> ${M.res} · <b>Menace&nbsp;:</b> ${M.menace} · <b>Influence&nbsp;:</b> ${M.infl}${M.regence || ACTE.num !== 'I' ? '' : ' · <span class="etiq ko">régence non affermie : +1 aux actions de Maison</span>'}</p>
+  return `<p><b>Statut&nbsp;:</b> ${esc((MAI.statuts.find(s => s.id === M.statut) || {}).nom)} · <b>Réserve&nbsp;:</b> ${M.res} · <b>Menace&nbsp;:</b> ${M.menace} · <b>Influence&nbsp;:</b> ${M.infl}${M.regence || ACTE.num !== 'I' ? '' : ' · <span class="etiq ko">régence non affermie : +1 aux actions de Maison</span>'}${M.separes && ACTE.num === 'I' ? ' · <span class="etiq">héritiers séparés</span>' : ''}</p>
   <p class="petit">${MAI.domaines.map(d => `${d.nom}${NB}${M.dom[d.id]}`).join(' · ')}</p>
   ${ACTE.horloges.map(h => `<div class="petit">${esc(h.nom)}${h.secret ? ' <span class="doux">(secrète)</span>' : ''} ${E.horl[h.id]}/${h.seg}</div><div class="horloge" style="margin-bottom:6px">${Array.from({ length: h.seg }, (_, i) => `<button class="${i < E.horl[h.id] ? 'on' : ''}" data-act="horl" data-id="${h.id}" data-n="${i + 1}" aria-label="${esc(h.nom)} ${i + 1}"></button>`).join('')}</div>`).join('')}`;
 }
@@ -385,6 +394,7 @@ function resumeMaison() {
 // --------- étapes du pilote
 function forgeRappel() { return ACTE.num === 'I' && FORGE && !forgeScellee() ? '<div class="spoiler"><b>Séance zéro</b>La Maison n’est pas encore scellée. La campagne commence par la Forge : <button class="b petit" data-act="forge">Ouvrir la séance zéro</button></div>' : ''; }
 function etapes(cle) {
+  if (cle === 'navette') return navEtapes();
   if (cle === 'prologue') {
     const parts = morceaux(ACTE.prologue.lire);
     return [{ id: 'ouv', nom: 'Ouverture', auto: { type: 'image', src: ACTE.couverture, legende: 'Des Cendres au Sang · Acte ' + ACTE.num } },
@@ -414,7 +424,8 @@ function vPilote() {
    ${i < et.length - 1 ? `<button class="b plein" data-act="etape" data-n="${i + 1}">Étape suivante${et[i + 1].auto ? ' · projetée' : ''}</button>` : ''}</div>`;
   const montreIci = e.auto && estMontre(e.auto) ? '<span class="annonce">Projetée aux joueurs</span>' : (e.auto ? `<div class="rang">${oeil(e.auto)}<span class="petit doux">Projeter de nouveau</span></div>` : '');
   let corps;
-  if (p.cle === 'prologue') corps = etapeRecit(e, i);
+  if (p.cle === 'navette') corps = etapeNavette(e);
+  else if (p.cle === 'prologue') corps = etapeRecit(e, i);
   else if (p.cle === 'cloture') corps = etapeCloture(e, i);
   else corps = etapeTableau(TAB[p.cle], e);
   return nav + `<div class="carte coins">${montreIci}${corps}${bas}</div>` + (expert() && TAB[p.cle] ? `<details class="volet exp"><summary>Fiche complète du Tableau (micro-gestion)</summary><div>${ficheTableau(TAB[p.cle])}</div></details>` : '');
@@ -426,11 +437,11 @@ function etapeRecit(e, i) {
   const P = ACTE.prologue, parts = morceaux(P.lire);
   if (e.id === 'ouv') return forgeRappel() + consigne(['Lancez le générique de l’acte, puis laissez la couverture à l’écran.', ACTE.num === 'I' ? 'Présentez la table&nbsp;: une Maison mineure, un deuil, un nom trop lourd.' : 'Rappelez où en est la Maison, puis laissez le récit faire le reste.', 'Passez au récit quand le silence s’installe.'])
     + `<div class="pilote"><img class="illus" src="${esc(ACTE.couverture)}" alt=""><div><p><a class="b" href="${esc(ACTE.generique)}" target="_blank" rel="noopener">♪ Générique (YouTube)</a></p><p class="doux">Ambiance conseillée pour le Prologue&nbsp;: « ${esc(P.ambiance)} » (Tabletop Audio).</p><div class="rang"><button class="b" data-act="ambiance" data-v="${esc(P.ambiance)}">Noter cette ambiance</button></div><p class="petit doux">Mots clés de l’illustration&nbsp;: ${esc(P.motscles)}</p></div></div>`;
-  if (e.id === 'lancer') return consigne(['Lisez le conseil ci-dessous pour vous, pas pour la table.', 'Vérifiez dans Maisonnée qui joue&nbsp;: l’amorce compte ' + quota() + ' jeton' + (quota() > 1 ? 's' : '') + ' par agent joué.', 'Amorcez la réserve, puis passez au Tableau I.'])
+  if (e.id === 'lancer') return consigne(['Lisez le conseil ci-dessous pour vous, pas pour la table.', 'Vérifiez dans Maisonnée qui joue&nbsp;: l’amorce compte ' + quota() + ' jeton' + (quota() > 1 ? 's' : '') + ' par agent joué.', NAV() ? 'Amorcez la réserve&nbsp;: la leçon du Mélange s’en servira. Puis embarquez sur la Hayate.' : 'Amorcez la réserve, puis passez au Tableau I.'])
     + forgeRappel() + `<div class="encadre"><b>${ACTE.num === 'I' ? 'Lancer la campagne' : 'Lancer l’Acte ' + ACTE.num}</b>${ed(cleJ('prologue') + '.conseil', P.conseil)}</div>${repriseHTML()}
     <p>Agents joués&nbsp;: <b>${joues().map(p => esc(p.nom)).join(', ') || 'aucun'}</b>, soit une amorce de <b>${joues().length * quota()}</b>${NB}jeton${joues().length * quota() > 1 ? 's' : ''}.</p>
     <div class="rang">${E.maison.amorce ? '<span class="etiq ok">Réserve amorcée</span>' : `<button class="b plein" data-act="amorce" data-arme="Confirmer l’amorce ?">Amorcer la réserve (${joues().length * quota()})</button>`}
-    <button class="b ok" data-act="finTableau" data-cle="prologue">Prologue joué, choisir un Tableau</button></div>`;
+    ${NAV() ? '<button class="b ok" data-act="enchainer" data-cle="prologue" data-v="navette">Prologue joué, embarquer sur la Hayate</button><button class="b" data-act="finTableau" data-cle="prologue">Choisir un Tableau</button>' : '<button class="b ok" data-act="finTableau" data-cle="prologue">Prologue joué, choisir un Tableau</button>'}</div>`;
   const k = +e.id.slice(1), txt = parts[k];
   return consigne([k === 0 ? 'Lisez à voix haute, lentement&nbsp;: le texte est projeté en même temps.' : 'Continuez la lecture. Chaque passage est projeté à son tour.', ACTE.num === 'I' ? 'Ne commentez rien&nbsp;: le Prologue installe le deuil et l’enjeu du nom.' : 'Ne commentez rien&nbsp;: le Prologue installe la cage dorée et la chaleur d’Arrakis.', `Passage ${k + 1} sur ${parts.length}.`])
     + lireBloc(P.titres && P.titres[k] ? P.titres[k] : 'À lire aux joueurs', txt, cleJ('prologue') + '.lire.' + k);
@@ -451,6 +462,88 @@ function etapeCloture(e) {
   const k = +e.id.slice(1);
   return consigne(['Lisez l’Épilogue en générique de fin&nbsp;: chaque passage est projeté.', k === parts.length - 1 ? 'Dernier passage&nbsp;: les joueurs savent, les agents non. Laissez le silence.' : 'Un personnage par passage.', `Passage ${k + 1} sur ${parts.length}.`])
     + lireBloc('À lire aux joueurs', parts[k], cleJ('epilogue') + '.lire.' + k);
+}
+
+// --------- scène d'introduction : la Hayate
+function navEtapes() {
+  const N = NAV(), R = k => ({ type: 'recit', id: 'navette', sub: k, acte: 'I' });
+  return [{ id: 'ouv', nom: 'Ouverture', auto: { type: 'image', src: N.image, legende: N.sur + ' · ' + N.titre } },
+    { id: 'r0', nom: N.titres[0], auto: R(0) }, { id: 'r1', nom: N.titres[1], auto: R(1) },
+    ...N.lecons.map((L, k) => ({ id: 'l' + k, nom: 'Leçon ' + (k + 1) + ' · ' + L.titre, auto: { type: 'regle', id: k } })),
+    { id: 'pose', nom: 'L’atterrissage', auto: { type: 'navpiste' } },
+    { id: 'r2', nom: N.titres[2], auto: R(2) },
+    { id: 'choix', nom: 'Les deux héritiers' }, { id: 'fin', nom: 'La Maison est rentrée' }];
+}
+const navLecon = L => L.pj.find(id => E.joues[id] && !E.morts[id]) || null;
+function navAgent(L) { const id = navLecon(L), p = PJID[id || L.pj[0]]; return { id, p, c: p.competences[L.comp] || [0, ''] }; }
+function navPiste(clic) {
+  const N = NAVD(), s = E.navette || {};
+  return ['tenue', 'chute'].map(k => { const P = N.piste[k], v = s[k] || 0;
+    return `<div class="${clic ? 'petit' : ''}" style="margin-top:8px"><b>${esc(P.nom)}</b> ${v}/${P.seg}${k === 'chute' ? '<span class="doux"> · à ' + P.seg + ', l’impact</span>' : '<span class="doux"> · à ' + P.seg + ', la navette est posée</span>'}</div>
+     <div class="horloge ${k === 'chute' ? 'chute' : 'tenue'}" style="max-width:560px">${Array.from({ length: P.seg }, (_, i) => `<button ${clic ? `data-act="navPas" data-k="${k}" data-n="${i + 1}"` : 'tabindex="-1"'} class="${i < v ? 'on' : ''}" aria-label="${esc(P.nom)} ${i + 1}"></button>`).join('')}</div>`; }).join('');
+}
+function navOps(cle, ch) {
+  const N = NAVD(), k = cle.split(':')[1];
+  if (k === 'jeton') return [['res', -1], ['menace', 1]];
+  if (k === 'pose') return N.pose.ops[ch] || [];
+  if (k === 'choix') return N.choix.ops[ch] || [];
+  const L = N.lecons.find(x => x.id === k); return ((L || {}).ops || {})[ch] || [];
+}
+function etapeNavette(e) {
+  const N = NAV(), parts = morceaux(N.lire);
+  if (e.id === 'ouv') {
+    const lignes = N.lecons.map((L, k) => { const a = navAgent(L); return `<tr><td>${k + 1}. ${esc(L.titre)}</td><td>${esc(L.geste)}</td><td>${a.id ? esc(a.p.nom) : `<span class="doux">${esc(a.p.nom)}, non joué&nbsp;: confiez le geste à un autre agent</span>`}</td></tr>`; }).join('');
+    return consigne(['Vérifiez dans Maisonnée qui joue&nbsp;: la console confie chaque leçon au bon agent.', 'L’image du spatioport est projetée. Lancez l’ambiance.', 'Passez à l’embarquement&nbsp;: le texte est projeté.'])
+      + `<div class="pilote"><img class="illus" src="${esc(N.images[0])}" alt=""><div>${N.ouverture.map(x => `<p>${esc(x)}</p>`).join('')}
+       <p><b>Ambiance&nbsp;:</b> « ${esc(N.ambiance)} » <span class="doux">(Tabletop Audio)</span> <button class="b petit" data-act="ambiance" data-v="${esc(N.ambiance)}">Noter cette ambiance</button></p></div></div>
+       <h3>Qui fait quoi</h3><table class="tab"><tr><th>Leçon</th><th>Geste</th><th>Agent</th></tr>${lignes}</table>
+       <div class="rang"><span class="petit doux">Compteurs de la scène</span><button class="b petit ko" data-act="navZero" data-arme="Remettre la scène à zéro ?">Remettre à zéro</button></div>`;
+  }
+  if (e.id[0] === 'r') {
+    const k = +e.id.slice(1);
+    const cons = [['Lisez lentement&nbsp;: le texte est projeté.', 'Personne ne joue encore&nbsp;: laissez la table regarder sa famille monter à bord.', 'Passez à l’alerte.'],
+      ['Lisez jusqu’à la dernière phrase, puis taisez-vous.', 'Figez le temps&nbsp;: chaque leçon qui suit est un plan de la même minute.', 'Passez à la première leçon&nbsp;: la règle est projetée.'],
+      ['Lisez le retour au Donjon.', E.faits['navette:pose'] && E.faits['navette:pose'].choix === 'dure' ? 'La navette s’est écrasée&nbsp;: dites « Elle tombe dans les éboulis, à cent pas des marches » à la place de la deuxième phrase.' : 'Si la navette s’est écrasée, remplacez la deuxième phrase par la chute dans les éboulis.', 'Passez au choix des deux héritiers.']][k];
+    return consigne(cons) + lireBloc(N.titres[k], parts[k], 'navette-I.lire.' + k);
+  }
+  if (e.id[0] === 'l') {
+    const k = +e.id.slice(1), L = N.lecons[k], a = navAgent(L), off = E.systeme === 'officiel';
+    const R = off && L.regleOff ? L.regleOff : L.regle;
+    const prs = Object.entries(a.p.principes).sort((x, y) => (L.princ.indexOf(x[0]) + 1 || 9) - (L.princ.indexOf(y[0]) + 1 || 9));
+    const libs = { r: 'Réussite', ...(L.ops && L.ops.m ? { m: 'Réussite mitigée' } : {}), e: 'Échec' };
+    return consigne([esc(L.mj), 'La règle est projetée&nbsp;: lisez-la avec le joueur, puis faites lancer.', L.piste ? 'Reportez les succès sur le compteur&nbsp;; avancez La chute à chaque tour.' : 'Cliquez l’issue&nbsp;: la console l’applique une seule fois.'])
+      + `<div class="pilote"><div>
+        <div class="rang" style="align-items:center;flex-wrap:nowrap">${visage(a.p)}<div><div class="sur">Leçon ${k + 1} sur ${N.lecons.length} · ${esc(L.titre)}</div><h3 style="margin:2px 0">${esc(L.geste)}</h3><p class="petit">${esc(a.p.nom)}${a.id ? '' : ' <span class="etiq ko">non joué</span>'}${L.pj.slice(1).length ? ` <span class="doux">· sinon ${L.pj.filter(x => x !== a.p.id).map(nomPJ).join(' ou ')}</span>` : ''}</p></div></div>
+        <p><i>${esc(L.fiction)}</i></p>
+        <div class="encadre meca"><b>Le jet</b><p>${esc(L.jet)}</p>
+         <p class="petit"><b>Seuils de ${esc(a.p.nom.split(' ')[0])} en ${COMPN[L.comp]}</b> (${a.c[0]})${a.c[1] ? ` · Spécialisation&nbsp;: ${esc(a.c[1])}` : ''}</p>
+         <table class="tab petit">${prs.map(([id, [v, m]]) => `<tr${L.princ.includes(id) ? ' class="conseil"' : ''}><td>${PRINN[id]}${L.princ[0] === id ? ' <span class="etiq vin">conseillé</span>' : ''}</td><td class="n">${a.c[0]} + ${v} = <b>${a.c[0] + v}</b></td><td>${m ? '« ' + esc(m) + ' »' : ''}</td></tr>`).join('')}</table>
+         ${L.diff != null ? `<p class="petit">Difficulté&nbsp;: <b>${L.diff}</b>${L.trait ? ` (${L.diff - 1} avec le Trait ${esc(L.trait)})` : ''}</p>` : ''}</div>
+        <div class="encadre"><b>La règle projetée${off && L.regleOff ? ' · Agents de Dune' : ''}</b><ol>${R.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+       </div><div>
+        ${L.issues ? Object.keys(libs).map(c => L.issues[c] ? `<p class="fx"><b>${libs[c]}&nbsp;:</b> ${esc(L.issues[c])}</p>` : '').join('') + boiteResultat('navette:' + L.id, L.ops, libs) : ''}
+        ${L.jeton ? `<div class="encadre meca"><b>Le jeton de Mélange</b><p class="petit">Réserve commune&nbsp;: <b>${E.maison.res}</b> · Menace&nbsp;: <b>${E.maison.menace}</b>${E.maison.amorce ? '' : ' <span class="etiq ko">réserve non amorcée</span>'}</p>${boiteResultat('navette:jeton', { d: [['res', -1], ['menace', 1]] }, { d: 'Dépenser un jeton' })}</div>` : ''}
+        <div class="carte">${navPiste(true)}</div>
+       </div></div>`;
+  }
+  if (e.id === 'pose') {
+    const s = E.navette || {}, t = s.tenue || 0, c = s.chute || 0, P = N.pose;
+    const verdict = t >= N.piste.tenue.seg ? 'La navette est tenue&nbsp;: elle se pose sur l’éperon.' : c >= N.piste.chute.seg ? 'La chute est pleine&nbsp;: la Hayate s’écrase dans les éboulis.' : 'Ni l’un ni l’autre n’est plein&nbsp;: faites encore lancer le pilote, La chute avance à chaque tour.';
+    return consigne(['Le compteur et l’horloge sont projetés&nbsp;: la table voit la course.', 'Faites lancer le pilote jusqu’à ce que l’un des deux soit plein.', 'Notez l’issue&nbsp;: la console l’applique une seule fois.'])
+      + `<div class="deux"><div class="carte coins">${navPiste(true)}<p style="margin-top:12px"><b>${verdict}</b></p></div><div><p>${esc(P.texte)}</p>
+       ${Object.keys(P.lib).map(c => `<p class="fx"><b>${esc(P.lib[c])}&nbsp;:</b> ${esc(P.fx[c])}</p>`).join('')}${boiteResultat('navette:pose', P.ops, P.lib)}</div></div>`;
+  }
+  if (e.id === 'choix') {
+    const C = N.choix, lib = Object.fromEntries(C.opts.map(o => [o.id, o.nom]));
+    return consigne(['Ce n’est pas un jet&nbsp;: c’est la première décision de la Maison.', 'Laissez la table débattre, puis notez ce qu’elle décide.', 'Annuler demande deux clics.'])
+      + `<p><i>${esc(C.intro)}</i></p><div class="spoiler"><b>Pour le MJ</b>${esc(C.conseil)}</div>
+       <div class="grille">${C.opts.map(o => `<div class="carte"><h4>${esc(o.nom)}</h4><p class="petit">${esc(o.texte)}</p><p class="fx">${esc(fxTexte(C.ops[o.id]))}</p></div>`).join('')}</div>${boiteResultat('navette:choix', C.ops, lib)}
+       <details class="spoiler"><summary>Ce que les agents peuvent apprendre</summary>${N.indices.map(x => `<p>${esc(x)}</p>`).join('')}</details>
+       <details class="spoiler"><summary>Ce qui s’est vraiment passé · MJ seul</summary><p>${esc(N.verite)}</p></details>`;
+  }
+  return consigne(['Rendez la main à la table&nbsp;: les règles sont posées.', 'Ouvrez le premier Conseil au Donjon, ou laissez les joueurs choisir leur cible sur l’Atlas.', 'Le pilote vous suit de Tableau en Tableau.'])
+    + `<div class="encadre"><b>La Maison est rentrée</b>${esc(N.liberte)}${E.maison.separes ? ' Les héritiers voyagent désormais séparément&nbsp;: une expédition emmène Shizu ou Jiro, jamais les deux.' : ''}</div>
+     <div class="rang"><button class="b plein" data-act="enchainer" data-cle="navette" data-v="donjon">Scène jouée, ouvrir le Tableau I</button><button class="b ok" data-act="finTableau" data-cle="navette">Scène jouée, choisir un Tableau</button></div>`;
 }
 
 // boîte de jet selon le système
@@ -940,11 +1033,14 @@ const ACTIONS = {
   pilote: d => maj(E => { E.pilote = { cle: d.cle, etape: 0 }; E.lieux[d.cle] && (E.ambiance = TAB[d.cle].ambiance); }) && (etatLocalVue.onglet = 'tableau', etapeAuto(0), rendre()),
   quitterPilote: () => maj(E => E.pilote = null),
   etape: d => { const n = +d.n; maj(E => { E.pilote.etape = n; }); etapeAuto(n); window.scrollTo({ top: 0 }); },
-  resultat: d => { const t = TAB[d.cle.split(':')[0]], part = d.cle.split(':')[1]; const ops = part === 'intrigue' ? t.fx[d.choix] : (t.jets[+part.slice(3)] || {})[d.choix] || []; resultat(d.cle, d.choix, ops); },
+  resultat: d => { if (d.cle.startsWith('navette:')) { resultat(d.cle, d.choix, navOps(d.cle, d.choix)); return; } const t = TAB[d.cle.split(':')[0]], part = d.cle.split(':')[1]; const ops = part === 'intrigue' ? t.fx[d.choix] : (t.jets[+part.slice(3)] || {})[d.choix] || []; resultat(d.cle, d.choix, ops); },
   annuler: d => annuler(d.cle),
   intriguePas: d => maj(E => { const c = E.intrigue[d.id] || { prog: 0, seuil: TAB[d.id].intrigue.seuil }; c.prog = c.prog === +d.n ? +d.n - 1 : +d.n; E.intrigue[d.id] = c; }),
   seuil: d => maj(E => { const c = E.intrigue[d.id] || { prog: 0, seuil: TAB[d.id].intrigue.seuil }; c.seuil = clamp(c.seuil + +d.d, 2, 12); c.prog = Math.min(c.prog, c.seuil); E.intrigue[d.id] = c; }),
   finTableau: d => maj(E => { E.tableaux[cleJ(d.cle)] = 'joue'; E.pilote = null; }),
+  enchainer: d => { maj(E => { E.tableaux[cleJ(d.cle)] = 'joue'; E.pilote = { cle: d.v, etape: 0 }; if (TAB[d.v]) E.ambiance = TAB[d.v].ambiance; }); etapeAuto(0); window.scrollTo({ top: 0 }); },
+  navPas: d => maj(E => { const n = +d.n; E.navette = E.navette || { tenue: 0, chute: 0 }; E.navette[d.k] = (E.navette[d.k] || 0) === n ? n - 1 : n; }),
+  navZero: () => maj(E => { E.navette = { tenue: 0, chute: 0 }; Object.keys(E.faits).filter(k => k.startsWith('navette:')).forEach(k => delete E.faits[k]); }),
   amorce: () => maj(E => { const q = quota(); E.maison.res += joues().length * q; E.maison.amorce = true; }),
   ame: d => maj(E => { E.maison.ame = d.v; if (d.v === 'monnayer') { E.faits['cloture:ame'] = { choix: 'monnayer', ops: [['horl', 'faveur', 4]], inv: appliquer([['horl', 'faveur', 4]]), ts: Date.now() }; } }),
   annulerAme: () => maj(E => { if (E.faits['cloture:ame']) { defaire(E.faits['cloture:ame'].inv); delete E.faits['cloture:ame']; } E.maison.ame = null; }),
@@ -1105,7 +1201,7 @@ function projection(m) {
     case 'recit': {
       const AA = ACTES[m.acte] || ACTE, R = AA[m.id], parts = R.lire.includes('◈') ? morceaux(R.lire) : [R.lire], k = +m.sub || 0;
       const lst = (parts[k] || []).map((x, i) => txt(`${m.id}-${AA.num}.lire.${R.lire.includes('◈') ? k + '.' : ''}${i}`, x));
-      return `<div class="proj recit"><img class="grand" src="${esc((R.images && R.images[k]) || R.image)}" alt=""><div><div class="sur">${m.id === 'prologue' ? 'Prologue' : m.id === 'epilogue' ? 'Épilogue' : 'Clôture de l’Acte ' + AA.num}</div><h1>${esc(R.titre)}</h1><div class="lire">${paras(lst)}</div></div></div>`;
+      return `<div class="proj recit"><img class="grand" src="${esc((R.images && R.images[k]) || R.image)}" alt=""><div><div class="sur">${m.id === 'navette' ? 'Scène d’introduction' : m.id === 'prologue' ? 'Prologue' : m.id === 'epilogue' ? 'Épilogue' : 'Clôture de l’Acte ' + AA.num}</div><h1>${esc(R.titre)}</h1><div class="lire">${paras(lst)}</div></div></div>`;
     }
     case 'image': return `<div class="proj seul"><img class="grand" src="${esc(m.src)}" alt="">${m.legende ? `<p style="text-align:center" class="sur">${esc(m.legende)}</p>` : ''}</div>`;
     case 'pnj': { const p = PNJ[m.id]; return `<div class="proj seul"><div class="carte coins" style="text-align:center">${visage(p, 'grand-p')}<h1>${esc(p.nom)}</h1><p class="doux"><i>${esc(p.rolePublic || p.role)}</i></p><p style="font-size:20px">${esc(p.public || '')}</p></div></div>`; }
@@ -1116,6 +1212,11 @@ function projection(m) {
     }
     case 'pj': { const p = PJID[m.id]; return `<div class="proj ${p.imagePied ? '' : 'seul'}">${p.imagePied ? `<img class="grand" src="${esc(p.imagePied)}" alt="">` : ''}<div class="carte coins">${p.imagePied ? '' : monogramme(p.nom)}<div class="sur">La Maisonnée</div><h1>${esc(p.nom)}</h1><p class="doux"><i>${esc(p.role)}</i></p><p style="font-size:20px">${esc(p.public)}</p></div></div>`; }
     case 'forge': return `<div class="proj seul"><div class="carte coins">${forgeFiche(true)}</div></div>`;
+    case 'regle': { const N = NAVD(), L = N.lecons[m.id], a = navAgent(L), R = E.systeme === 'officiel' && L.regleOff ? L.regleOff : L.regle;
+      return `<div class="proj seul"><div class="carte coins regle-proj"><div class="sur">${esc(N.sur)} · Leçon ${+m.id + 1} sur ${N.lecons.length}</div><h1>${esc(L.titre)}</h1>
+       <div class="rang" style="flex-wrap:nowrap;align-items:center;gap:18px">${visage(a.p)}<div><p class="geste"><b>${esc(a.p.nom)}</b> · ${esc(L.geste)}</p><p><i>${esc(L.fiction)}</i></p></div></div>
+       <ol class="regle">${R.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${navPiste(false)}</div></div>`; }
+    case 'navpiste': return `<div class="proj seul"><div class="carte coins regle-proj"><div class="sur">${esc(NAVD().sur)}</div><h1>${esc(NAVD().titre)} · la descente</h1>${navPiste(false)}</div></div>`;
     case 'maison': return `<div class="proj seul"><div class="carte coins">${maisonJoueurs()}</div></div>`;
     case 'horloges': return `<div class="proj seul"><div class="carte coins"><h1>Ce qui se resserre</h1>${horlogesJoueurs()}</div></div>`;
   }
