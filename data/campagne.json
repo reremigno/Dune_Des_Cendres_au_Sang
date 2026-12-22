@@ -71,14 +71,14 @@
     "id": "lames",
     "nom": "Lames héritées",
     "actif": false,
-    "desc": "+1 dé aux duels des agents Nagara tant que l’Académie est tenue (Tableau VII).",
+    "desc": "Une fois par duel, un agent Nagara relance un de ses dés, tant que l’Académie est tenue (Tableau VII).",
     "acte": "I"
    },
    {
     "id": "doctrine",
     "nom": "Doctrine",
     "actif": false,
-    "desc": "Caradec alliée : un dé bonus durable aux actions de Combat de Maison tant que le serment tient (Tableau V).",
+    "desc": "Caradec alliée : une fois par jet étendu de Combat de Maison, relancez un dé, tant que le serment tient (Tableau V).",
     "acte": "I"
    },
    {
@@ -136,7 +136,7 @@
     "id": "duc",
     "nom": "Le duc compte les hommes",
     "actif": false,
-    "desc": "Gagné à la Veine du Sud (III) si les hommes sont sauvés proprement. Les équipages arrakeens se souviendront — et le désert aussi.",
+    "desc": "Gagné à la Veine du Sud (III) si les hommes sont sauvés proprement. Les équipages arrakeens se souviendront, et le désert aussi.",
     "acte": "III"
    },
    {
@@ -183,7 +183,7 @@
     "id": "espionnage",
     "nom": "Espionnage",
     "equip": "L’Amplificateur de focale",
-    "desc": "Des lentilles qui perçoivent les micro-expressions même dans le noir total — visée ou surveillance. Maison spécialisée dans l’Espionnage : approche détournée, conventions morales souvent ignorées, assassins compétents à ses ordres. Elle progresse par la discrétion et le secret."
+    "desc": "Des lentilles qui perçoivent les micro-expressions même dans le noir total : visée ou surveillance. Maison spécialisée dans l’Espionnage : approche détournée, conventions morales souvent ignorées, assassins compétents à ses ordres. Elle progresse par la discrétion et le secret."
    }
   ]
  },
@@ -197,7 +197,7 @@
    "couleur": "#9a7a2a",
    "emb": "couronne",
    "texte": {
-    "tete": "LE TRÔNE DU LION D’OR — LA MAISON CORRINO",
+    "tete": "LE TRÔNE DU LION D’OR : LA MAISON CORRINO",
     "sous": "Kaitain, et partout où l’Empereur a des oreilles",
     "presence": "On ne voit jamais l’Empereur : on voit ses clercs, ses hérauts, ses facteurs aux papiers en règle, et parfois un homme fluet qui sourit trop. Le Lion ne demande rien en face ; il laisse entendre, puis il note qui a compris.",
     "profil": "La jauge mesure la loyauté de la Maison envers le Trône. Elle bouge surtout aux intermèdes, et pèsera à l’Acte III.",
@@ -214,11 +214,11 @@
    "couleur": "#2b2b33",
    "emb": "triangle",
    "texte": {
-    "tete": "HADREK VUNT — LE FACTOTUM HARKONNEN",
+    "tete": "HADREK VUNT : LE FACTOTUM HARKONNEN",
     "sous": "Récurrent · présent au Spatioport",
-    "presence": "Un homme massif que l’embonpoint rend faussement débonnaire : sous la graisse, la carcasse d’un ancien soldat qui n’a rien oublié. Cheveux huilés, doigts bagués joints sur le ventre, veste de bonne coupe sans armoiries — il ne sert personne, et tout le monde le sait. Il parle bas, lentement, laissant des silences où l’interlocuteur s’enferre ; le demi-sourire ne gagne jamais les yeux, deux billes pâles qui font l’inventaire. Quand il s’éloigne, on ne se rappelle ni sa voix ni ses traits — seulement d’avoir été pesé.",
+    "presence": "Un homme massif que l’embonpoint rend faussement débonnaire : sous la graisse, la carcasse d’un ancien soldat qui n’a rien oublié. Cheveux huilés, doigts bagués joints sur le ventre, veste de bonne coupe sans armoiries : il ne sert personne, et tout le monde le sait. Il parle bas, lentement, laissant des silences où l’interlocuteur s’enferre ; le demi-sourire ne gagne jamais les yeux, deux billes pâles qui font l’inventaire. Quand il s’éloigne, on ne se rappelle ni sa voix ni ses traits : seulement d’avoir été pesé.",
     "profil": "L’œil du Baron. Ne fait jamais rien lui-même : observe, rapporte, distille des « souhaits ».",
-    "talent": "Le souhait du Baron — chaque souhait accepté avance « Faveur harkonnen » et salit la Maison ; refusé, il la recule mais l’agace.",
+    "talent": "Le souhait du Baron : chaque souhait accepté avance « Faveur harkonnen » et salit la Maison ; refusé, il la recule mais l’agace.",
     "voix": "Ne dit jamais « je veux » mais « le Baron souhaiterait » ; ponctue ses menaces d’un « vous me suivez ? » presque tendre.",
     "citation": "« Je ne fais que transmettre les souhaits du Baron. »"
    }
@@ -230,11 +230,11 @@
    "relation": -2,
    "couleur": "#8a8170",
    "texte": {
-    "tete": "MAISON VAEL — LA RIVALE DOMINANTE",
+    "tete": "MAISON VAEL : LA RIVALE DOMINANTE",
     "sous": "Tient Puits, Manufactures, Spatioport",
-    "presence": "Vael ne se montre pas : elle s’interpose. Partout où les Nagara veulent avancer, un intendant de Vael est déjà là, registre en main, à expliquer pourquoi c’est interdit, taxé, ou déjà promis à un autre. Ses gens portent le gris et l’or avec la morgue de qui se croit définitivement installé. On ne sent jamais la Maison Vael — on bute sur ses verrous.",
+    "presence": "Vael ne se montre pas : elle s’interpose. Partout où les Nagara veulent avancer, un intendant de Vael est déjà là, registre en main, à expliquer pourquoi c’est interdit, taxé, ou déjà promis à un autre. Ses gens portent le gris et l’or avec la morgue de qui se croit définitivement installé. On ne sent jamais la Maison Vael : on bute sur ses verrous.",
     "profil": "Cupide, prudente, opportuniste. Créature locale des Harkonnen, payée pour trahir le Comte.",
-    "talent": "Mainmise « légale » — habille le vol en service de continuité ; toute reprise frontale nourrit l’horloge « Vael prend la place ». « Ce qui est sans maître revient au plus fort. »"
+    "talent": "Mainmise « légale » : habille le vol en service de continuité ; toute reprise frontale nourrit l’horloge « Vael prend la place ». « Ce qui est sans maître revient au plus fort. »"
    },
    "emb": "balance",
    "sousApres": "vassale · équipages et pilotes du contingent, l’oreille du Baron"
@@ -246,11 +246,11 @@
    "relation": -1,
    "couleur": "#7a2e2e",
    "texte": {
-    "tete": "MAISON CARADEC — LA MARTIALE (RALLIABLE)",
+    "tete": "MAISON CARADEC : LA MARTIALE (RALLIABLE)",
     "sous": "Tient Arsenal, Greniers, Académie",
     "presence": "Caradec impose le silence des casernes : ordre, lames entretenues, regards qui jaugent avant de saluer. Ici l’on ne ment pas, l’on ne flatte pas, l’on mesure. Ses soldats occupent les places fortes Nagara sans joie, presque à regret, comme des hôtes qui savent n’être pas chez eux. Donnez-leur une raison d’honneur, et le mur de glace peut devenir une main tendue.",
     "profil": "Doctrine, honneur, parole tenue. Méprise Vael ; n’a pris les fiefs « que pour les garder ».",
-    "talent": "Ennemie d’ennemi — se rallie à qui lui prouve sa valeur ou lui apporte la preuve de la collusion Vael-Harkonnen. « Une arme sans garde est un crime. »"
+    "talent": "Ennemie d’ennemi : se rallie à qui lui prouve sa valeur ou lui apporte la preuve de la collusion Vael-Harkonnen. « Une arme sans garde est un crime. »"
    },
    "emb": "chevron",
    "sousApres": "vassale · les soldats du contingent"
@@ -262,11 +262,11 @@
    "relation": 0,
    "couleur": "#3f5d6b",
    "texte": {
-    "tete": "MAISON DROSSE — LA MARCHANDE",
+    "tete": "MAISON DROSSE : LA MARCHANDE",
     "sous": "Administre Laboratoires et Réseau",
-    "presence": "Drosse ne s’embarrasse ni de blasons ni de serments : tout, chez elle, se chiffre, se pèse, se facture. Ses laboratoires et ses comptoirs sont propres, feutrés, baignés d’une lumière égale qui n’appartient à aucune heure. On y parle bas, on y note tout, et l’on en ressort avec ce qu’on était venu chercher — et une dette qu’on n’avait pas vue venir.",
+    "presence": "Drosse ne s’embarrasse ni de blasons ni de serments : tout, chez elle, se chiffre, se pèse, se facture. Ses laboratoires et ses comptoirs sont propres, feutrés, baignés d’une lumière égale qui n’appartient à aucune heure. On y parle bas, on y note tout, et l’on en ressort avec ce qu’on était venu chercher, et une dette qu’on n’avait pas vue venir.",
     "profil": "Sans loyauté autre que le profit. Vend science et secrets au plus offrant.",
-    "talent": "Tout a un prix — ni alliée ni ennemie ; un levier (ou des Solaris) ouvre toutes ses portes. « La vérité se négocie au prix fort. »"
+    "talent": "Tout a un prix : ni alliée ni ennemie ; un levier (ou des Solaris) ouvre toutes ses portes. « La vérité se négocie au prix fort. »"
    },
    "emb": "losange",
    "sousApres": "vassale · techniciens et scribes du contingent"
@@ -343,7 +343,7 @@
     "III"
    ],
    "texte": {
-    "tete": "LA GUILDE — LA DÎME DU CIEL",
+    "tete": "LA GUILDE : LA DÎME DU CIEL",
     "sous": "Tient le Port, pèse tout ce qui monte",
     "presence": "Elle ne se montre qu’en la personne de son facteur, gras, immobile, les yeux saturés d’épice. La Guilde n’a ni amis ni ennemis : des tonnages, des dates et des tarifs.",
     "profil": "Neutre par principe. Ouvre ou ferme le Port selon ce qu’on lui apporte, jamais selon ce qu’on lui promet.",
@@ -364,7 +364,7 @@
     "III"
    ],
    "texte": {
-    "tete": "LES FREMEN — CEUX QUI COMPTENT L’EAU",
+    "tete": "LES FREMEN : CEUX QUI COMPTENT L’EAU",
     "sous": "La Vieille Ville et le désert profond",
     "presence": "On les croise partout sans les voir : porteurs d’eau, puisatières, ombres sur les crêtes. Ils regardent la nouvelle Maison comme ils regardent tout, en comptant son eau.",
     "profil": "Pensent en générations. Ne s’allient qu’à qui respecte les formes ; « Le désert juge » mesure ce respect.",
@@ -385,7 +385,7 @@
     "III"
    ],
    "texte": {
-    "tete": "LE BASSIN — LES ROUTES GRISES",
+    "tete": "LE BASSIN : LES ROUTES GRISES",
     "sous": "Tout ce que la douane refuse passe par lui",
     "presence": "Les cousins d’Arrakis du Comptoir des Scories. Le café y est généreux, les engagements rares, et la parole donnée tient, une fois.",
     "profil": "Vendent à qui paie, mais n’oublient pas qui les a trahis. Corvath a une dette à régler avec le commanditaire du Dépôt.",
@@ -549,7 +549,7 @@
    "nom": "Alice Dominica",
    "role": "Maîtresse espionne du Bene Gesserit",
    "traits": "Bene Gesserit, Maître espion, Astucieuse",
-   "ambition": "Servir de la même manière la Maison Nagara et l'Ordre.",
+   "ambition": "Servir de la même manière la Maison Nagara et l’Ordre.",
    "public": "Cousine de Shizu et de Jiro, formée par le Bene Gesserit depuis l’enfance. Elle devait conduire l’héritière jusqu’à l’École ; elle est restée à son côté.",
    "competences": {
     "analyse": [
@@ -695,9 +695,9 @@
   {
    "id": "zafir",
    "nom": "Zafir Callas",
-   "role": "Maître d'armes et garde du corps",
-   "traits": "Maître d'armes, Honorable",
-   "ambition": "Participer à un duel dont l'histoire se souviendra.",
+   "role": "Maître d’armes et garde du corps",
+   "traits": "Maître d’armes, Honorable",
+   "ambition": "Participer à un duel dont l’histoire se souviendra.",
    "public": "Il a mis sa première lame dans la main de Shizu quand elle avait six ans. Sur le tarmac, devant tous, il a plié le genou et l’a appelée Domina.",
    "competences": {
     "analyse": [
@@ -771,7 +771,7 @@
    "nom": "Akira Tsumo",
    "role": "Médecin Suk (sixième agent)",
    "traits": "Médecin Suk, Impassible",
-   "ambition": "Demeurer digne du serment Suk, et prouver qu'un médecin de l'École ne trahit jamais.",
+   "ambition": "Demeurer digne du serment Suk, et prouver qu’un médecin de l’École ne trahit jamais.",
    "image": "img/portraits/akira.webp",
    "imagePied": "img/portraits/akira-pied.webp",
    "public": "Diamant noir tatoué au front : sa main ne peut donner la mort. Appelé par la Comtesse voilà vingt ans, il connaît les pouls, les fièvres et les silences de la Maison.",
@@ -833,7 +833,7 @@
      "melange": "Un soin réussi retire un second trait lié à la même affection. Une fois par scène, usage Voir gratuit sur un tel test."
     },
     {
-     "nom": "L'art des poisons",
+     "nom": "L’art des poisons",
      "officiel": "Détection automatique d’un poison dans un mets, une boisson ou l’air. Une fois par aventure, l’antidote est dans la pharmacopée : créez l’atout gratuitement.",
      "melange": "Détection automatique, sans jet. Une fois par scénario, l’antidote est Façonné gratuitement pour la scène."
     }
@@ -847,12 +847,12 @@
    "nom": "La Comtesse Nagara",
    "role": "Régente, mère, douairière en sursis",
    "tableau": "donjon",
-   "presence": "Droite comme une lame qu’on a trop affûtée, le deuil porté en robe sombre sans un pli de trop. Le visage est beau encore, mais usé de l’intérieur, et la maladie y travaille en silence — elle le sait, et n’en dira rien. Elle parle peu, par phrases brèves qui tombent comme des verdicts, et tient ses mains immobiles pour qu’on ne les voie pas trembler. Devant ses enfants, elle est tendresse murée ; devant les vassaux, elle est le nom Nagara fait femme.",
+   "presence": "Droite comme une lame qu’on a trop affûtée, le deuil porté en robe sombre sans un pli de trop. Le visage est beau encore, mais usé de l’intérieur, et la maladie y travaille en silence : elle le sait, et n’en dira rien. Elle parle peu, par phrases brèves qui tombent comme des verdicts, et tient ses mains immobiles pour qu’on ne les voie pas trembler. Devant ses enfants, elle est tendresse murée ; devant les vassaux, elle est le nom Nagara fait femme.",
    "profil": "Devoir 8, Vérité 7, Discipline 8 · Analyse 7",
-   "talent": "La main dans l’ombre — une fois par scène, règle en coulisse une difficulté pour offrir un dé à Shizu sans qu’elle le sache.",
+   "talent": "La main dans l’ombre : une fois par scène, règle en coulisse une difficulté pour offrir un dé à Shizu sans qu’elle le sache.",
    "voix": "Parle par sentences brèves et définitives, ne hausse jamais le ton ; appelle ses enfants par leur seul prénom, jamais par leur titre.",
    "citation": "« Une mère prépare. Une régente protège. Je fais les deux, et je me tais. »",
-   "public": "Petite, droite, taillée dans le même calcaire que le Donjon. Elle ne hausse jamais la voix. Veuve, elle a choisi de s’effacer derrière sa fille — et reste le roc sur lequel s’appuie la régence.",
+   "public": "Petite, droite, taillée dans le même calcaire que le Donjon. Elle ne hausse jamais la voix. Veuve, elle a choisi de s’effacer derrière sa fille, et reste le roc sur lequel s’appuie la régence.",
    "rolePublic": "régente et douairière",
    "principes": [
     [
@@ -934,7 +934,7 @@
    "tableau": "puits",
    "presence": "Petit, soigné, les ongles nets d’un homme qui n’a jamais touché le minerai dont il tient les comptes. Il porte les couleurs de Vael avec l’aplomb de l’arriviste et transpire dès qu’on hausse la voix. Sa parole est un escalier de chiffres derrière lequel il s’abrite ; pris en défaut, il marchande sa peau avant même qu’on l’ait menacé. Un homme qui plierait pour le premier qui lui promet de vivre.",
    "profil": "Domination 7, Rhétorique 7 (mensonge), Analyse 6 (comptabilité truquée)",
-   "talent": "Renforts — une fois par scène, en payant de la Menace, une escouade de gardes Vael surgit.",
+   "talent": "Renforts : une fois par scène, en payant de la Menace, une escouade de gardes Vael surgit.",
    "voix": "Se réfugie derrière les chiffres et le « ce n’est pas moi qui décide » ; le « nous » de façade craque en « je » dès qu’il a peur.",
    "citation": "« Les registres disent ce que je veux. »",
    "public": "Cousin cadet de la rivale, placé là pour « gérer ». Onctueux, prudent, plus prompt à appeler des gardes qu’à croiser le fer.",
@@ -974,9 +974,9 @@
    "nom": "Vieille Ouro",
    "role": "Cheffe d’équipe des mineurs",
    "tableau": "puits",
-   "presence": "Petite et noueuse comme une racine restée trop longtemps sous terre, la peau tannée par la poussière des Puits, les mains larges et calleuses d’une vie de galerie. Elle ne baisse pas les yeux comme les autres mineurs — elle vous fixe, et soutient le regard. Sa voix est rauque, économe ; quand elle parle des trois hommes murés au onzième, elle ne hausse pas le ton, et c’est pire. Derrière elle, sans un mot, le peuple des Puits attend de savoir si elle vous suivra.",
+   "presence": "Petite et noueuse comme une racine restée trop longtemps sous terre, la peau tannée par la poussière des Puits, les mains larges et calleuses d’une vie de galerie. Elle ne baisse pas les yeux comme les autres mineurs : elle vous fixe, et soutient le regard. Sa voix est rauque, économe ; quand elle parle des trois hommes murés au onzième, elle ne hausse pas le ton, et c’est pire. Derrière elle, sans un mot, le peuple des Puits attend de savoir si elle vous suivra.",
    "profil": "Devoir 7, Justice 6, Discipline 7 (endurance)",
-   "talent": "Le peuple suit — gagnée, elle soulève les mineurs : dé bonus massif à toute action s’appuyant sur eux (grève, témoignage, blocage).",
+   "talent": "Le peuple suit. Gagnée, elle soulève les mineurs : +2 succès à toute action s’appuyant sur eux (grève, témoignage, blocage).",
    "voix": "Phrases courtes comme des coups de pioche ; ramène tout à la roche et aux galeries, et revient toujours au compte de ses morts.",
    "citation": "« Trois morts au onzième. On ne me fera pas oublier. »",
    "public": "Quarante ans sous terre, l’autorité de qui a sauvé des vies. Elle n’aime pas Vael, mais craint pour ses gens plus que pour les blasons.",
@@ -1016,9 +1016,9 @@
    "nom": "Maître-fondeur Dren",
    "role": "Régisseur Vael des Manufactures",
    "tableau": "manufactures",
-   "presence": "Trapu, le cuir tanné par la chaleur des hauts-fourneaux, un tablier brûlé d’étincelles qu’il ne quitte jamais tout à fait. Il regarde les blasons avec l’indifférence d’un homme qui ne croit qu’à ce qui fond et qui coule. Sa parole est lente, précise, sans flatterie ; il méprise le mensonge des contrats autant qu’il respecte l’honnêteté du métal. Parlez-lui chiffres et rendements, jamais lignée — et il s’ouvrira comme un creuset.",
+   "presence": "Trapu, le cuir tanné par la chaleur des hauts-fourneaux, un tablier brûlé d’étincelles qu’il ne quitte jamais tout à fait. Il regarde les blasons avec l’indifférence d’un homme qui ne croit qu’à ce qui fond et qui coule. Sa parole est lente, précise, sans flatterie ; il méprise le mensonge des contrats autant qu’il respecte l’honnêteté du métal. Parlez-lui chiffres et rendements, jamais lignée, et il s’ouvrira comme un creuset.",
    "profil": "Vérité 7, Analyse 7 (métallurgie, logistique)",
-   "talent": "L’homme du métier — révèle une faille dans les engagements de Vael à qui le gagne.",
+   "talent": "L’homme du métier : révèle une faille dans les engagements de Vael à qui le gagne.",
    "voix": "Répond par le rendement et la résistance des alliages ; coupe court aux belles paroles d’un « montrez-moi les chiffres ».",
    "citation": "« Le métal ne ment pas. Les contrats, si. »",
    "public": "Un technicien plus qu’un seigneur, sans illusion sur ses maîtres, plus attaché à ses fours qu’aux blasons. On s’entend avec lui en respectant le métier.",
@@ -1058,9 +1058,9 @@
    "nom": "Hadrek Vunt",
    "role": "Factotum harkonnen (récurrent)",
    "tableau": "spatioport",
-   "presence": "Un homme massif que l’embonpoint rend faussement débonnaire : sous la graisse, la carcasse d’un ancien soldat qui n’a rien oublié. Crâne huilé, doigts bagués joints sur le ventre, veste de bonne coupe sans armoiries — il ne sert personne, et tout le monde le sait. Il parle bas, lentement, laissant des silences où l’interlocuteur s’enferre ; le demi-sourire ne gagne jamais les yeux, deux billes pâles qui font l’inventaire. Quand il s’éloigne, on ne se rappelle ni sa voix ni ses traits — seulement d’avoir été pesé.",
+   "presence": "Un homme massif que l’embonpoint rend faussement débonnaire : sous la graisse, la carcasse d’un ancien soldat qui n’a rien oublié. Crâne huilé, doigts bagués joints sur le ventre, veste de bonne coupe sans armoiries : il ne sert personne, et tout le monde le sait. Il parle bas, lentement, laissant des silences où l’interlocuteur s’enferre ; le demi-sourire ne gagne jamais les yeux, deux billes pâles qui font l’inventaire. Quand il s’éloigne, on ne se rappelle ni sa voix ni ses traits : seulement d’avoir été pesé.",
    "profil": "Analyse 8 (renseignement), Rhétorique 7 (menace voilée), Devoir 7",
-   "talent": "Le souhait du Baron — énonce un « souhait » : refusé, « Faveur harkonnen » recule ; accepté, elle avance mais salit la Maison.",
+   "talent": "Le souhait du Baron. Énonce un « souhait » : refusé, « Faveur harkonnen » recule ; accepté, elle avance mais salit la Maison.",
    "voix": "Ne dit jamais « je veux » mais « le Baron souhaiterait » ; ponctue ses menaces d’un « vous me suivez ? » presque tendre.",
    "citation": "« Je sais déjà ce que vous croyez me cacher. »",
    "public": "Onctueux, immense, toujours « de passage ». Il ne fait jamais rien lui-même : il observe, rapporte, et distille des « souhaits » qui sonnent comme des ordres. Sa présence n’est jamais innocente.",
@@ -1101,12 +1101,12 @@
    "nom": "Chef d’escale Obo Vael-Lige",
    "role": "Maître des départs, homme lige de Vael",
    "tableau": "spatioport",
-   "presence": "Un fonctionnaire au teint gris du spatioport, qui n’a pas vu le soleil depuis des années et porte l’uniforme fripé de qui dort à son poste. L’œil fuyant, la main toujours à demi tendue, il sourit trop vite et trop large. Il sait tout ce qui entre et sort de ce monde, et le vendra à qui paie — sans haine, sans loyauté, par pure habitude du commerce. Pressez-le, et il vous bradera son propre maître.",
+   "presence": "Un fonctionnaire au teint gris du spatioport, qui n’a pas vu le soleil depuis des années et porte l’uniforme fripé de qui dort à son poste. L’œil fuyant, la main toujours à demi tendue, il sourit trop vite et trop large. Il sait tout ce qui entre et sort de ce monde, et le vendra à qui paie, sans haine, sans loyauté, par pure habitude du commerce. Pressez-le, et il vous bradera son propre maître.",
    "profil": "Vérité 7 (manifestes), Analyse 6, vénal",
-   "talent": "Le sait déjà — révèle ou vend qui est arrivé, parti, et avec quoi.",
+   "talent": "Le sait déjà : révèle ou vend qui est arrivé, parti, et avec quoi.",
    "voix": "Tutoie vite, glisse un « pour toi, je peux faire un prix » ; chaque phrase laisse une main entrouverte pour le pot-de-vin.",
    "citation": "« Tout est dans les manifestes. Pour le bon prix. »",
-   "public": "Petit fonctionnaire gonflé d’une autorité d’emprunt. Il tamponne, il enregistre — et sait, contre bon prix, tout ce qui passe par sa tour.",
+   "public": "Petit fonctionnaire gonflé d’une autorité d’emprunt. Il tamponne, il enregistre, et sait, contre bon prix, tout ce qui passe par sa tour.",
    "rolePublic": "maître des départs, homme lige de Vael",
    "principes": [
     [
@@ -1143,9 +1143,9 @@
    "nom": "Dame Reiko Caradec",
    "role": "Cheffe de la Maison Caradec",
    "tableau": "arsenal",
-   "presence": "Le crâne rasé d’une vétérane, le port d’un officier qui a vu trop de champs de bataille pour craindre une recrue de plus. Elle se tient les mains croisées dans le dos, immobile, et vous jauge sans hostilité ni complaisance — elle attend une raison de vous respecter. Sa voix est nette, sans gras, comme un ordre. Elle méprise Vael d’un mépris froid, et tient l’honneur pour la seule chose qu’on ne puisse ni acheter ni reprendre par la force.",
+   "presence": "Le crâne rasé d’une vétérane, le port d’un officier qui a vu trop de champs de bataille pour craindre une recrue de plus. Elle se tient les mains croisées dans le dos, immobile, et vous jauge sans hostilité ni complaisance : elle attend une raison de vous respecter. Sa voix est nette, sans gras, comme un ordre. Elle méprise Vael d’un mépris froid, et tient l’honneur pour la seule chose qu’on ne puisse ni acheter ni reprendre par la force.",
    "profil": "Devoir 7, Justice 7, Combat 7, Discipline 8 (honneur)",
-   "talent": "Doctrine — alliée, confère durablement un dé bonus aux actions de Combat de Maison tant que le serment tient.",
+   "talent": "Doctrine : alliée, accorde une relance par jet étendu aux actions de Combat de Maison tant que le serment tient.",
    "voix": "Parle bref, à l’impératif militaire ; ne dit pas « peut-être » mais « prouvez-le », et pèse chaque mot comme un ordre.",
    "citation": "« Donnez-moi une raison de vous respecter, et je vous rends vos lames. »",
    "public": "Grande, sèche, le crâne rasé d’une vétérane. Elle a servi, elle a saigné, et gouverne sa Maison comme une garnison. Femme de doctrine et de parole.",
@@ -1186,9 +1186,9 @@
    "nom": "Championne Nao",
    "role": "Bretteuse de Caradec, gardienne du dépôt",
    "tableau": "arsenal",
-   "presence": "Jeune, longue, le calme inquiétant de qui n’a jamais perdu un duel au premier sang. Elle bouge peu et toujours juste, économe de chaque geste comme on l’est d’une chose précieuse. Le regard est posé, presque doux, jusqu’à l’instant où la lame sort — et alors il n’y a plus rien dans ses yeux qu’une attention totale. Elle ne provoque pas et ne se vante pas : elle attend qu’on se montre digne d’elle, ou indigne.",
+   "presence": "Jeune, longue, le calme inquiétant de qui n’a jamais perdu un duel au premier sang. Elle bouge peu et toujours juste, économe de chaque geste comme on l’est d’une chose précieuse. Le regard est posé, presque doux, jusqu’à l’instant où la lame sort, et alors il n’y a plus rien dans ses yeux qu’une attention totale. Elle ne provoque pas et ne se vante pas : elle attend qu’on se montre digne d’elle, ou indigne.",
    "profil": "Combat 8 (duel au bouclier), Mobilité 7, Discipline 7",
-   "talent": "Tempo parfait — en duel, ignore une fois par scène le malus du bouclier adverse. Une défaite honorable contre elle ouvre l’alliance.",
+   "talent": "Tempo parfait : en duel, ignore une fois par scène le malus du bouclier adverse. Une défaite honorable contre elle ouvre l’alliance.",
    "voix": "Économe de paroles jusqu’au silence ; ne parle que d’honneur et de lame, et conclut souvent d’un simple « montrez-moi ».",
    "citation": "« Une lame ne se prête qu’aux dignes. »",
    "public": "Jeune, brûlante, la meilleure lame de sa Maison. Elle rêve d’un adversaire à sa hauteur.",
@@ -1230,7 +1230,7 @@
    "tableau": "greniers",
    "presence": "Un homme rond et fatigué, aux mains tachées d’encre et de grain, qui tient ses registres comme d’autres tiennent une conscience. Il a le dos voûté de qui porte un secret qu’il déteste couvrir. Quand il parle du détournement des vivres, sa voix se charge d’une colère sourde, celle d’un honnête homme à qui l’on fait faire le mal. Gagnez sa confiance en homme droit, et il vous donnera la preuve avec soulagement.",
    "profil": "Devoir 7, Justice 6, Analyse 7 (gestion des stocks)",
-   "talent": "Les comptes parlent — livre la preuve du sabotage alimentaire de Vael à qui gagne sa confiance.",
+   "talent": "Les comptes parlent : livre la preuve du sabotage alimentaire de Vael à qui gagne sa confiance.",
    "voix": "Voix de comptable las ; soupire avant de répondre, et laisse échapper des « ce n’est pas juste » qu’il regrette aussitôt.",
    "citation": "« On ne joue pas avec le pain des gens. »",
    "public": "Un homme rond et précis, plus comptable que soldat. Honnête à sa manière : il déteste le gâchis et n’aime pas ce qu’on lui fait couvrir.",
@@ -1272,10 +1272,10 @@
    "tableau": "academie",
    "presence": "Sec, grisonnant, la prestance tranquille d’un homme qui a passé sa vie à enseigner la lame plutôt qu’à s’en glorifier. Il occupe l’Académie Nagara avec un respect visible et un malaise qu’il ne cache pas : il sait qu’il est à la mauvaise place. Sa courtoisie envers les agents est sincère, presque déférente. Traitez-le en pair de l’art, et il vous rendra la salle ; humiliez-le, et il défendra son honneur jusqu’au bout.",
    "profil": "Foi 7, Combat 7 (duel, pédagogie), Discipline 7",
-   "talent": "Reconnaître un maître — si un agent Nagara se montre digne en duel, Solen cède la salle (et la Vieille Lame) sans combattre Caradec.",
+   "talent": "Reconnaître un maître : si un agent Nagara se montre digne en duel, Solen cède la salle (et la Vieille Lame) sans combattre Caradec.",
    "voix": "Courtoisie de salle d’armes, vouvoiement appuyé ; parle de la lame comme d’un être vivant, et dit « la salle » plutôt que « moi ».",
    "citation": "« Une salle a une âme. Celle-ci n’est pas la mienne. »",
-   "public": "Un bretteur vieillissant qui enseigne la lame Nagara avec un respect sincère — et le malaise visible d’être là où il n’est pas chez lui.",
+   "public": "Un bretteur vieillissant qui enseigne la lame Nagara avec un respect sincère, et le malaise visible d’être là où il n’est pas chez lui.",
    "rolePublic": "instructeur installé par Caradec",
    "principes": [
     [
@@ -1312,10 +1312,10 @@
    "nom": "Maîtresse-chimiste Veln Drosse",
    "role": "Régente scientifique des Laboratoires",
    "tableau": "labos",
-   "presence": "Mince, pâle, vêtue de blanc clinique, elle vous reçoit avec la politesse exacte d’une femme qui voit en vous moins un seigneur qu’un échantillon intéressant. Le regard est froid, analytique, sans cruauté ni chaleur — vous êtes une donnée à traiter. Elle pèse chaque vérité au gramme près et n’en cède aucune sans contrepartie. Contraignez-la, et la marchande disparaît derrière une rancunière qui n’oubliera pas l’affront.",
+   "presence": "Mince, pâle, vêtue de blanc clinique, elle vous reçoit avec la politesse exacte d’une femme qui voit en vous moins un seigneur qu’un échantillon intéressant. Le regard est froid, analytique, sans cruauté ni chaleur : vous êtes une donnée à traiter. Elle pèse chaque vérité au gramme près et n’en cède aucune sans contrepartie. Contraignez-la, et la marchande disparaît derrière une rancunière qui n’oubliera pas l’affront.",
    "profil": "Vérité 8, Analyse 8 (chimie, technologie de pointe), Domination 6",
-   "talent": "Étude poussée — substitue Analyse à toute compétence ; révèle/vend la vérité chimique reliant Vael au commerce harkonnen.",
-   "voix": "Ton clinique, vocabulaire de laboratoire ; qualifie les gens d’« échantillons » ou de « variables », et ne promet jamais — elle « estime ».",
+   "talent": "Étude poussée : substitue Analyse à toute compétence ; révèle/vend la vérité chimique reliant Vael au commerce harkonnen.",
+   "voix": "Ton clinique, vocabulaire de laboratoire ; qualifie les gens d’« échantillons » ou de « variables », et ne promet jamais : elle « estime ».",
    "citation": "« La science indique ce qui est réel. Le reste est bruit. »",
    "public": "Insatiablement curieuse, glaciale, le regard d’une femme qui voit dans les gens des échantillons. Elle respecte qui parle la langue des faits.",
    "rolePublic": "régente scientifique des Laboratoires",
@@ -1355,9 +1355,9 @@
    "nom": "Le Courtier",
    "role": "Visage public du Réseau pour Drosse",
    "tableau": "reseau",
-   "presence": "Un homme sans âge et sans nom, à la mise impeccablement quelconque — vous le croiseriez dix fois sans le voir. Il a la mémoire d’une archive et le sourire patient d’un créancier qui sait qu’il sera payé. Il ne menace jamais ; il rappelle. Chaque phrase est un service rendu qui devient une dette, et tandis qu’il vous parle vous comprenez, glacé, qu’il détient déjà quelque chose sur chacun de vous.",
+   "presence": "Un homme sans âge et sans nom, à la mise impeccablement quelconque : vous le croiseriez dix fois sans le voir. Il a la mémoire d’une archive et le sourire patient d’un créancier qui sait qu’il sera payé. Il ne menace jamais ; il rappelle. Chaque phrase est un service rendu qui devient une dette, et tandis qu’il vous parle vous comprenez, glacé, qu’il détient déjà quelque chose sur chacun de vous.",
    "profil": "Analyse 8 (renseignement, mémoire des gens), Domination 7, Rhétorique 7",
-   "talent": "Je connais déjà votre secret — révèle un dossier compromettant : dé massif en négociation, ou désamorce une menace.",
+   "talent": "Je connais déjà votre secret. Révèle un dossier compromettant : +2 succès en négociation, ou désamorce une menace.",
    "voix": "Ne menace jamais, il « rappelle » ; change chaque phrase en service rendu, et vouvoie d’une douceur qui coûte cher.",
    "citation": "« La vérité se négocie au prix fort. »",
    "public": "Personne ne connaît son vrai nom. Affable, mémoire prodigieuse, il « rend service » et n’oublie jamais une dette. On dit qu’il a déjà un dossier sur chacun.",
@@ -1400,7 +1400,7 @@
    "tableau": "cendres",
    "presence": "Grand, maigre, taillé par la faim et le vent du plateau, vêtu de haillons sombres qu’aucun blason ne souille. Le visage est dur, marqué, et porte une rancune si ancienne qu’elle est devenue une seconde colonne vertébrale. Il combat à pied, la lame nue, refusant le confort des suspenseurs comme on refuse une aumône. Il ne reçoit pas les quémandeurs : il les éprouve. Et dans ses yeux, au nom de Nagara, passe une vieille blessure jamais refermée.",
    "profil": "Devoir 7, Justice 7, Combat 8 (lame de Ginaz), Discipline 7",
-   "talent": "Maître bretteur — relance un d20 raté en duel ; vainqueur, il choisit d’épargner ou non, et ce choix engage l’avenir.",
+   "talent": "Maître bretteur : relance un d20 raté en duel ; vainqueur, il choisit d’épargner ou non, et ce choix engage l’avenir.",
    "voix": "Parle lent et grave, par formules de serment ; dit « ta parole » et « ta dette » là où d’autres disent « ton contrat ».",
    "citation": "« Un serment donné est une dette de sang. »",
    "public": "Fierté blessée, parole d’acier. Il a tout perdu sauf l’honneur, et le défend comme la dernière chose qu’il possède.",
@@ -1441,12 +1441,12 @@
    "nom": "Kei",
    "role": "Jeune ronin, mémoire vive de la chute",
    "tableau": "cendres",
-   "presence": "À peine sortie de l’enfance, mais l’œil déjà vieux de qui a grandi dans la chute d’une Maison. Elle aiguise sa lame en silence et vous observe avec une hostilité brute, sans le masque de courtoisie des aînés. Elle porte la mémoire de Vohr comme une plaie ouverte et n’a pas appris à la cacher. C’est la plus hostile du campement — et donc la vraie serrure : qui gagne Kei gagne Daïn.",
+   "presence": "À peine sortie de l’enfance, mais l’œil déjà vieux de qui a grandi dans la chute d’une Maison. Elle aiguise sa lame en silence et vous observe avec une hostilité brute, sans le masque de courtoisie des aînés. Elle porte la mémoire de Vohr comme une plaie ouverte et n’a pas appris à la cacher. C’est la plus hostile du campement, et donc la vraie serrure : qui gagne Kei gagne Daïn.",
    "profil": "Foi 7, Justice 7, Combat 7, Mobilité 7",
-   "talent": "Le test du cœur — convaincre Kei (la plus hostile) fait accorder le serment de Daïn sans autre épreuve. La brusquer ferme la porte.",
+   "talent": "Le test du cœur : convaincre Kei (la plus hostile) fait accorder le serment de Daïn sans autre épreuve. La brusquer ferme la porte.",
    "voix": "Réplique sec, à la limite de l’insolence ; crache le nom « Nagara » comme une injure et coupe la parole aux aînés.",
    "citation": "« Le nom Nagara est une insulte. »",
-   "public": "Née après la chute de sa Maison, elle n’a connu que l’errance. Bouillante, douée, blessée — et plus difficile à convaincre que son chef.",
+   "public": "Née après la chute de sa Maison, elle n’a connu que l’errance. Bouillante, douée, blessée, et plus difficile à convaincre que son chef.",
    "rolePublic": "jeune ronin",
    "principes": [
     [
@@ -1483,12 +1483,12 @@
    "nom": "Wira Sael",
    "role": "Cheffe des contrebandiers du Comptoir",
    "tableau": "scories",
-   "presence": "Sèche et nerveuse, le visage fermé de qui a survécu en ne faisant jamais confiance à personne. La main ne s’éloigne jamais longtemps du pistolet maula glissé à sa hanche. Elle écoute, calcule, et ne dit qu’un mot : combien. Elle hait Vael d’une haine d’affaires, et tient parole avec une rigueur d’horloge — ni plus, ni moins que le marché conclu. Une menace, un geste de trop, et elle tire avant de discuter.",
+   "presence": "Sèche et nerveuse, le visage fermé de qui a survécu en ne faisant jamais confiance à personne. La main ne s’éloigne jamais longtemps du pistolet maula glissé à sa hanche. Elle écoute, calcule, et ne dit qu’un mot : combien. Elle hait Vael d’une haine d’affaires, et tient parole avec une rigueur d’horloge, ni plus, ni moins que le marché conclu. Une menace, un geste de trop, et elle tire avant de discuter.",
    "profil": "Devoir 7, Discipline 7 (méfiance), Mobilité 7, Rhétorique 7 (marchandage)",
-   "talent": "Rien n’est gratuit — fixe toujours un prix ; payé, livre exactement ce qu’elle a promis, ni plus ni moins.",
+   "talent": "Rien n’est gratuit : fixe toujours un prix ; payé, livre exactement ce qu’elle a promis, ni plus ni moins.",
    "voix": "Ne répond aux questions que par un « combien ? » ; phrases hachées, méfiantes, jamais un mot de trop.",
    "citation": "« La vérité, ça se paie. Comptant. »",
-   "public": "Visage fermé, main jamais loin de son pistolet maula. Elle dirige le Comptoir d’une poigne de fer et ne fait confiance à personne — mais tout, chez elle, se négocie.",
+   "public": "Visage fermé, main jamais loin de son pistolet maula. Elle dirige le Comptoir d’une poigne de fer et ne fait confiance à personne, mais tout, chez elle, se négocie.",
    "rolePublic": "cheffe des contrebandiers du Comptoir",
    "principes": [
     [
@@ -1526,9 +1526,9 @@
    "nom": "Le pilote Nesh",
    "role": "Contrebandier d’ornithoptère, casse-cou",
    "tableau": "scories",
-   "presence": "Jeune, maigre, un sourire en coin qui ne le quitte pas même quand tout brûle. Les doigts tachés de cambouis tambourinent sans cesse, comme s’il pilotait déjà dans sa tête. Il parle vite, rit fort, et traite la mort comme une vieille connaissance qu’il sème à chaque vol. Sous la fanfaronnade, des réflexes que personne sur ce monde ne sait égaler — et une fidélité qui ne va qu’à ceux qui osent autant que lui.",
+   "presence": "Jeune, maigre, un sourire en coin qui ne le quitte pas même quand tout brûle. Les doigts tachés de cambouis tambourinent sans cesse, comme s’il pilotait déjà dans sa tête. Il parle vite, rit fort, et traite la mort comme une vieille connaissance qu’il sème à chaque vol. Sous la fanfaronnade, des réflexes que personne sur ce monde ne sait égaler, et une fidélité qui ne va qu’à ceux qui osent autant que lui.",
    "profil": "Mobilité 8 (pilotage), Combat 6",
-   "talent": "Audacieux — relance un d20 raté de pilotage en dépensant 1 jeton de Mélange.",
+   "talent": "Audacieux : relance un d20 raté de pilotage en dépensant 1 jeton de Mélange.",
    "voix": "Débit rapide, blagues en plein danger ; surnomme tout le monde, et parle de son ornithoptère comme d’une fiancée.",
    "citation": "« Donne-moi une paire d’ailes et j’en fais ce que je veux. »",
    "public": "Casse-cou, audacieux jusqu’à la témérité. Il connaît chaque ravin et chaque courant d’air du monde.",
@@ -1573,7 +1573,7 @@
   {
    "titre": "La Forge (outil autonome)",
    "url": "https://reremigno.github.io/Dune_forge_planetologie/",
-   "sous": "la même création hors console ; à la table, utilisez la séance zéro de la console"
+   "sous": "la même création hors console ; à la table, utilisez la séance zéro de la console"
   },
   {
    "titre": "Atlas du monde · Acte I (joueurs)",
@@ -1656,6 +1656,60 @@
    "n": 4,
    "pour": "joueurs",
    "couv": "img/portraits/akira-pied.webp"
+  }
+ ],
+ "regles": [
+  {
+   "titre": "Lancer les dés",
+   "lignes": [
+    "Tu lances 2d20, toujours.",
+    "Seuil = Compétence + Principe. Chaque dé égal ou inférieur au seuil est un succès.",
+    "Un 1 vaut deux succès si une Spécialisation ou la maxime du Principe s’applique.",
+    "Un 20 est une complication, que le jet réussisse ou non.",
+    "Difficulté 1 : facile. 2 : moyenne. 3 : il faudra sans doute payer."
+   ]
+  },
+  {
+   "titre": "Aider",
+   "lignes": [
+    "Un seul agent aide, et il raconte comment.",
+    "Il lance 1d20 contre son propre seuil, avec la Compétence qui convient.",
+    "Son succès s’ajoute, si l’agent principal en a obtenu au moins un."
+   ]
+  },
+  {
+   "titre": "Raté de peu",
+   "lignes": [
+    "Tu peux transformer un échec en réussite mitigée : tu obtiens ce que tu voulais, à un prix fixé par le MJ."
+   ]
+  },
+  {
+   "titre": "Le Mélange (1 jeton)",
+   "lignes": [
+    "Voir : un succès sûr, avant ou après le jet.",
+    "Façonner : créer un atout pour la scène.",
+    "Dissiper : écarter un atout adverse.",
+    "Invoquer : un Trait de Maison ou un atout de niveau 1.",
+    "Encaisser : racheter une complication, ou survivre à la défaite.",
+    "Chaque jeton dépensé donne 1 Menace au MJ. Chaque jeton gardé devient progression."
+   ]
+  },
+  {
+   "titre": "Jet étendu de Maison",
+   "lignes": [
+    "Seuil = Domaine + Principe de l’agent + 3. Le Principe conseillé, ou un autre si sa maxime colle au geste.",
+    "Cinq jets au plus, portés à tour de rôle par des agents différents.",
+    "Un jet de moins par point de difficulté au-delà de 2.",
+    "Les succès s’additionnent. Seuil du Tableau atteint : réussite majeure. À deux succès près : mineure. Sinon : échec."
+   ]
+  },
+  {
+   "titre": "Le duel",
+   "lignes": [
+    "Les deux lames lancent ensemble : Combat + Principe.",
+    "Chaque succès force la garde adverse. À 6, premier sang ; à 9, la mort.",
+    "Botte, déclarée avant le jet, difficulté 3 : elle compte double. Ratée, l’adversaire marque 1."
+   ]
   }
  ]
 }

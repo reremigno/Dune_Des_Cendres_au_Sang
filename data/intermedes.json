@@ -790,7 +790,7 @@
     "titre": "Suk à Suk",
     "intro": [
      "Au dernier banquet de Carthag, avant le départ des Harkonnen, un homme fluet t’aborde dans le jardin : Piter de Vries, Mentat du Baron, resté pour « les dernières formalités ». Il te pose une question d’école, avec un intérêt de collectionneur. Le conditionnement impérial d’un docteur Suk peut-il être brisé ? Et s’il l’était, un confrère s’en apercevrait-il ?",
-     "Trois jours plus tard, le duc Leto donne sa première réception pour les notables d’Arrakeen. Tu y rencontres le docteur Wellington Yueh, médecin de la Maison Atréides, qui porte comme toi le losange Suk au front. Il te présente ses condoléances pour la Comtesse, avec une douceur que tu n’attendais pas.",
+     "Trois jours plus tard, le duc Leto donne sa première réception pour les notables d’Arrakeen. Tu y rencontres le médecin de la Maison Atréides, qui porte comme toi le losange Suk au front. Il te présente ses condoléances pour la Comtesse, avec une douceur que tu n’attendais pas.",
      "La question de Piter ne t’a pas quitté."
     ],
     "choix": [
@@ -799,7 +799,7 @@
       "annonce": "Répondre à Piter, honnêtement.",
       "texte": [
        "Tu lui réponds comme on répond à un examinateur : en théorie, le conditionnement ne se brise pas. Il faudrait un levier plus fort que lui, et l’École n’en connaît qu’un, qui n’est pas un remède. Un être aimé, entre de mauvaises mains. Piter te remercie avec un plaisir visible et prend congé.",
-       "À la réception du duc, tu regardes Yueh plus longtemps qu’il ne convient. Tu ne vois rien. Tu ne sais pas ce que tu cherches.",
+       "À la réception du duc, tu regardes ton confrère plus longtemps qu’il ne convient. Tu ne vois rien. Tu ne sais pas ce que tu cherches.",
        "Tu sais seulement que tu as donné une réponse exacte à un homme qui n’en avait pas besoin, parce qu’il la connaissait déjà, et qu’il voulait seulement savoir si toi, tu la connaissais."
       ],
       "ops": [
@@ -828,7 +828,7 @@
      },
      {
       "id": "yueh",
-      "annonce": "Parler à Yueh, de Suk à Suk.",
+      "annonce": "Parler à ce confrère, de Suk à Suk.",
       "texte": [
        "Tu le prends à part sur la terrasse, loin des musiciens. Tu ne lui dis rien de Piter. Tu lui demandes seulement s’il dort bien, sur ce monde si sec.",
        "Il te regarde longtemps. Puis il sourit, et c’est le sourire le plus triste que tu aies jamais vu sur un visage humain. « Nous avons tous les deux juré, n’est-ce pas ? » dit-il. « Il faut bien que les serments servent à quelque chose. »",

@@ -32,24 +32,24 @@
    "id": "donjon",
    "num": "I",
    "nom": "Le Donjon Nagara",
-   "motscles": "Siège de la Maison Nagara — donjon de pierre brut taillé dans la roche-mère — salle voûtée immense âtre où brûle un feu ancien — des sabres anciens suspendus aux poutres noircies",
+   "motscles": "Siège de la Maison Nagara, donjon de pierre brut taillé dans la roche-mère, salle voûtée immense âtre où brûle un feu ancien, des sabres anciens suspendus aux poutres noircies",
    "lire": [
-    "Le Donjon ne ressemble à aucun palais d’Imperium. C’est une enclume de pierre enfoncée dans la première faille qu’aient creusée vos ancêtres ; des murs si épais que le froid du dehors n’y entre jamais tout à fait. Dans la grande salle basse, un feu brûle — celui qu’on dit n’avoir jamais cessé depuis la fondation.",
+    "Le Donjon ne ressemble à aucun palais d’Imperium. C’est une enclume de pierre enfoncée dans la première faille qu’aient creusée vos ancêtres ; des murs si épais que le froid du dehors n’y entre jamais tout à fait. Dans la grande salle basse, un feu brûle, celui qu’on dit n’avoir jamais cessé depuis la fondation.",
     "Aux poutres noircies pendent les lames des aïeux Nagara, alignées par les siècles. La dernière, celle de votre père, a été accrochée la pointe tournée vers le bas, comme on le fait pour les morts. Personne, ici, n’a encore osé suspendre la vôtre à côté d’elle.",
-    "Les vieux vassaux vous attendent autour de la longue table — ceux qui ont survécu, ceux qui hésitent encore. Le silence qu’ils vous opposent est une question qu’aucun n’osera poser tout haut : saurez-vous régner, ou n’êtes-vous que la fille qu’on a renvoyée d’un couvent ?"
+    "Les vieux vassaux vous attendent autour de la longue table, ceux qui ont survécu, ceux qui hésitent encore. Le silence qu’ils vous opposent est une question qu’aucun n’osera poser tout haut : saurez-vous régner, ou n’êtes-vous que la fille qu’on a renvoyée d’un couvent ?"
    ],
    "intrigue": {
     "dp": "Rhétorique de Maison + Devoir",
     "difficulte": "2",
     "seuilTxt": "≈ 6 succès (jet étendu)",
-    "enjeu": "Asseoir la régence. Tant que la régence n’est pas reconnue, toutes les actions de Maison subissent +1 de difficulté : c’est le verrou de l’Acte I.",
+    "enjeu": "Asseoir la régence. Tant que la régence n’est pas reconnue, toutes les actions de Maison se jouent avec un jet de moins : c’est le verrou de l’Acte I.",
     "mineure": "On gagne du temps : +1 point d’Influence, mais le malus subsiste.",
     "majeure": "Régence affermie : le malus disparaît, +1 jeton à la réserve, le Trait « Le loup ne meurt pas » se déploie.",
     "echec": "Un vassal se cabre, retient hommes ou vivres : Menace au MJ, l’horloge « Soupçons du cercle » avance.",
-    "horloge": "Imposer par la Voix au Conseil avance « Soupçons du cercle » +1 — l’emporter sans la Voix donne une autorité plus solide.",
+    "horloge": "Imposer par la Voix au Conseil avance « Soupçons du cercle » +1 : l’emporter sans la Voix donne une autorité plus solide.",
     "seuil": 6
    },
-   "agentsIntro": "Le premier acte de l’héritière n’est pas une bataille : c’est un Conseil. C’est ici que l’on planifie les expéditions vers les autres tableaux — et ici que la Comtesse, en privé, teste sa fille.",
+   "agentsIntro": "Le premier acte de l’héritière n’est pas une bataille : c’est un Conseil. C’est ici que l’on planifie les expéditions vers les autres tableaux, et ici que la Comtesse, en privé, teste sa fille.",
    "scenes": [
     {
      "titre": "Le premier Conseil",
@@ -57,7 +57,7 @@
     },
     {
      "titre": "La main de la mère",
-     "texte": "En privé, la Comtesse éprouve sa fille — non par des mots, par des silences. Bien jouée, la scène glisse un indice vers la Cache scellée, sans que la régente ait l’air d’avoir cédé."
+     "texte": "En privé, la Comtesse éprouve sa fille, non par des mots, par des silences. Bien jouée, la scène glisse un indice vers la Cache scellée, sans que la régente ait l’air d’avoir cédé."
     }
    ],
    "jets": [
@@ -97,17 +97,17 @@
    "complications": [
     {
      "titre": "Soupçons du cercle",
-     "texte": "Si l’héritière tranche d’un mot, par la Voix, le cercle obéit mais se défie : +1 à l’horloge « Soupçons du cercle ». Quand elle se remplit, un proche se cabre — graine d’avenir."
+     "texte": "Si l’héritière tranche d’un mot, par la Voix, le cercle obéit mais se défie : +1 à l’horloge « Soupçons du cercle ». Quand elle se remplit, un proche se cabre : graine d’avenir."
     },
     {
      "titre": "Le plateau de la régente",
-     "texte": "À placer au fil de l’acte, une fois la régence affermie. Un soir, le goûteur de la Comtesse s’effondre : poison lent, dosé pour une femme déjà malade — et pour elle seule. Nulle revendication, nulle effraction : la main était achetée, mais la voie d’accès — l’office privé, l’heure exacte de la tisane — suppose quelqu’un qui connaît la Maison de l’intérieur, et de longue date. Vael y gagnerait peu ; Vunt ne travaille pas ainsi. Ne résolvez rien : laissez l’énigme ouverte — ce fil ne se renoue qu’à l’Acte II. (Si les agents accusent un proche à tort, « Soupçons du cercle » +1.)"
+     "texte": "À placer au fil de l’acte, une fois la régence affermie. Un soir, le goûteur de la Comtesse s’effondre : poison lent, dosé pour une femme déjà malade, et pour elle seule. Nulle revendication, nulle effraction : la main était achetée, mais la voie d’accès (l’office privé, l’heure exacte de la tisane) suppose quelqu’un qui connaît la Maison de l’intérieur, et de longue date. Vael y gagnerait peu ; Vunt ne travaille pas ainsi. Ne résolvez rien : laissez l’énigme ouverte, ce fil ne se renoue qu’à l’Acte II. (Si les agents accusent un proche à tort, « Soupçons du cercle » +1.)"
     }
    ],
    "couches": [
     "Le siège tient, mais les caisses sont vides et l’armée dispersée. Le cercle attend de voir si l’héritière saura régner.",
     "La Comtesse a reçu, par les vieux vassaux, un fragment du dernier message de son mari. Elle le tait pour protéger ses enfants.",
-    "Le fragment est chiffré — elle n’a jamais pu le lire, seulement le protéger. Mais elle sait autre chose, par les vieux vassaux : avant de partir, « il avait mis quelque chose à l’abri », ici, sur ce monde. C’est ce pressentiment-là qui mène à la Cache scellée. Elle mourra à l’Acte II : chaque scène avec elle est un compte à rebours."
+    "Le fragment est chiffré : elle n’a jamais pu le lire, seulement le protéger. Mais elle sait autre chose, par les vieux vassaux : avant de partir, « il avait mis quelque chose à l’abri », ici, sur ce monde. C’est ce pressentiment-là qui mène à la Cache scellée. Elle mourra à l’Acte II : chaque scène avec elle est un compte à rebours."
    ],
    "pnj": [
     "comtesse",
@@ -115,15 +115,15 @@
    ],
    "recompense": "Déjà acquis : refuge + centre de commandement.",
    "liens": "Régence affermie → le –1 général disparaît et le Trait Le loup ne meurt pas se déploie pleinement.",
-   "type": "Fief Nagara — le siège",
+   "type": "Fief Nagara : le siège",
    "proprio": "Maison Nagara (toujours)",
    "x": 29.14,
    "y": 47.31,
    "cache": false,
    "etatInitial": "nagara",
    "verrou": false,
-   "branche": "Voix : faire plier le Conseil d’un coup avance « Soupçons du cercle » +1. Le gagner sans la Voix donne une autorité plus solide — et la Comtesse, sans le dire, en sera fière.",
-   "suite": "La Comtesse meurt à l’Acte II. Tout ce qu’elle aura (ou non) transmis au Donjon devient irrémédiable : soignez chaque scène avec elle comme un compte à rebours. MJ seul : elle n’a jamais cru son mari mort — le cap dans le fragment, l’écriture datée d’après l’embuscade — et n’en dira jamais rien, à personne (cf. livret, note « Le Comte a survécu »).",
+   "branche": "Voix : faire plier le Conseil d’un coup avance « Soupçons du cercle » +1. Le gagner sans la Voix donne une autorité plus solide, et la Comtesse, sans le dire, en sera fière.",
+   "suite": "La Comtesse meurt à l’Acte II. Tout ce qu’elle aura (ou non) transmis au Donjon devient irrémédiable : soignez chaque scène avec elle comme un compte à rebours. MJ seul : elle n’a jamais cru son mari mort (le cap dans le fragment, l’écriture datée d’après l’embuscade) et n’en dira jamais rien, à personne (cf. livret, note « Le Comte a survécu »).",
    "noteMJ": "",
    "issuesAtlas": [
     [
@@ -145,8 +145,8 @@
    "public": {
     "type": "Siège de la Maison Nagara",
     "proprio": "Votre Maison, depuis toujours.",
-    "decor": "Moins un château qu’une enclume, bâti à même la roche-mère dans la première faille qu’aient creusée les Nagara. Murs épais, salles basses, un grand âtre où brûle un feu qu’on dit n’avoir jamais cessé. Aux poutres pendent les lames des aïeux — la dernière, celle du Comte mort sur Arrakis, tournée vers le bas. Personne n’ose encore y suspendre celle de l’héritière.",
-    "enjeu": "Le cœur de la Maison, et votre seul point d’appui sûr. Tant que la régence n’est pas pleinement reconnue, la Maison agit avec prudence et une autorité encore fragile (vos actions de Maison subissent +1 de difficulté). C’est ici que se tient le Conseil, que se décident les expéditions, et que l’héritière doit asseoir sa légitimité. Rien ne se reconquiert au-dehors tant que l’on ne tient pas fermement le dedans.",
+    "decor": "Moins un château qu’une enclume, bâti à même la roche-mère dans la première faille qu’aient creusée les Nagara. Murs épais, salles basses, un grand âtre où brûle un feu qu’on dit n’avoir jamais cessé. Aux poutres pendent les lames des aïeux : la dernière, celle du Comte mort sur Arrakis, tournée vers le bas. Personne n’ose encore y suspendre celle de l’héritière.",
+    "enjeu": "Le cœur de la Maison, et votre seul point d’appui sûr. Tant que la régence n’est pas pleinement reconnue, la Maison agit avec prudence et une autorité encore fragile (vos actions de Maison se jouent avec un jet de moins). C’est ici que se tient le Conseil, que se décident les expéditions, et que l’héritière doit asseoir sa légitimité. Rien ne se reconquiert au-dehors tant que l’on ne tient pas fermement le dedans.",
     "recompense": "Déjà acquis : refuge + centre de commandement. Une fois la régence affermie, le malus disparaît et le Trait « Le loup ne meurt pas » se déploie pleinement."
    },
    "image": "img/tableaux/donjon.webp",
@@ -190,7 +190,7 @@
    "id": "puits",
    "num": "II",
    "nom": "Les Puits",
-   "motscles": "Maison Vael — Mine profonde et brûlante — onze niveaux de galeries métallifères — poussière jaune en suspension — mineurs en combinaisons usées éclairés par des lampes crues",
+   "motscles": "Maison Vael, Mine profonde et brûlante, onze niveaux de galeries métallifères, poussière jaune en suspension, mineurs en combinaisons usées éclairés par des lampes crues",
    "lire": [
     "L’air s’épaissit à mesure que la cage de descente s’enfonce. À chaque niveau dépassé, la chaleur monte d’un cran et la lumière jaunit ; tout au fond, la roche sue une poussière de silicate qui crisse sous la dent quand vous la respirez.",
     "Onze niveaux de galeries : le ventre métallifère du monde, d’où votre Maison tira sa fortune trois siècles durant. Aujourd’hui les contremaîtres portent les couleurs de Vael, et les mineurs travaillent tête basse pour un maître qui n’est pas le leur.",
@@ -202,7 +202,7 @@
     "seuilTxt": "≈ 5 succès",
     "enjeu": "Reprendre les Puits rétablit les revenus de la Maison et coupe les vivres de Vael.",
     "mineure": "On rétablit une part des revenus : +1 atout de Maison niveau 0.",
-    "majeure": "Verrou stratégique acquis — Puits + preuve : Mobilité +1, l’Atout « Registres des Puits » (niveau 1), +2 jetons de réserve.",
+    "majeure": "Verrou stratégique acquis. Puits + preuve : Mobilité +1, l’Atout « Registres des Puits » (niveau 1), +2 jetons de réserve.",
     "echec": "Vael évacue l’intendant et ses livres : la preuve fuit ailleurs (Spatioport, Réseau), Menace au MJ.",
     "horloge": "Un assaut ouvert fait basculer Vael en ennemie déclarée et avance « Vael prend la place ». Le droit (registres au Conseil) la freine.",
     "seuil": 5
@@ -211,7 +211,7 @@
    "scenes": [
     {
      "titre": "Le onzième niveau",
-     "texte": "Descente dans la chaleur. La Vieille Ouro mène les agents au mur frais — un mois d’âge, pas un siècle. Derrière : une veine de minerai pur, et trois corps qu’on a voulu taire."
+     "texte": "Descente dans la chaleur. La Vieille Ouro mène les agents au mur frais : un mois d’âge, pas un siècle. Derrière : une veine de minerai pur, et trois corps qu’on a voulu taire."
     },
     {
      "titre": "Les livres de Korr",
@@ -237,7 +237,7 @@
     },
     {
      "titre": "Saisir les registres",
-     "texte": "Discipline + Devoir (spéc. Espionnage) (Alice), difficulté 2 ; ou Rhétorique pour retourner Korr, difficulté 3 — il craint sa cousine.",
+     "texte": "Discipline + Devoir (spéc. Espionnage) (Alice), difficulté 2 ; ou Rhétorique pour retourner Korr, difficulté 3 : il craint sa cousine.",
      "pj": [
       "alice",
       "jiro"
@@ -266,15 +266,15 @@
    "couches": [
     "Vael « gère » les Puits depuis le départ du Comte pour Arrakis, au nom de la continuité.",
     "Les registres de Korr portent un paiement masqué (« assurance de fret ») daté de la semaine du meurtre. Premier fil dur : Vael a été payée. À recouper avec le manifeste du Spatioport.",
-    "La galerie murée cache une veine de minerai pur qui aurait attiré l’œil hors-monde. Vael l’a scellée — trois hommes dedans — pour garder un puits discret. C’est le premier maillon vers le détournement d’épice (La Cache scellée)."
+    "La galerie murée cache une veine de minerai pur qui aurait attiré l’œil hors-monde. Vael l’a scellée, trois hommes dedans, pour garder un puits discret. C’est le premier maillon vers le détournement d’épice (La Cache scellée)."
    ],
    "pnj": [
     "korr",
     "ouro"
    ],
-   "recompense": "Mobilité +1 · Atout Registres des Puits (niveau 1) — preuve de la fraude Vael, opposable au Landsraad ou en kanly.",
+   "recompense": "Mobilité +1 · Atout Registres des Puits (niveau 1) : preuve de la fraude Vael, opposable au Landsraad ou en kanly.",
    "liens": "Recoupe avec Le Spatioport (manifeste), remonte au Comptoir des Scories (qui a payé), éclaire Les Laboratoires (pourquoi la veine pure).",
-   "type": "Fief rival — Maison Vael · verrou stratégique",
+   "type": "Fief rival. Maison Vael · verrou stratégique",
    "proprio": "Maison Vael (rivale dominante)",
    "x": 63.62,
    "y": 33.92,
@@ -282,7 +282,7 @@
    "etatInitial": "ennemi",
    "verrou": true,
    "branche": "Force (assaut) → Vael ennemie déclarée. Droit (registres au Conseil) → Vael perd la face, freine « Vael prend la place ». Rallier Korr → on garde les Puits sans combat, mais on s’attache un traître.",
-   "suite": "L’Atout Registres des Puits resservira au Landsraad et, surtout, comme première pièce du dossier qui prouvera le détournement harkonnen — clé de voûte de l’Acte III.",
+   "suite": "L’Atout Registres des Puits resservira au Landsraad et, surtout, comme première pièce du dossier qui prouvera le détournement harkonnen : clé de voûte de l’Acte III.",
    "noteMJ": "Si c’est le second fief Nagara : l’intendant est Maître Sento, vieux contremaître fidèle. Le fil de la trahison se découvre alors au Spatioport.",
    "issuesAtlas": [
     [
@@ -304,8 +304,8 @@
    "public": {
     "type": "Tenu par la Maison Vael",
     "proprio": "Maison Vael, « pour assurer l’extraction ».",
-    "decor": "Onze niveaux de galeries qui plongent dans la chaleur et la poussière de silicate. Le cœur économique du monde, d’où sort la richesse Nagara. Vael s’y est glissée « pour assurer la continuité de l’extraction » — un service qui a tout d’une mainmise. Au onzième niveau, une galerie a été murée le mois dernier : un éboulement, dit-on. Trois mineurs y sont restés.",
-    "enjeu": "Reprendre les Puits, c’est rétablir les revenus de la Maison — et couper les vivres d’une rivale qui prospère sur votre bien. Les comptes de l’exploitation, murmure-t-on, ne tombent pas tout à fait juste. Et les mineurs, eux, n’ont pas oublié à qui va leur fidélité.",
+    "decor": "Onze niveaux de galeries qui plongent dans la chaleur et la poussière de silicate. Le cœur économique du monde, d’où sort la richesse Nagara. Vael s’y est glissée « pour assurer la continuité de l’extraction » : un service qui a tout d’une mainmise. Au onzième niveau, une galerie a été murée le mois dernier : un éboulement, dit-on. Trois mineurs y sont restés.",
+    "enjeu": "Reprendre les Puits, c’est rétablir les revenus de la Maison, et couper les vivres d’une rivale qui prospère sur votre bien. Les comptes de l’exploitation, murmure-t-on, ne tombent pas tout à fait juste. Et les mineurs, eux, n’ont pas oublié à qui va leur fidélité.",
     "recompense": "Mobilité +1 · Atout Registres des Puits (de quoi peser au Landsraad ou dans une querelle d’honneur)."
    },
    "image": "img/tableaux/puits.webp",
@@ -356,24 +356,24 @@
    "id": "manufactures",
    "num": "III",
    "nom": "Les Manufactures",
-   "motscles": "Maison Vael — Vaste complexe sidérurgique — cheminées rougeoyantes à l’horizon — halls cathédrale où coule du métal en fusion — passerelles d’acier surplombant des rivières de lave",
+   "motscles": "Maison Vael, Vaste complexe sidérurgique, cheminées rougeoyantes à l’horizon, halls cathédrale où coule du métal en fusion, passerelles d’acier surplombant des rivières de lave",
    "lire": [
     "On entend les Manufactures avant de les voir : un grondement sourd, le souffle des hauts-fourneaux, le choc rythmé des presses. Puis l’horizon s’embrase de cheminées rougeoyantes et de halls grands comme des cathédrales, où le métal en fusion coule en rivières surveillées depuis des passerelles.",
-    "C’est ici que le minerai brut devient richesse négociable — le poids qui permet à une Maison de se faire entendre auprès du CHOM. Les maîtres-fondeurs de Vael donnent les ordres, mais les ouvriers, eux, sont nés sur vos terres.",
+    "C’est ici que le minerai brut devient richesse négociable : le poids qui permet à une Maison de se faire entendre auprès du CHOM. Les maîtres-fondeurs de Vael donnent les ordres, mais les ouvriers, eux, sont nés sur vos terres.",
     "Vous le voyez à leurs gestes : la chaîne tourne mal, on bâcle, on « oublie » une pièce, on ralentit d’un rien. Une colère patiente, économe d’elle-même, qui n’attend qu’un nom à suivre."
    ],
    "intrigue": {
     "dp": "Rhétorique + Justice",
     "difficulte": "2",
     "seuilTxt": "≈ 4 succès",
-    "enjeu": "Récupérer la capacité de peser dans toute négociation — et faire mentir la promesse de Vael au Baron.",
+    "enjeu": "Récupérer la capacité de peser dans toute négociation, et faire mentir la promesse de Vael au Baron.",
     "mineure": "On grippe la chaîne adverse : +1 atout niveau 0.",
     "majeure": "Chaîne reprise : Rhétorique +1, Atout « Chaînes de production » (niveau 1), +1 jeton de réserve.",
     "echec": "Vael remplace les meneurs ; le levier de grève s’émousse, Menace au MJ.",
     "horloge": "Saboter au lieu de rallier abîme l’outil : –1 à la prochaine opération de production qui s’en sert.",
     "seuil": 4
    },
-   "agentsIntro": "Le levier n’est pas la force : c’est le sort des ouvriers. Qui gagne leur main gagne la chaîne — et découvre que Vael a promis aux Harkonnen un rendement qu’elle ne peut tenir sans eux.",
+   "agentsIntro": "Le levier n’est pas la force : c’est le sort des ouvriers. Qui gagne leur main gagne la chaîne, et découvre que Vael a promis aux Harkonnen un rendement qu’elle ne peut tenir sans eux.",
    "scenes": [
     {
      "titre": "La grève larvée",
@@ -427,14 +427,14 @@
    "couches": [
     "La production patine sous gérance Vael ; les ouvriers traînent les pieds pour des maîtres qu’ils méprisent.",
     "Vael a promis aux Harkonnen une hausse de rendement intenable sans la main-d’œuvre : sa parole au Baron est en jeu.",
-    "Une part du métal « bon pour le CHOM » file vers des registres parallèles — même logique d’écrémage que l’épice. Dren l’a remarqué sans en saisir la portée."
+    "Une part du métal « bon pour le CHOM » file vers des registres parallèles, même logique d’écrémage que l’épice. Dren l’a remarqué sans en saisir la portée."
    ],
    "pnj": [
     "dren"
    ],
-   "recompense": "Rhétorique +1 · Atout Chaînes de production (niveau 1) — équiper vite : armer une troupe, tenir un quota sous contrainte.",
+   "recompense": "Rhétorique +1 · Atout Chaînes de production (niveau 1), équiper vite : armer une troupe, tenir un quota sous contrainte.",
    "liens": "Se nourrit des Puits (matière première), arme Les Cendres (équiper les ronins), recoupe Les Laboratoires (trace du métal détourné).",
-   "type": "Fief rival — Maison Vael",
+   "type": "Fief rival. Maison Vael",
    "proprio": "Maison Vael",
    "x": 44.93,
    "y": 67.62,
@@ -464,9 +464,9 @@
    "public": {
     "type": "Tenu par la Maison Vael",
     "proprio": "Maison Vael.",
-    "decor": "Un horizon de cheminées rougeoyantes, des halls grands comme des cathédrales où le métal coule en rivières surveillées. C’est ici que la valeur brute devient valeur négociable — du poids au sein du CHOM. Vael y a placé ses maîtres-fondeurs, mais les ouvriers sont restés Nagara de cœur, et la chaîne tourne mal : on bâcle, on « oublie ».",
+    "decor": "Un horizon de cheminées rougeoyantes, des halls grands comme des cathédrales où le métal coule en rivières surveillées. C’est ici que la valeur brute devient valeur négociable, du poids au sein du CHOM. Vael y a placé ses maîtres-fondeurs, mais les ouvriers sont restés Nagara de cœur, et la chaîne tourne mal : on bâcle, on « oublie ».",
     "enjeu": "Reprendre les Manufactures, c’est récupérer la capacité de peser dans toute négociation et de produire ce dont la Maison a besoin. Le levier, ici, n’est pas la force : c’est le sort des ouvriers. Qui gagne leur main gagne la chaîne.",
-    "recompense": "Rhétorique +1 · Atout Chaînes de production (équiper vite — armer une troupe, tenir un quota)."
+    "recompense": "Rhétorique +1 · Atout Chaînes de production (équiper vite, armer une troupe, tenir un quota)."
    },
    "image": "img/tableaux/manufactures.webp",
    "fx": {
@@ -511,19 +511,19 @@
    "id": "spatioport",
    "num": "IV",
    "nom": "Le Spatioport",
-   "motscles": "Maison Vael — Vaste tarmac de spatioport balayé par un vent gris — vieille tour de contrôle — navette ventrue rampe baissée — montagnes à l’horizon avec grues industrielles",
+   "motscles": "Maison Vael, Vaste tarmac de spatioport balayé par un vent gris, vieille tour de contrôle, navette ventrue rampe baissée, montagnes à l’horizon avec grues industrielles",
    "lire": [
-    "La dalle du spatioport est le seul point du monde par où l’on entre et l’on sort de l’Imperium. Sous le vent gris, la vieille tour de contrôle veille sur des hangars de navettes et des soutes éventrées. C’est ici, sur ce béton, que tout a commencé pour vous — ici que Zafir a plié le genou.",
+    "La dalle du spatioport est le seul point du monde par où l’on entre et l’on sort de l’Imperium. Sous le vent gris, la vieille tour de contrôle veille sur des hangars de navettes et des soutes éventrées. C’est ici, sur ce béton, que tout a commencé pour vous : ici que Zafir a plié le genou.",
     "Les hommes de Vael tiennent la tour et filtrent les départs ; rien ne quitte ce monde sans qu’on le sache là-haut.",
-    "Et il y a cet homme, toujours au bord du tarmac, immense et onctueux, qui se dit « de passage » depuis des semaines. Il ne porte les couleurs d’aucune Maison du monde. Quand son regard se pose sur vous, vous comprenez qu’il connaît déjà votre nom — et qu’il en réfère à quelqu’un, très loin d’ici."
+    "Et il y a cet homme, toujours au bord du tarmac, immense et onctueux, qui se dit « de passage » depuis des semaines. Il ne porte les couleurs d’aucune Maison du monde. Quand son regard se pose sur vous, vous comprenez qu’il connaît déjà votre nom, et qu’il en réfère à quelqu’un, très loin d’ici."
    ],
    "intrigue": {
     "dp": "Analyse + Vérité",
     "difficulte": "2",
     "seuilTxt": "≈ 5 succès",
-    "enjeu": "Contrôler qui entre et qui sort du monde — et cesser de dépendre du bon vouloir d’autrui.",
+    "enjeu": "Contrôler qui entre et qui sort du monde, et cesser de dépendre du bon vouloir d’autrui.",
     "mineure": "On obtient un droit de regard partiel : +1 atout niveau 0.",
-    "majeure": "Verrou stratégique acquis — Tour tenue : Mobilité +1, Atout « Contrôle des départs » (niveau 1), +2 jetons de réserve.",
+    "majeure": "Verrou stratégique acquis. Tour tenue : Mobilité +1, Atout « Contrôle des départs » (niveau 1), +2 jetons de réserve.",
     "echec": "L’escale prévient Vunt ; la preuve s’évapore et la « Faveur harkonnen » n’avance pas (le Baron vous juge maladroits).",
     "horloge": "Une prise brutale (incident de tarmac, scandale) avance « Le désert remue » +1.",
     "seuil": 5
@@ -532,7 +532,7 @@
    "scenes": [
     {
      "titre": "L’agenouillement, en miroir",
-     "texte": "Ouvrez ou rappelez ici la scène fondatrice. Le lieu porte une charge : Zafir s’y tait souvent. Un beat d’émotion avant l’enquête."
+     "texte": "Ouvrez ou rappelez ici la scène fondatrice. Le lieu porte une charge : Zafir s’y tait souvent. Un temps d’émotion avant l’enquête."
     },
     {
      "titre": "L’homme qui regarde",
@@ -580,7 +580,7 @@
    "complications": [
     {
      "titre": "Le souhait du Baron",
-     "texte": "Refuser Vunt en face le vexe : il peut « compliquer » la scène (1 Menace) — un contrôle de soute imprévu, une rétention de cargaison, un mot glissé à Vael."
+     "texte": "Refuser Vunt en face le vexe : il peut « compliquer » la scène (1 Menace), un contrôle de soute imprévu, une rétention de cargaison, un mot glissé à Vael."
     }
    ],
    "couches": [
@@ -592,9 +592,9 @@
     "vunt",
     "obo"
    ],
-   "recompense": "Mobilité +1 · Atout Contrôle des départs (niveau 1) — nul ne quitte le monde à l’insu des Nagara.",
+   "recompense": "Mobilité +1 · Atout Contrôle des départs (niveau 1) : nul ne quitte le monde à l’insu des Nagara.",
    "liens": "Recoupe Les Puits (paiement + manifeste), lance la filature vers Le Comptoir des Scories, annonce l’ombre de La Cache scellée (Vunt surveille la fuite).",
-   "type": "Fief rival — Maison Vael · verrou stratégique",
+   "type": "Fief rival. Maison Vael · verrou stratégique",
    "proprio": "Maison Vael",
    "x": 83.13,
    "y": 21.62,
@@ -624,8 +624,8 @@
    "public": {
     "type": "Tenu par la Maison Vael",
     "proprio": "Maison Vael.",
-    "decor": "L’unique porte du monde vers l’Imperium : une dalle battue par les vents gris, une tour de contrôle ancienne, des hangars de navettes. C’est ici que tout a commencé — sur cette dalle, l’héritière gravissait la rampe d’une navette quand un fidèle a traversé le tarmac, mis genou en terre, et l’a saluée comme la chef de sa Maison.",
-    "enjeu": "Qui tient le Spatioport contrôle qui entre et qui sort du monde. Le reprendre, c’est cesser de dépendre du bon vouloir d’autrui pour ses propres mouvements — et savoir, enfin, qui va et vient sur ce monde, et avec quoi.",
+    "decor": "L’unique porte du monde vers l’Imperium : une dalle battue par les vents gris, une tour de contrôle ancienne, des hangars de navettes. C’est ici que tout a commencé, sur cette dalle, l’héritière gravissait la rampe d’une navette quand un fidèle a traversé le tarmac, mis genou en terre, et l’a saluée comme la chef de sa Maison.",
+    "enjeu": "Qui tient le Spatioport contrôle qui entre et qui sort du monde. Le reprendre, c’est cesser de dépendre du bon vouloir d’autrui pour ses propres mouvements, et savoir, enfin, qui va et vient sur ce monde, et avec quoi.",
     "recompense": "Mobilité +1 · Atout Contrôle des départs (nul ne quitte le monde à l’insu des Nagara)."
    },
    "image": "img/tableaux/spatioport.webp",
@@ -666,9 +666,9 @@
    "id": "arsenal",
    "num": "V",
    "nom": "L’Arsenal",
-   "motscles": "Maison Caradec — bunker d’armurerie gardé par des sentinelles — lumière froide d’aube — atmosphère martiale et tendue — montagnes proches et intimidantes",
+   "motscles": "Maison Caradec, bunker d’armurerie gardé par des sentinelles, lumière froide d’aube, atmosphère martiale et tendue, montagnes proches et intimidantes",
    "lire": [
-    "L’Arsenal est un bloc bas, sans fenêtres, gardé jour et nuit. On le sent plus qu’on ne le voit : sous ces dalles dorment des râteliers de lames, des fusils maula scellés, des générateurs de bouclier alignés en colonnes — de quoi armer dix mille hommes. Assez pour reprendre un monde.",
+    "L’Arsenal est un bloc bas, sans fenêtres, gardé jour et nuit. On le sent plus qu’on ne le voit : sous ces dalles dorment des râteliers de lames, des fusils maula scellés, des générateurs de bouclier alignés en colonnes, de quoi armer dix mille hommes. Assez pour reprendre un monde.",
     "Les sentinelles qui vous laissent approcher ne portent pas les couleurs de Vael : ce sont celles de Caradec, la Maison martiale qui s’est emparée du dépôt « pour qu’il ne tombe pas en de mauvaises mains ».",
     "Sur le seuil, une femme au crâne rasé de vétérane vous attend, les mains croisées dans le dos, le regard d’un officier qui jauge une recrue. Elle ne vous hait pas. Elle attend que vous lui donniez une raison de vous respecter."
    ],
@@ -697,7 +697,7 @@
    "jets": [
     {
      "titre": "Duel contre Nao",
-     "texte": "Combat + Domination (Shizu) ou Combat + Justice (Zafir) — duel au premier sang : Garde 6, passes à difficulté 1 (manuel Système Mélange, §6.4).",
+     "texte": "Combat + Domination (Shizu) ou Combat + Justice (Zafir), duel au premier sang : Garde 6, passes à difficulté 1 (manuel Système Mélange, §6.4).",
      "pj": [
       "shizu",
       "zafir"
@@ -754,7 +754,7 @@
    "couches": [
     "Caradec garde l’Arsenal « par doctrine » : une arme sans garde est un crime à ses yeux. Elle attend qu’on lui prouve qu’on peut le lui rendre.",
     "Reiko soupçonne la collusion Vael-Harkonnen sans pouvoir la prouver. Une preuve la rallie sans duel.",
-    "Caradec a déjà éconduit une avance harkonnen avant la campagne, par honneur : atout d’Acte III dormant — une Maison martiale qui a dit non au Baron."
+    "Caradec a déjà éconduit une avance harkonnen avant la campagne, par honneur : atout d’Acte III dormant ; une Maison martiale qui a dit non au Baron."
    ],
    "pnj": [
     "reiko",
@@ -762,7 +762,7 @@
    ],
    "recompense": "Combat +1 · Atout Armer dix mille hommes (niveau 1) · alliance Caradec → Trait Doctrine.",
    "liens": "Arme Les Cendres (équiper les ronins), partage l’honneur de la lame avec L’Académie, forme l’axe Caradec avec Les Greniers.",
-   "type": "Fief rival — Maison Caradec (ralliable)",
+   "type": "Fief rival. Maison Caradec (ralliable)",
    "proprio": "Maison Caradec",
    "x": 63.0,
    "y": 57.0,
@@ -770,7 +770,7 @@
    "etatInitial": "ennemi",
    "verrou": false,
    "branche": "Alliance → l’Arsenal revient et Caradec engage ses lames contre Vael. Rachat froid → les armes sans l’alliée. Conflit (assaut, mépris, Voix) → second ennemi aussi dur que Vael ; « Vael prend la place » accélère.",
-   "suite": "Une Caradec ralliée — Maison qui a déjà éconduit le Baron — devient un appui d’honneur précieux à l’Acte III : exactement le genre d’alliée que les Atréides respectent.",
+   "suite": "Une Caradec ralliée, Maison qui a déjà éconduit le Baron, devient un appui d’honneur précieux à l’Acte III : exactement le genre d’alliée que les Atréides respectent.",
    "noteMJ": "",
    "issuesAtlas": [
     [
@@ -793,7 +793,7 @@
     "type": "Tenu par la Maison Caradec",
     "proprio": "Maison Caradec, « pour qu’il ne tombe pas aux mains de Vael ».",
     "decor": "Un bâtiment bas, sans fenêtres, gardé jour et nuit : sous ses dalles dort de quoi armer dix mille hommes. Râteliers de lames, fusils maula scellés, générateurs de bouclier en colonnes. Caradec l’a saisi « pour qu’il ne tombe pas aux mains de Vael ». C’est peut-être vrai. C’est aussi très commode.",
-    "enjeu": "Caradec n’est pas une rivale comme les autres : Maison martiale, attachée au code et à la lame, elle méprise Vael autant que vous. Reste à savoir si l’on peut lui reprendre l’Arsenal — ou la convaincre. L’une et l’autre voie demandent de se montrer digne à ses yeux.",
+    "enjeu": "Caradec n’est pas une rivale comme les autres : Maison martiale, attachée au code et à la lame, elle méprise Vael autant que vous. Reste à savoir si l’on peut lui reprendre l’Arsenal, ou la convaincre. L’une et l’autre voie demandent de se montrer digne à ses yeux.",
     "recompense": "Combat +1 · Atout Armer dix mille hommes (équiper une troupe d’un coup)."
    },
    "image": "img/tableaux/arsenal.webp",
@@ -850,9 +850,9 @@
    "id": "greniers",
    "num": "VI",
    "nom": "Les Greniers",
-   "motscles": "Maison Caradec — Énormes silos-bunkers de grain capables de soutenir un siège — file de gens du peuple en haillons attendant une distribution — ciel bas et poussiéreux — ambiance de pénurie et d’attente",
+   "motscles": "Maison Caradec, Énormes silos-bunkers de grain capables de soutenir un siège, file de gens du peuple en haillons attendant une distribution, ciel bas et poussiéreux, ambiance de pénurie et d’attente",
    "lire": [
-    "Les Greniers se dressent comme des bunkers : d’énormes silos blindés, capables de soutenir un siège, qui nourrissent les cités-forges et les puits. Qui les tient tient le ventre du monde — et la fidélité de tous ceux qui ont faim.",
+    "Les Greniers se dressent comme des bunkers : d’énormes silos blindés, capables de soutenir un siège, qui nourrissent les cités-forges et les puits. Qui les tient tient le ventre du monde, et la fidélité de tous ceux qui ont faim.",
     "La bannière de Caradec flotte au-dessus des portes, mais la file des gens du peuple, elle, vous reconnaît : on chuchote votre nom sur votre passage, on baisse les yeux, on espère.",
     "Dans le désordre qui a suivi le départ de votre père, le grain est devenu une arme aussi sûre qu’une lame. Et quelqu’un, vous le pressentez, joue déjà avec la faim des vôtres."
    ],
@@ -864,14 +864,14 @@
     "mineure": "Quelques quartiers rassasiés : +1 point d’Influence.",
     "majeure": "Ventre tenu : Discipline +1, Trait « Imprenable », et la preuve du sabotage alimentaire de Vael.",
     "echec": "Disette : les quartiers fidèles murmurent ; « Vael prend la place » +1 (elle paraît seule à pouvoir nourrir).",
-    "horloge": "Une intendance brutale (réquisition) tient les silos mais entame la loyauté — pas de bonus de population.",
+    "horloge": "Une intendance brutale (réquisition) tient les silos mais entame la loyauté, pas de bonus de population.",
     "seuil": 4
    },
    "agentsIntro": "En période de chaos, le peuple suit qui le nourrit. Et Vael, en sous-main, détourne des stocks pour affamer les quartiers fidèles aux Nagara.",
    "scenes": [
     {
      "titre": "Les comptes de Bako",
-     "texte": "L’intendant, écœuré, livre la preuve du sabotage alimentaire de Vael si l’on gagne sa confiance — une arme politique."
+     "texte": "L’intendant, écœuré, livre la preuve du sabotage alimentaire de Vael si l’on gagne sa confiance : une arme politique."
     },
     {
      "titre": "La file du pain",
@@ -931,9 +931,9 @@
    "pnj": [
     "bako"
    ],
-   "recompense": "Discipline +1 · Trait Imprenable — une fois par acte, en cas de siège ou de blocus, ignorer une Condition d’investissement.",
+   "recompense": "Discipline +1 · Trait Imprenable : une fois par acte, en cas de siège ou de blocus, ignorer une Condition d’investissement.",
    "liens": "Forme l’axe Caradec avec L’Arsenal, recoupe Les Puits (même comptable truqueur), nourrit la régence du Donjon.",
-   "type": "Fief rival — Maison Caradec (ralliable)",
+   "type": "Fief rival. Maison Caradec (ralliable)",
    "proprio": "Maison Caradec",
    "x": 16.93,
    "y": 74.86,
@@ -963,7 +963,7 @@
    "public": {
     "type": "Tenu par la Maison Caradec",
     "proprio": "Maison Caradec.",
-    "decor": "D’énormes silos-bunkers capables de soutenir un siège, qui nourrissent les cités-forges et les puits. Qui tient les Greniers tient le ventre du monde — et la loyauté de ceux qui ont faim. Caradec les a pris en même temps que l’Arsenal, par la même logique de garde.",
+    "decor": "D’énormes silos-bunkers capables de soutenir un siège, qui nourrissent les cités-forges et les puits. Qui tient les Greniers tient le ventre du monde, et la loyauté de ceux qui ont faim. Caradec les a pris en même temps que l’Arsenal, par la même logique de garde.",
     "enjeu": "En période de chaos, le peuple suit qui le nourrit. Reprendre les Greniers, c’est restaurer la fidélité de la population et priver quiconque d’un moyen de pression sur vos quartiers fidèles. C’est aussi un test de la sincérité de Caradec.",
     "recompense": "Discipline +1 · Trait Imprenable (une fois par acte, en cas de siège ou de blocus, ignorer une Condition d’investissement)."
    },
@@ -1010,10 +1010,10 @@
    "id": "academie",
    "num": "VII",
    "nom": "L’Académie d’armes",
-   "motscles": "Maison Caradec — Ancienne salle d’armes au plancher de bois sombre usé par les siècles — lumière oblique tombant de hautes fenêtres — râteliers de lames d’entraînement — une vitrine au fond renfermant un vieux sabre cérémoniel",
+   "motscles": "Maison Caradec, Ancienne salle d’armes au plancher de bois sombre usé par les siècles, lumière oblique tombant de hautes fenêtres, râteliers de lames d’entraînement, une vitrine au fond renfermant un vieux sabre cérémoniel",
    "lire": [
     "L’Académie d’armes sent la cire, la sueur ancienne et le métal froid. Les planchers sont creusés, polis par des siècles de pas glissés : c’est ici qu’on enseigne la lame Nagara depuis la fondation, ici que votre père a fait ses premières gardes, ici que Zafir vous a corrigé la posture mille fois.",
-    "Et aujourd’hui, ce sont des maîtres d’armes de Caradec qui font claquer les ordres dans la grande salle. On y enseigne votre art — sans vous.",
+    "Et aujourd’hui, ce sont des maîtres d’armes de Caradec qui font claquer les ordres dans la grande salle. On y enseigne votre art, sans vous.",
     "Dans une vitrine, au fond, dort une vieille lame de votre lignée que personne n’a osé décrocher. L’humiliation n’a pas de prix stratégique. Elle a un prix symbolique."
    ],
    "intrigue": {
@@ -1031,11 +1031,11 @@
    "scenes": [
     {
      "titre": "Le retour dans la salle",
-     "texte": "Beat émotionnel pour Zafir et la fratrie. Les élèves Caradec, gênés, s’écartent sur leur passage."
+     "texte": "Moment d’émotion pour Zafir et la fratrie. Les élèves Caradec, gênés, s’écartent sur leur passage."
     },
     {
      "titre": "Le duel digne",
-     "texte": "Un agent Nagara prouve sa valeur ; Solen cède la salle et ouvre la vitrine. La manière — honneur contre Voix — décide de tout."
+     "texte": "Un agent Nagara prouve sa valeur ; Solen cède la salle et ouvre la vitrine. La manière, honneur contre Voix, décide de tout."
     }
    ],
    "jets": [
@@ -1085,9 +1085,9 @@
    "pnj": [
     "solen"
    ],
-   "recompense": "Combat +1 · Trait Lames héritées renforcé (+1 dé aux duels des agents Nagara tant que l’Académie est tenue) · la Vieille Lame Nagara (Atout transmissible).",
+   "recompense": "Combat +1 · Trait Lames héritées renforcé (une relance par duel pour les agents Nagara tant que l’Académie est tenue) · la Vieille Lame Nagara (Atout transmissible).",
    "liens": "Partage l’honneur de la lame avec L’Arsenal et Les Cendres ; restaure l’identité de la lignée amorcée au Donjon.",
-   "type": "Fief rival — Maison Caradec (ralliable)",
+   "type": "Fief rival. Maison Caradec (ralliable)",
    "proprio": "Maison Caradec",
    "x": 73.5,
    "y": 68.5,
@@ -1095,7 +1095,7 @@
    "etatInitial": "ennemi",
    "verrou": false,
    "branche": "Coloration d’honneur : même en conflit ailleurs, Caradec peut rendre l’Académie par respect si un Nagara s’y montre digne en duel. Vaincre malproprement (Voix, traîtrise) la souille et ferme la porte.",
-   "suite": "La Vieille Lame Nagara, transmise ici, peut devenir l’arme d’un serment fremen ou l’objet d’un duel ritualisé sur Arrakis — un fil rouge matériel entre le monde natal et le désert.",
+   "suite": "La Vieille Lame Nagara, transmise ici, peut devenir l’arme d’un serment fremen ou l’objet d’un duel ritualisé sur Arrakis : un fil rouge matériel entre le monde natal et le désert.",
    "noteMJ": "",
    "issuesAtlas": [
     [
@@ -1118,8 +1118,8 @@
     "type": "Tenu par la Maison Caradec",
     "proprio": "Maison Caradec.",
     "decor": "Une salle d’armes ancienne aux planchers usés par des siècles de pas glissés, où l’on enseigne depuis toujours la lame Nagara. Le Comte y a appris à se battre ; ses enfants y ont fait leurs premières gardes. Humiliation suprême : Caradec y a installé ses maîtres. On enseigne la lame Nagara… sans les Nagara.",
-    "enjeu": "Le moins « stratégique » des fiefs, et le plus symbolique. Le reprendre restaure l’identité de la Maison — son rapport à la lame, à la lignée, à ceux qui la servent. C’est le lieu des duels d’honneur, et une vieille lame Nagara y dort dans une vitrine.",
-    "recompense": "Combat +1 · renforce le Trait Lames héritées (+1 dé aux duels des PJ Nagara tant que l’Académie est tenue) · la Vieille Lame Nagara (Atout transmissible)."
+    "enjeu": "Le moins « stratégique » des fiefs, et le plus symbolique. Le reprendre restaure l’identité de la Maison : son rapport à la lame, à la lignée, à ceux qui la servent. C’est le lieu des duels d’honneur, et une vieille lame Nagara y dort dans une vitrine.",
+    "recompense": "Combat +1 · renforce le Trait Lames héritées (une relance par duel pour les PJ Nagara tant que l’Académie est tenue) · la Vieille Lame Nagara (Atout transmissible)."
    },
    "image": "img/tableaux/academie.webp",
    "fx": {
@@ -1159,24 +1159,24 @@
    "id": "labos",
    "num": "VIII",
    "nom": "Les Laboratoires",
-   "motscles": "Maison Drosse — Laboratoire scientifique immaculé et froid — paillasses d’analyse — analyseurs luminescents — échantillons de minerais sous cloche — monde minier",
+   "motscles": "Maison Drosse, Laboratoire scientifique immaculé et froid, paillasses d’analyse, analyseurs luminescents, échantillons de minerais sous cloche : monde minier",
    "lire": [
     "Après la rudesse du monde, les Laboratoires saisissent par leur blancheur tiède. Salles aseptisées, lumière froide, le ronronnement discret des analyseurs : ici on perce la chimie des minerais, on affine des alliages, on lit dans la matière ce que nul œil ne voit.",
-    "La Maison Drosse les administre — marchande de science sans autre loyauté que le profit, elle vend ses analyses au plus offrant, vous compris, à prix d’or.",
+    "La Maison Drosse les administre : marchande de science sans autre loyauté que le profit, elle vend ses analyses au plus offrant, vous compris, à prix d’or.",
     "La maîtresse des lieux vous accueille avec la politesse exacte d’une femme qui voit en vous moins un seigneur qu’un échantillon intéressant. Tout, ici, a un prix. Y compris la vérité."
    ],
    "intrigue": {
     "dp": "Analyse + Vérité (ou Rhétorique pour le négoce)",
     "difficulte": "2",
     "seuilTxt": "≈ 4 succès",
-    "enjeu": "Drosse n’est ni alliée ni ennemie : une marchande. Acheter, contraindre ou prendre le savoir — à chaque voie son coût.",
+    "enjeu": "Drosse n’est ni alliée ni ennemie : une marchande. Acheter, contraindre ou prendre le savoir, à chaque voie son coût.",
     "mineure": "On achète une expertise ponctuelle : +1 atout niveau 0.",
     "majeure": "Savoir acquis : Analyse +1, Atout « Savoir-faire de pointe » (niveau 1), et la trace chimique du faisceau de trahison.",
-    "echec": "Un rival surenchérit ; l’analyse part ailleurs — peut-être à Vael, qui apprend qu’on fouille.",
-    "horloge": "Annexer les Labos tue la source (plus d’analyses futures) et fait de Drosse — donc du Réseau — une hostile.",
+    "echec": "Un rival surenchérit ; l’analyse part ailleurs : peut-être à Vael, qui apprend qu’on fouille.",
+    "horloge": "Annexer les Labos tue la source (plus d’analyses futures) et fait de Drosse, donc du Réseau, une hostile.",
     "seuil": 4
    },
-   "agentsIntro": "Les Labos détiennent l’analyse de la veine pure des Puits et une trace chimique reliant un produit Nagara au commerce harkonnen. Drosse le vendra — à son compte, ou sous contrainte.",
+   "agentsIntro": "Les Labos détiennent l’analyse de la veine pure des Puits et une trace chimique reliant un produit Nagara au commerce harkonnen. Drosse le vendra, à son compte, ou sous contrainte.",
    "scenes": [
     {
      "titre": "Le marché",
@@ -1184,7 +1184,7 @@
     },
     {
      "titre": "Le levier",
-     "texte": "Présenter à Veln un secret pris au Réseau : elle livre tout, gratis — mais devient une rancunière qui se vengera (graine d’ennemi mineur)."
+     "texte": "Présenter à Veln un secret pris au Réseau : elle livre tout, gratis, mais devient une rancunière qui se vengera (graine d’ennemi mineur)."
     }
    ],
    "jets": [
@@ -1206,7 +1206,7 @@
     },
     {
      "titre": "Contraindre Veln",
-     "texte": "Domination + un secret du Réseau, difficulté 2 ; sinon difficulté 3, et elle se braque.",
+     "texte": "Rhétorique + Domination, un secret du Réseau en main, difficulté 2 ; sinon difficulté 3, et elle se braque.",
      "pj": [
       "alice",
       "jiro"
@@ -1230,20 +1230,20 @@
    "complications": [
     {
      "titre": "L’échantillon instable",
-     "texte": "Manipuler soi-même un composé sensible (un 20) : émanation toxique, échantillon perdu, ou — pire — une réaction qui révèle votre présence à qui surveille le bâtiment."
+     "texte": "Manipuler soi-même un composé sensible (un 20) : émanation toxique, échantillon perdu, ou, pire, une réaction qui révèle votre présence à qui surveille le bâtiment."
     }
    ],
    "couches": [
     "Drosse vend ses analyses au plus offrant, Nagara compris : ni amie ni ennemie, une marchande pure.",
     "Les Labos détiennent l’analyse de la veine pure (pourquoi Vael l’a murée) et une trace chimique reliant un produit Nagara au commerce harkonnen.",
-    "La trace porte une signature d’épice raffinée qui n’a rien à faire ici : premier indice matériel du détournement. Veln l’a remarqué et le garde au chaud — prête à le vendre, y compris aux Harkonnen."
+    "La trace porte une signature d’épice raffinée qui n’a rien à faire ici : premier indice matériel du détournement. Veln l’a remarqué et le garde au chaud : prête à le vendre, y compris aux Harkonnen."
    ],
    "pnj": [
     "veln"
    ],
-   "recompense": "Analyse +1 · Atout Savoir-faire de pointe (niveau 1) — expertises et un avantage technique ponctuel.",
+   "recompense": "Analyse +1 · Atout Savoir-faire de pointe (niveau 1) : expertises et un avantage technique ponctuel.",
    "liens": "Éclaire Les Puits (la veine pure murée), se contraint via Le Réseau, croise Le Comptoir des Scories, et donne le premier indice de La Cache scellée.",
-   "type": "Fief rival — Maison Drosse",
+   "type": "Fief rival. Maison Drosse",
    "proprio": "Maison Drosse (marchande)",
    "x": 86.78,
    "y": 49.51,
@@ -1273,8 +1273,8 @@
    "public": {
     "type": "Administré par la Maison Drosse",
     "proprio": "Maison Drosse (marchande).",
-    "decor": "Salles blanches et tièdes, contrastant avec la rudesse du monde : on y analyse les minerais, on affine les alliages, on perce la chimie des choses. Drosse — marchande d’information et de science, sans loyauté autre que le profit — les « administre » et en vend la production au plus offrant, Nagara compris, à prix d’or.",
-    "enjeu": "Drosse n’est ni alliée ni ennemie : une marchande. Tout y a un prix, y compris la vérité. Ce que recèlent ces laboratoires — analyses, expertises, secrets matériels — peut s’acheter, se contraindre… ou se prendre. À chaque voie son coût.",
+    "decor": "Salles blanches et tièdes, contrastant avec la rudesse du monde : on y analyse les minerais, on affine les alliages, on perce la chimie des choses. Drosse (marchande d’information et de science, sans loyauté autre que le profit) les « administre » et en vend la production au plus offrant, Nagara compris, à prix d’or.",
+    "enjeu": "Drosse n’est ni alliée ni ennemie : une marchande. Tout y a un prix, y compris la vérité. Ce que recèlent ces laboratoires (analyses, expertises, secrets matériels) peut s’acheter, se contraindre… ou se prendre. À chaque voie son coût.",
     "recompense": "Analyse +1 · Atout Savoir-faire de pointe (expertises et un avantage technique ponctuel : percer un secret matériel que nul autre ne lit)."
    },
    "image": "img/tableaux/labos.webp",
@@ -1312,28 +1312,28 @@
    "id": "reseau",
    "num": "IX",
    "nom": "Le Réseau",
-   "motscles": "Maison Drosse — Arrière-salle feutrée d’un comptoir d’informations clandestin — murs tapissés d’écrans de surveillance discrets et de classeurs — atmosphère de marchandage et de menace polie",
+   "motscles": "Maison Drosse, Arrière-salle feutrée d’un comptoir d’informations clandestin, murs tapissés d’écrans de surveillance discrets et de classeurs : atmosphère de marchandage et de menace polie",
    "lire": [
     "Le Réseau n’est pas un lieu : c’est une toile. En façade, un comptoir anodin où l’on traite d’affaires banales. Derrière, des mouchards, des scanners glissés sous les comptoirs, des clients compromis, des passants qui ne passent jamais par hasard.",
-    "Drosse y entretient le vrai trésor du monde : des secrets sur chaque Maison, doublés hors-monde « au cas où ». L’homme qui vous reçoit — personne ne connaît son vrai nom — a une mémoire d’archive et un sourire de créancier. Il « rend service ». Il n’oublie jamais une dette.",
+    "Drosse y entretient le vrai trésor du monde : des secrets sur chaque Maison, doublés hors-monde « au cas où ». L’homme qui vous reçoit, personne ne connaît son vrai nom, a une mémoire d’archive et un sourire de créancier. Il « rend service ». Il n’oublie jamais une dette.",
     "Et tandis qu’il vous parle, vous comprenez avec un frisson qu’il possède déjà, quelque part dans ses fichiers, une chose sur chacun de vous."
    ],
    "intrigue": {
     "dp": "Analyse + Domination (ou Discipline + Devoir (spéc. Espionnage) par Alice)",
     "difficulte": "2",
     "seuilTxt": "≈ 5 succès",
-    "enjeu": "Le Réseau ouvre les autres serrures — mais il sait aussi des choses sur vous.",
+    "enjeu": "Le Réseau ouvre les autres serrures : mais il sait aussi des choses sur vous.",
     "mineure": "On achète une information utile : +1 atout niveau 0.",
-    "majeure": "Toile en main : Analyse +1, Atout « Mille oreilles » (niveau 1) — révèle un lieu caché de plus ou abaisse les seuils d’enquête.",
+    "majeure": "Toile en main : Analyse +1, Atout « Mille oreilles » (niveau 1) ; révèle un lieu caché de plus ou abaisse les seuils d’enquête.",
     "echec": "Le Courtier vend VOTRE secret à un tiers (Vael, Vunt) : « Le désert remue » ou « Soupçons du cercle » +1 selon le secret fuité.",
     "horloge": "Brûler le Réseau en prive Vael et Drosse, mais détruit la source et crée un ennemi de l’ombre durable.",
     "seuil": 5
    },
-   "agentsIntro": "Le Réseau connaît le nom de l’intermédiaire qui a vendu la position du Comte, l’emplacement du Comptoir des Scories, et le secret qui contraint Drosse. Tout est à vendre — y compris ce qu’il sait de vous.",
+   "agentsIntro": "Le Réseau connaît le nom de l’intermédiaire qui a vendu la position du Comte, l’emplacement du Comptoir des Scories, et le secret qui contraint Drosse. Tout est à vendre : y compris ce qu’il sait de vous.",
    "scenes": [
     {
      "titre": "Le service rendu",
-     "texte": "Le Courtier « offre » un renseignement précieux, créant une dette. L’accepter facilite tout — et vous enchaîne."
+     "texte": "Le Courtier « offre » un renseignement précieux, créant une dette. L’accepter facilite tout, et vous enchaîne."
     },
     {
      "titre": "Le dossier sur soi",
@@ -1364,7 +1364,7 @@
     },
     {
      "titre": "Retourner un informateur",
-     "texte": "Discipline + Devoir (spéc. Espionnage) (Alice), difficulté 3 : se constituer une toile loyale sans tout racheter.",
+     "texte": "Discipline + Devoir (spéc. Espionnage) (Alice), difficulté 2 : se constituer une toile loyale sans tout racheter.",
      "pj": [
       "alice"
      ],
@@ -1387,20 +1387,20 @@
    "complications": [
     {
      "titre": "Lu en retour",
-     "texte": "Manier le Réseau, c’est accepter d’être lu. Un 20, ou une dette impayée, et le Courtier monnaie l’un de vos secrets — un double finit chez Vunt."
+     "texte": "Manier le Réseau, c’est accepter d’être lu. Un 20, ou une dette impayée, et le Courtier monnaie l’un de vos secrets : un double finit chez Vunt."
     }
    ],
    "couches": [
     "Le Courtier vend de l’avance sur les autres et n’oublie jamais une dette. Le Réseau est la clé d’autres serrures de l’Atlas.",
     "Il connaît le nom de l’intermédiaire qui a vendu la position du Comte, l’adresse du Comptoir des Scories, et le secret qui contraint Drosse.",
-    "Le Réseau sait aussi des choses sur VOUS : la double allégeance d’Alice (Bene Gesserit), l’existence des dossiers de Jiro, le secret de la Comtesse. Le Courtier garde des doubles hors-monde — qui peuvent atterrir chez Vunt."
+    "Le Réseau sait aussi des choses sur VOUS : la double allégeance d’Alice (Bene Gesserit), l’existence des dossiers de Jiro, le secret de la Comtesse. Le Courtier garde des doubles hors-monde, qui peuvent atterrir chez Vunt."
    ],
    "pnj": [
     "courtier"
    ],
-   "recompense": "Analyse +1 · Atout Mille oreilles (niveau 1) — un contact presque partout ; révèle un lieu caché, ou abaisse le seuil d’enquête.",
+   "recompense": "Analyse +1 · Atout Mille oreilles (niveau 1) : un contact presque partout ; révèle un lieu caché, ou abaisse le seuil d’enquête.",
    "liens": "Contraint Les Laboratoires, donne l’adresse du Comptoir des Scories, désigne l’intermédiaire du Spatioport, et souffle la rumeur des Cendres.",
-   "type": "Fief rival — Maison Drosse",
+   "type": "Fief rival. Maison Drosse",
    "proprio": "Maison Drosse",
    "x": 40.28,
    "y": 31.83,
@@ -1408,7 +1408,7 @@
    "etatInitial": "ennemi",
    "verrou": false,
    "branche": "Racheter → coûteux mais propre. Retourner les informateurs → une toile loyale. Brûler → on en prive Vael et Drosse, mais on perd la mine d’or.",
-   "suite": "Mille oreilles devient, sur Arrakis, un embryon de réseau de renseignement — précieux pour pister les contrebandiers d’épice et anticiper les coups harkonnen de l’Acte III.",
+   "suite": "Mille oreilles devient, sur Arrakis, un embryon de réseau de renseignement : précieux pour pister les contrebandiers d’épice et anticiper les coups harkonnen de l’Acte III.",
    "noteMJ": "",
    "issuesAtlas": [
     [
@@ -1431,7 +1431,7 @@
     "type": "Administré par la Maison Drosse",
     "proprio": "Maison Drosse.",
     "decor": "Pas un lieu unique : une toile. Un comptoir anodin en façade, et derrière, une infrastructure de mouchards, de scanners discrets, de clients compromis et d’employés déguisés en passants. Le vrai trésor de Drosse : des secrets sur toutes les Maisons du monde, doublés hors-monde « au cas où ».",
-    "enjeu": "Le Réseau ouvre d’autres serrures : ce qui se sait ici donne barre sur bien des portes encore fermées. Mais sachez-le — le Réseau connaît aussi des choses sur vous. Le manier, c’est accepter d’être lu en retour.",
+    "enjeu": "Le Réseau ouvre d’autres serrures : ce qui se sait ici donne barre sur bien des portes encore fermées. Mais sachez-le : le Réseau connaît aussi des choses sur vous. Le manier, c’est accepter d’être lu en retour.",
     "recompense": "Analyse +1 · Atout Mille oreilles (un contact presque partout ; sur l’Atlas, révèle un lieu de plus, ou abaisse le seuil de toute enquête)."
    },
    "image": "img/tableaux/reseau.webp",
@@ -1479,14 +1479,14 @@
    "id": "cendres",
    "num": "X",
    "nom": "Les Cendres",
-   "motscles": "Lieu caché — ronins de la Maison Vohr (déchue) — Plateau désolé et venteux à la tombée du jour — cercle de tentes austères et de feux bas — guerriers errants en haillons sombres aiguisant des lames en silence — aucun blason",
+   "motscles": "Lieu caché : ronins de la Maison Vohr (déchue), Plateau désolé et venteux à la tombée du jour, cercle de tentes austères et de feux bas, guerriers errants en haillons sombres aiguisant des lames en silence, aucun blason",
    "lire": [
-    "On ne trouve pas les Cendres : on s’y fait conduire. C’est une terre haute et nue, battue par un vent qui efface les traces avant la nuit. Pas de toit, pas de bannière — un cercle de tentes basses, des feux maigres, et des lames qu’on aiguise en silence.",
+    "On ne trouve pas les Cendres : on s’y fait conduire. C’est une terre haute et nue, battue par un vent qui efface les traces avant la nuit. Pas de toit, pas de bannière : un cercle de tentes basses, des feux maigres, et des lames qu’on aiguise en silence.",
     "Ce sont les ronins de la Maison Vohr, déchue une génération plus tôt : les meilleures lames du monde, et les plus pauvres. Ils combattent à pied, la lame nue, refusant le confort des suspenseurs.",
-    "Quand vous donnez votre nom, le froid se fait dans le campement. Ici, « Nagara » n’est pas un titre : c’est une vieille blessure. L’homme qui se lève pour vous faire face a tout perdu sauf l’honneur — et il le tient comme on tient la dernière chose qui vous reste."
+    "Quand vous donnez votre nom, le froid se fait dans le campement. Ici, « Nagara » n’est pas un titre : c’est une vieille blessure. L’homme qui se lève pour vous faire face a tout perdu sauf l’honneur, et il le tient comme on tient la dernière chose qui vous reste."
    ],
    "intrigue": {
-    "dp": "Combat (duel d’accueil) puis Rhétorique + Justice — Voix INTERDITE",
+    "dp": "Combat (duel d’accueil) puis Rhétorique + Justice. Voix INTERDITE",
     "difficulte": "3",
     "seuilTxt": "≈ 6 succès",
     "enjeu": "Vohr est la meilleure lame, et celle qui hait le plus le nom Nagara. On ne tombe pas sur eux : on les mérite.",
@@ -1556,15 +1556,15 @@
    "couches": [
     "Les ronins de Vohr, déchus une génération plus tôt, campent ici. Meilleures lames du monde, ils haïssent le nom Nagara.",
     "Lors de la chute de Vohr, les Nagara ont témoigné contre eux et racheté leurs biens à vil prix. La faute est réelle : la reconnaître est la seule clé.",
-    "Ce sont les Harkonnen qui ont brisé Vohr, et Vael sert ces mêmes Harkonnen. Vous partagez le même ennemi profond — révélation qui change la rancune en alliance, posée au bon moment."
+    "Ce sont les Harkonnen qui ont brisé Vohr, et Vael sert ces mêmes Harkonnen. Vous partagez le même ennemi profond : révélation qui change la rancune en alliance, posée au bon moment."
    ],
    "pnj": [
     "dain",
     "kei"
    ],
-   "recompense": "Combat +1 · Trait La lame de Vohr — une fois par conflit, la branche ronin transforme une défaite martiale en match nul, au prix d’un sacrifice.",
+   "recompense": "Combat +1 · Trait La lame de Vohr : une fois par conflit, la branche ronin transforme une défaite martiale en match nul, au prix d’un sacrifice.",
    "liens": "S’arme à L’Arsenal et aux Manufactures, partage les deux codes de la lame avec L’Académie, vise l’ennemi commun des Puits (Vael).",
-   "type": "Lieu caché — le refuge des ronins de Vohr",
+   "type": "Lieu caché : le refuge des ronins de Vohr",
    "proprio": "Ronins de la Maison Vohr (déchue)",
    "x": 14,
    "y": 24,
@@ -1595,7 +1595,7 @@
     "type": "À l’écart des cartes",
     "proprio": "Ronins de la Maison Vohr (déchue).",
     "decor": "Une terre haute, balayée, où le vent efface les traces avant la nuit. Pas de toit, pas de bannière : un cercle de tentes austères, des feux bas, des lames qu’on entretient en silence. Ici campent les ronins de la Maison Vohr, déchue une génération plus tôt. Ils combattent à pied, la lame nue, refusant le confort des suspenseurs.",
-    "enjeu": "Ce sont les meilleures lames du monde — et ils n’ont aucune raison d’aimer le nom Nagara. On ne tombe pas sur eux : on les mérite. Une alliance se gagne ici à la loyale, jamais par la contrainte, et leur estime vaut plus que leur épée.",
+    "enjeu": "Ce sont les meilleures lames du monde, et ils n’ont aucune raison d’aimer le nom Nagara. On ne tombe pas sur eux : on les mérite. Une alliance se gagne ici à la loyale, jamais par la contrainte, et leur estime vaut plus que leur épée.",
     "recompense": "Combat +1 · Trait La lame de Vohr (une fois par conflit, la branche ronin transforme une défaite martiale en match nul, au prix d’un sacrifice)."
    },
    "image": "img/tableaux/cendres.webp",
@@ -1642,10 +1642,10 @@
    "id": "scories",
    "num": "XI",
    "nom": "Le Comptoir des Scories",
-   "motscles": "Lieu caché — Dépôt minier abandonné au cœur de terrils de scories noires vitrifiées — planque de contrebandiers — piste d’atterrissage camouflée sous des bâches grises — caisses de marchandises — lumière rare",
+   "motscles": "Lieu caché, Dépôt minier abandonné au cœur de terrils de scories noires vitrifiées, planque de contrebandiers, piste d’atterrissage camouflée sous des bâches grises, caisses de marchandises : lumière rare",
    "lire": [
     "Dans les terrils, là où le monde entasse depuis des siècles ses scories vitrifiées, un ancien dépôt minier abandonné sert de planque. Murs de laitier noir, lumière rare, une piste d’atterrissage dissimulée sous des bâches couleur de cendre.",
-    "C’est le seul endroit du monde où les Maisons n’ont pas d’yeux — ou croient ne pas en avoir. On y troque tout ce qui ne se vend pas au grand jour : minerai détourné, armes hors-registre, informations, discrétion.",
+    "C’est le seul endroit du monde où les Maisons n’ont pas d’yeux, ou croient ne pas en avoir. On y troque tout ce qui ne se vend pas au grand jour : minerai détourné, armes hors-registre, informations, discrétion.",
     "La femme qui dirige les lieux ne sourit pas et ne pose pas la main loin de son pistolet maula. Elle écoute votre demande, calcule, et finit par dire le seul mot qui régisse ce trou perdu : « Combien ? »"
    ],
    "intrigue": {
@@ -1654,12 +1654,12 @@
     "seuilTxt": "≈ 4 succès",
     "enjeu": "Ici s’achète ce qui ne s’achète pas ailleurs : un transport discret, un refuge, ou une vérité que nul ne veut vendre au grand jour.",
     "mineure": "On obtient un service ponctuel : +1 atout niveau 0.",
-    "majeure": "Verrou stratégique acquis — La preuve achetée : Analyse +1, Atout « Contacts du milieu » (niveau 1), +2 jetons de réserve, et la preuve de la trahison de Vael (déclenche le kanly). « Le désert remue » +1.",
+    "majeure": "Verrou stratégique acquis. La preuve achetée : Analyse +1, Atout « Contacts du milieu » (niveau 1), +2 jetons de réserve, et la preuve de la trahison de Vael (déclenche le kanly). « Le désert remue » +1.",
     "echec": "Wira flaire le danger et lève le camp : la piste se refroidit, à reprendre par le Réseau.",
-    "horloge": "Une razzia prend la preuve de force mais perd l’accès à l’ombre pour l’Acte II — et réduit un témoin au silence (Menace, remords).",
+    "horloge": "Une razzia prend la preuve de force mais perd l’accès à l’ombre pour l’Acte II, et réduit un témoin au silence (Menace, remords).",
     "seuil": 4
    },
-   "agentsIntro": "On remonte ici la trahison jusqu’à sa source : Wira Sael détient l’enregistrement de la transaction — qui a payé, qui a transmis la position du Comte.",
+   "agentsIntro": "On remonte ici la trahison jusqu’à sa source : Wira Sael détient l’enregistrement de la transaction, qui a payé, qui a transmis la position du Comte.",
    "scenes": [
     {
      "titre": "Le prix de Wira",
@@ -1667,7 +1667,7 @@
     },
     {
      "titre": "L’ombre au-dessus",
-     "texte": "En écoutant l’enregistrement, Natalia ou Alice perçoit que l’ordre dépasse Vael. Beat de vertige : on croyait toucher le coupable, on découvre une main plus grande."
+     "texte": "En écoutant l’enregistrement, Natalia ou Alice perçoit que l’ordre dépasse Vael. Moment de vertige : on croyait toucher le coupable, on découvre une main plus grande."
     }
    ],
    "jets": [
@@ -1717,7 +1717,7 @@
    ],
    "couches": [
     "Le Comptoir troque tout, hors de portée des Maisons : armes, minerai détourné, informations, transport discret.",
-    "Wira détient l’enregistrement de la transaction : l’intermédiaire payé par les Harkonnen était un agent de Vael. Le mobile de kanly est complet — Vael a vendu le Comte.",
+    "Wira détient l’enregistrement de la transaction : l’intermédiaire payé par les Harkonnen était un agent de Vael. Le mobile de kanly est complet. Vael a vendu le Comte.",
     "L’ordre de paiement venait d’un compte que même Vael ne connaissait pas : une main AU-DESSUS d’elle. Vael n’est que l’outil local. La piste pointe vers les Harkonnen (à garder pour La Cache scellée). Cochez « Le désert remue » dès que la pièce est entre les mains des agents."
    ],
    "pnj": [
@@ -1726,7 +1726,7 @@
    ],
    "recompense": "Analyse +1 · Atout Contacts du milieu (niveau 1) · la preuve de la trahison de Vael (déclenche le kanly).",
    "liens": "Reçoit la filature du Spatioport et l’adresse du Réseau, recoupe le paiement des Puits, et pointe la main au-dessus de Vael vers La Cache scellée.",
-   "type": "Lieu caché — la planque des contrebandiers · verrou stratégique",
+   "type": "Lieu caché : la planque des contrebandiers · verrou stratégique",
    "proprio": "Contrebandiers de Wira Sael",
    "x": 88.5,
    "y": 62.0,
@@ -1757,7 +1757,7 @@
     "type": "À l’écart des cartes",
     "proprio": "Contrebandiers.",
     "decor": "Dans les terrils, là où le monde entasse depuis des siècles ses scories vitrifiées, un ancien dépôt minier abandonné sert de planque. Murs de laitier, lumière rare, une piste d’atterrissage dissimulée sous des bâches couleur de cendre. On y troque tout : minerai détourné, armes hors-registre, informations, discrétion.",
-    "enjeu": "Le seul endroit du monde où les Maisons n’ont pas d’yeux — ou croient ne pas en avoir. Ici s’achète ce qui ne s’achète pas ailleurs : un transport discret, un refuge hors-la-loi, ou une vérité que personne ne veut vendre au grand jour. À condition d’en payer le prix.",
+    "enjeu": "Le seul endroit du monde où les Maisons n’ont pas d’yeux, ou croient ne pas en avoir. Ici s’achète ce qui ne s’achète pas ailleurs : un transport discret, un refuge hors-la-loi, ou une vérité que personne ne veut vendre au grand jour. À condition d’en payer le prix.",
     "recompense": "Analyse +1 · Atout Contacts du milieu (transport discret, marché noir, refuge hors-la-loi)."
    },
    "image": "img/tableaux/scories.webp",
@@ -1808,14 +1808,14 @@
    "id": "cache",
    "num": "XII",
    "nom": "La Cache scellée",
-   "motscles": "Lieu caché — Intérieur d’un silo industriel abandonné et obscur — caisses sans marque empilées — une fine poudre d’épice ambrée scintillant dans l’air — un vieux coffre métallique ouvert révélant des documents",
+   "motscles": "Lieu caché, Intérieur d’un silo industriel abandonné et obscur, caisses sans marque empilées, une fine poudre d’épice ambrée scintillant dans l’air, un vieux coffre métallique ouvert révélant des documents",
    "lire": [
-    "La trappe cède dans un soupir d’air froid. Au-delà, l’obscurité d’un ancien silo de scories, scellé par votre père avant son départ pour Arrakis — un lieu dont, vous le savez maintenant, lui seul connaissait l’existence.",
-    "Vous descendez. Le faisceau de votre lampe accroche des caisses sans marque, empilées avec soin. Et soudain l’odeur vous saisit : entêtante, sucrée, cannelle et fer — l’épice. Du mélange d’Arrakis, ici, à des années-lumière du désert, sur un monde qui n’en produit pas un gramme.",
+    "La trappe cède dans un soupir d’air froid. Au-delà, l’obscurité d’un ancien silo de scories, scellé par votre père avant son départ pour Arrakis : un lieu dont, vous le savez maintenant, lui seul connaissait l’existence.",
+    "Vous descendez. Le faisceau de votre lampe accroche des caisses sans marque, empilées avec soin. Et soudain l’odeur vous saisit : entêtante, sucrée, cannelle et fer, l’épice. Du mélange d’Arrakis, ici, à des années-lumière du désert, sur un monde qui n’en produit pas un gramme.",
     "Au fond, un coffre. Dedans, des documents de la main de votre père. Ce qu’il avait compris. Ce qu’il avait caché. Ce pour quoi, vous le comprenez à cet instant précis, on l’a fait taire."
    ],
    "intrigue": {
-    "dp": "Analyse + Vérité (lire la preuve) — récompense d’enquête, non un test contesté",
+    "dp": "Analyse + Vérité (lire la preuve) : récompense d’enquête, non un test contesté",
     "difficulte": "1",
     "seuilTxt": "≈ 3 succès",
     "enjeu": "Le cœur secret de la campagne. Détenir la cache, c’est tenir une lame au-dessus du Baron.",
@@ -1829,11 +1829,11 @@
    "scenes": [
     {
      "titre": "L’ouverture",
-     "texte": "La trappe cède ; le parfum d’épice frappe avant la vue. Beat de révélation : le deuil prend un sens, et un coupable un visage. Pour Jiro, la blessure est double — le gardien des secrets de la famille découvre que son père lui en a caché un plus lourd : « Même moi, je ne savais pas. »"
+     "texte": "La trappe cède ; le parfum d’épice frappe avant la vue. Moment de révélation : le deuil prend un sens, et un coupable un visage. Pour Jiro, la blessure est double, le gardien des secrets de la famille découvre que son père lui en a caché un plus lourd : « Même moi, je ne savais pas. »"
     },
     {
      "titre": "Le conseil de la cache",
-     "texte": "Garder / monnayer / transmettre. Laissez la table trancher — c’est la scène qui définit l’âme de la Maison et oriente tout l’Acte II. Notez le destinataire choisi : il rouvrira au III."
+     "texte": "Garder / monnayer / transmettre. Laissez la table trancher : c’est la scène qui définit l’âme de la Maison et oriente tout l’Acte II. Notez le destinataire choisi : il rouvrira au III."
     }
    ],
    "jets": [
@@ -1870,33 +1870,33 @@
    "complications": [
     {
      "titre": "L’ombre au silo",
-     "texte": "Quelqu’un d’autre connaît la cache et arrive en même temps : un agent de Vunt (les Harkonnen cherchent la fuite), un contact Bene Gesserit (la sororité veut la preuve), ou — le plus douloureux — un proche du cercle qui n’aurait pas dû savoir."
+     "texte": "Quelqu’un d’autre connaît la cache et arrive en même temps : un agent de Vunt (les Harkonnen cherchent la fuite), un contact Bene Gesserit (la sororité veut la preuve), ou, le plus douloureux, un proche du cercle qui n’aurait pas dû savoir."
     }
    ],
    "couches": [
-    "Une cache scellée par le Comte avant Arrakis, connue de lui seul. Des caisses non répertoriées, et de l’épice — impossible sur ce monde.",
+    "Une cache scellée par le Comte avant Arrakis, connue de lui seul. Des caisses non répertoriées, et de l’épice : impossible sur ce monde.",
     "Le coffre contient une preuve : les Harkonnen détournent de l’épice hors-livres, au nez du CHOM et de l’Empereur. Le Comte l’avait découvert et mise à l’abri.",
-    "On l’a tué pour ça. Vael ne fut que l’outil local ; la main qui a payé est harkonnen. Tenir la cache, c’est tenir une lame au-dessus du Baron — et c’est pourquoi, à l’Acte II, on « offrira » Arrakeen aux Nagara : mieux vaut les surveiller que les laisser libres avec ce secret."
+    "On l’a tué pour ça. Vael ne fut que l’outil local ; la main qui a payé est harkonnen. Tenir la cache, c’est tenir une lame au-dessus du Baron, et c’est pourquoi, à l’Acte II, on « offrira » Arrakeen aux Nagara : mieux vaut les surveiller que les laisser libres avec ce secret."
    ],
-   "choix": "La scène fondatrice de l’Acte I Profil — Trois voies, à graver sur la fiche de Maison Talent — Garder le levier (une lame au-dessus du Baron, une cible dans le dos) · Monnayer aux Harkonnen (promotion accélérée, mais entériner le meurtre du père) · Transmettre à un tiers (Bene Gesserit via Alice, CHOM, ou Landsraad — chaque destinataire ouvre une voie d’Acte II). « Ce que vous en ferez définira l’âme de votre Maison. »",
+   "choix": "La scène fondatrice de l’Acte I Profil (Trois voies, à graver sur la fiche de Maison Talent) Garder le levier (une lame au-dessus du Baron, une cible dans le dos) · Monnayer aux Harkonnen (promotion accélérée, mais entériner le meurtre du père) · Transmettre à un tiers (Bene Gesserit via Alice, CHOM, ou Landsraad ; chaque destinataire ouvre une voie d’Acte II). « Ce que vous en ferez définira l’âme de votre Maison. »",
    "pnj": [],
-   "recompense": "Pas de Domaine. Atout Les dossiers du Comte (fondateur — preuve du détournement harkonnen, clé de voûte de l’Acte II) · une réserve d’épice non déclarée (Solaris caché, ou monnaie d’échange dangereuse).",
+   "recompense": "Pas de Domaine. Atout Les dossiers du Comte (fondateur, preuve du détournement harkonnen, clé de voûte de l’Acte II) · une réserve d’épice non déclarée (Solaris caché, ou monnaie d’échange dangereuse).",
    "liens": "Reçoit la main au-dessus de Vael (Comptoir), l’ombre de Vunt (Spatioport), le pressentiment de la Comtesse (Donjon). C’EST le pont vers l’Acte II.",
-   "type": "Lieu caché — le stock d’épice & le dernier secret",
+   "type": "Lieu caché : le stock d’épice & le dernier secret",
    "proprio": "— (cache scellée par le Comte)",
    "x": 24,
    "y": 84,
    "cache": true,
    "etatInitial": "cache",
    "verrou": false,
-   "branche": "Garder la preuve (levier, mais cible dans le dos). La monnayer aux Harkonnen contre la promotion (entériner le meurtre du père — Domination de Shizu). La transmettre à un tiers (Bene Gesserit via Dominica ? CHOM ? Landsraad ?) — chaque destinataire ouvre une voie d’Acte II. Faites trancher la table : c’est la scène qui définit l’âme de la Maison.",
-   "suite": "Cette cache EST le pivot. L’Atout fondateur (dossiers de Jiro sur l’épice clandestine harkonnen) trouve ici sa source. Le destinataire choisi — gardé, monnayé, ou transmis — détermine quelle main Nagara jouera face aux Harkonnen, aux Atréides et au désert. C’est aussi l’explication, à révéler plus tard, du « cadeau » empoisonné d’Arrakeen.",
+   "branche": "Garder la preuve (levier, mais cible dans le dos). La monnayer aux Harkonnen contre la promotion (entériner le meurtre du père. Domination de Shizu). La transmettre à un tiers (Bene Gesserit via Dominica ? CHOM ? Landsraad ?) : chaque destinataire ouvre une voie d’Acte II. Faites trancher la table : c’est la scène qui définit l’âme de la Maison.",
+   "suite": "Cette cache EST le pivot. L’Atout fondateur (dossiers de Jiro sur l’épice clandestine harkonnen) trouve ici sa source. Le destinataire choisi (gardé, monnayé, ou transmis) détermine quelle main Nagara jouera face aux Harkonnen, aux Atréides et au désert. C’est aussi l’explication, à révéler plus tard, du « cadeau » empoisonné d’Arrakeen.",
    "noteMJ": "",
    "issuesAtlas": [
     [
      "win",
      "Garder le levier",
-     "Atout Les dossiers du Comte (clé de voûte de l’Acte II/III) + réserve d’épice. Une lame au-dessus du Baron — mais une cible dans le dos."
+     "Atout Les dossiers du Comte (clé de voûte de l’Acte II/III) + réserve d’épice. Une lame au-dessus du Baron, mais une cible dans le dos."
     ],
     [
      "fail",
@@ -1912,7 +1912,7 @@
    "public": {
     "type": "À l’écart des cartes",
     "proprio": "Scellée par le Comte avant son départ.",
-    "decor": "Pas un lieu public : une cache. Un ancien silo de scories désaffecté, scellé par le Comte avant son départ pour Arrakis. À l’intérieur, dans l’obscurité froide : des caisses non répertoriées, le parfum entêtant de l’épice — du mélange d’Arrakis, ici, sur un monde qui n’en produit pas. Et un coffre de documents.",
+    "decor": "Pas un lieu public : une cache. Un ancien silo de scories désaffecté, scellé par le Comte avant son départ pour Arrakis. À l’intérieur, dans l’obscurité froide : des caisses non répertoriées, le parfum entêtant de l’épice, du mélange d’Arrakis, ici, sur un monde qui n’en produit pas. Et un coffre de documents.",
     "enjeu": "Ce que votre père avait mis à l’abri, et qu’il n’a jamais pu vous transmettre. Ce que vous en ferez définira l’âme de votre Maison.",
     "recompense": "Atout L’héritage du Comte (un levier majeur, dont la portée n’apparaîtra qu’à l’usage) · une réserve d’épice non déclarée."
    },
@@ -1943,15 +1943,69 @@
  ],
  "prologue": {
   "titre": "Le serment sur le tarmac",
-  "motscles": "spatioport battu par un vent froid et humide — bannière bleue et noire au loup d’argent — brume minérale sur une aube voilée",
+  "motscles": "spatioport battu par un vent froid et humide, bannière bleue et noire au loup d’argent, brume minérale sur une aube voilée",
   "lire": [
    "Le ciel d’ardoise du monde Nagara ne connaissait pas le bleu.",
    "À l’aube, il virait au gris de l’acier refroidi ; au crépuscule, au gris du plomb ; et entre les deux, il pesait sur le spatioport comme un couvercle qu’aucune main n’aurait jamais soulevé. Shizu Nagara avait grandi sous ce ciel. Elle ne l’avait jamais trouvé laid. On n’a pas honte de la couleur de sa propre peau.",
    "Elle gravissait la rampe de la navette, et elle se forçait à ne pas se retourner.",
+   "◈",
+   "C’était une leçon, cela aussi : ne pas se retourner. Les Sœurs le lui avaient appris avant même de lui apprendre à respirer, car la Révérende Mère disait qu’un regard en arrière est un aveu, et qu’un aveu est une arme qu’on tend à l’ennemi. Tu pars vers Wallach IX. Ce qui est derrière toi n’a plus de prise sur toi. La malle bouclée glissait sur ses talons, légère, et au sommet de la rampe l’attendait la silhouette patiente d’une femme en robe sombre, les mains jointes dans les manches, immobile comme une statue de cire qu’on aurait oublié d’éteindre.",
+   "◈",
+   "Elle ne se retournera pas, pensa Sœur Alice Dominica, et elle observa sa cousine monter vers elle avec l’attention froide qu’on réserve aux choses qu’on aime et qu’on surveille en même temps. Elle a appris cela. Bien. Le Chapitre sera content. Dominica avait pour mission d’accompagner l’héritière jusqu’à l’École, et une autre mission, plus ancienne, dont l’héritière ne savait rien. Car une Sœur sert toujours deux maîtres, et le second se tient toujours dans l’ombre du premier.",
+   "Mais Dominica vit aussi, au bas de la rampe, ce que Shizu ne voyait pas encore : un homme qui traversait le tarmac rapidement.",
+   "◈",
+   "Il venait vite, pour un homme de son âge. Le vent du spatioport plaquait sa cape grise contre ses jambes et lui arrachait des mots que Shizu, plus haut, n’entendait pas encore. C’était Zafir Callas. Le maître d’armes. Celui qui lui avait mis sa première lame dans la main quand elle avait six ans, celui qui avait essuyé le sang de son premier entraînement avec la même main rude dont il essuyait, à présent, autre chose sur son visage.",
+   "Shizu s’arrêta sur la rampe. Une marche encore, et elle franchissait le seuil ; l’air recyclé de la navette lui touchait déjà la nuque, tiède, étranger. Ne te retourne pas.",
+   "Elle se retourna.",
+   "◈",
+   "Zafir Callas s’arrêta au pied de la rampe. Et là, sur le métal froid du tarmac, sous le ciel qui ne connaissait pas le bleu, devant les agents en livrée qui chargeaient le fret et devant l’homme onctueux qui se tenait un peu à l’écart, le vieux maître d’armes plia le genou.",
+   "Il ne s’agenouille jamais, pensa Shizu, et son cœur sut avant sa raison.",
+   "« Domina », cria-t-il.",
+   "◈",
+   "Le mot la frappa avant le sens.",
+   "Domina. On ne dit pas Domina à une cadette. On ne dit pas Domina à une fille qu’on envoie chez les Sœurs parce qu’elle ne régnera pas, parce qu’un père et un frère se tiennent entre elle et le siège, parce que sa vie sera celle des secondes filles : utile, savante, mariée ailleurs, oubliée. On dit Domina à celle qui porte le nom. À celle qui porte tout le nom.",
+   "◈",
+   "Intéressant, pensa Hadrek Vunt.",
+   "Le factotum harkonnen n’avait pas bougé. Il se tenait dans cet entre-deux qu’il affectionnait, ni assez près pour qu’on l’invite, ni assez loin pour qu’on l’oublie, et il regardait la jeune femme sur la rampe avec l’œil d’un homme qui évalue une cargaison. Il avait reçu la nouvelle d’Arrakis trois jours avant elle ; c’était son métier de savoir les choses trois jours avant ceux qu’elles concernaient. Le Comte Nagara était mort.",
+   "Restait une fille de couvent, songea Vunt. Et une mère vieillissante. Et un garçon trop jeune. Le Baron aimait les Maisons dans cet état : décapitées, tremblantes, faciles à façonner. Vunt nota la pâleur de l’héritière, et il nota aussi, car il était bon dans son domaine, qu’elle ne vacillait pas. Dommage, pensa-t-il. Une qui vacille se brise vite. Une qui tient coûte plus cher. Il rangea l’observation quelque part derrière son sourire, pour le Baron, pour plus tard.",
+   "◈",
+   "Trois pas derrière le factotum, Natalia Khan ne regardait pas l’héritière. Elle regardait Vunt la regarder, et c’était une donnée plus utile. Le Mentat avait fait le calcul à la volée : Le Comte, mort. L’aîné, mort avec lui. L’aîné, le fils de la première, la concubine chassée pour une faute que nul n’avait nommée, mais l’enfant, lui, devait régner. La succession venait de glisser vers les deux enfants de la Comtesse, et une mort pareille ne crée pas un coupable : elle en désigne un aux yeux de qui souffre. Probabilité que cette première épouse tienne les puînés pour responsables : haute. Qu’elle ait raison : hors de propos. Ce qui compterait, ce n’était pas la vérité du complot, mais la certitude qu’elle en aurait.",
+   "◈",
+   "« Mon père », dit Shizu. Sa voix ne trembla pas. Ce ne fut pas une question.",
+   "« Sur Arrakis. » Zafir n’avait pas relevé la tête. « Et votre frère avec lui. On dit le désert. On dit beaucoup de choses, Domina. Aucune ne me satisfait. »",
+   "Shizu regarda le vieil homme à genoux. Elle regarda, plus haut, la Sœur immobile. Elle regarda l’homme onctueux qui souriait sans sourire. Et elle vit, comme on voit soudain le fond d’un puits quand la lampe descend assez bas, ce que signifiait ce mot qu’on venait de poser sur ses épaules.",
+   "◈",
+   "Si elle montait dans la navette, son monde (le nom de son sang) tomberait en une saison. Les Puits passeraient à Vael. L’Arsenal à Caradec. Le reste aux charognards. Sa mère mourrait régente d’un fief vide, et son petit frère grandirait l’otage poli de quelqu’un d’autre. Le nom Nagara deviendrait une ligne dans les archives d’une Sœur, sous la rubrique des Maisons qui n’avaient pas su se relever.",
+   "Si elle redescendait, elle n’avait rien. Pas d’argent. Pas d’armée. Pas d’alliés. Seulement de vieilles dettes et de vieux ennemis, ce qui revenait souvent au même. Elle avait une mère qui ne pleurerait pas devant les vassaux, un maître d’armes à genoux, une poignée de fidèles, et un nom trop lourd pour ses épaules de vingt ans.",
+   "◈",
+   "Un peu à l’écart des fidèles, Jiro Nagara avait vu Zafir s’agenouiller, et son visage s’était composé tout seul : le maintien qu’on attendait du second fils de la Comtesse. Il était bon à cela. Mais sous le masque, une pensée froide se déroulait, et celle-là ne souriait pas.",
+   "◈",
+   "Notre frère est mort. Le demi-frère, l’aîné, le fils de la concubine déchue, celui qui aurait dû descendre cette rampe à sa place. Et déjà Jiro entendait ce que diraient les bouches : que la mort tombait bien, que les enfants de la Comtesse n’avaient eu qu’à attendre. Sa mère ne le penserait jamais. Mais l’autre, oui ; la mère d’un fils enterré, qui croirait qu’on le lui avait volé parce que c’était plus supportable qu’un fils tué par hasard. Jiro n’avait ni la lame de Zafir ni le sang-froid de sa sœur. Il avait sa langue, ses réseaux, et (il y songea soudain) : les dossiers. Ce que les Harkonnen croyaient caché sur Arrakis. Si elle reste, elle aura besoin d’une arme qui ne se voit pas. Et celle-là, je l’ai déjà.",
+   "◈",
+   "Il regarda sa sœur sur la rampe comme on regarde quelqu’un qu’on a décidé de servir ; par choix, non par sang.",
+   "◈",
+   "Shizu posa le pied sur la marche du dessous.",
+   "Ce ne fut qu’un pas. Un seul. Mais le tarmac, soudain, sembla très loin et très proche à la fois, comme ces choses qu’on a décidées avant de savoir qu’on les décidait. Elle descendit la rampe. La malle suivit, traînant son petit poids dérisoire.",
+   "Quand son pied toucha le métal du monde Nagara, elle ne s’arrêta pas devant Zafir. Elle alla jusqu’à lui, posa la main sur l’épaule courbée du vieil homme, et le releva. Car on ne laisse pas s’agenouiller trop longtemps celui qui vous a appris à vous tenir debout.",
+   "« Relève-toi, Zafir Callas. » Elle entendit sa propre voix et reconnut à peine la femme qui la portait. « Une Domina ne parle pas à un homme à genoux. Elle parle à ses épées. »",
+   "◈",
+   "À dix pas, Hadrek Vunt cessa de sourire pour de bon, et ce fut là sa façon à lui de saluer. Il tourna les talons et s’en fut vers sa propre navette, pour porter au Baron une nouvelle qui n’était pas tout à fait celle qu’on attendait : il y a, sur le monde Nagara, une héritière qui n’est pas montée dans la navette. Le Baron trouvera cela utile. Le Baron trouve toujours quelque chose d’utile.",
+   "◈",
+   "Et tout en haut de la rampe, la Sœur Alice Dominica défit lentement ses mains jointes, descendit à son tour, et vint se placer non plus au-dessus de l’héritière, mais à son côté ; ce qui, pour qui savait lire les Sœurs, disait beaucoup.",
+   "« Le Chapitre comprend les deuils, Domina », murmura-t-elle. « Et il a la mémoire longue. »",
+   "Le ciel d’ardoise ne connaissait pas le bleu. Mais pour la première fois, Shizu Nagara le regarda comme une chose qui lui appartenait. Et le poids du nom, sur ses épaules, cessa peu à peu d’être un fardeau pour devenir ce qu’il avait toujours été, sous le deuil et sous la peur : une arme."
+  ],
+  "conseil": "Ce prologue s’adresse aux joueurs, pas seulement aux personnages : il installe le deuil, l’injustice et l’enjeu du nom. Enchaînez sur la scène d’introduction, La Hayate, qui apprend les règles pas à pas, puis sur la première Phase Intrigue au Donjon (Tableau I), où la table choisira ses premières cibles sur l’Atlas. Posez d’emblée les horloges à zéro et la Maison au statut Naissante (1 jeton par agent). Le ton de l’Acte I est intime et politique : le danger vient d’en haut, pas des armées.",
+  "image": "img/scenes/prologue.webp",
+  "ambiance": "Nordic Noir",
+  "integral": [
+   "Le ciel d’ardoise du monde Nagara ne connaissait pas le bleu.",
+   "À l’aube, il virait au gris de l’acier refroidi ; au crépuscule, au gris du plomb ; et entre les deux, il pesait sur le spatioport comme un couvercle qu’aucune main n’aurait jamais soulevé. Shizu Nagara avait grandi sous ce ciel. Elle ne l’avait jamais trouvé laid. On n’a pas honte de la couleur de sa propre peau.",
+   "Elle gravissait la rampe de la navette, et elle se forçait à ne pas se retourner.",
+   "◈",
    "C’était une leçon, cela aussi : ne pas se retourner. Les Sœurs le lui avaient appris avant même de lui apprendre à respirer, car la Révérende Mère disait qu’un regard en arrière est un aveu, et qu’un aveu est une arme qu’on tend à l’ennemi. Tu pars vers Wallach IX. Ce qui est derrière toi n’a plus de prise sur toi. Shizu se le répétait. Elle montait. La malle bouclée glissait sur ses talons, légère (toute une vie tenait dans si peu pour qui s’apprêtait à suivre l’entraînement Bene Gesserit), et au sommet de la rampe l’attendait la silhouette patiente d’une femme en robe sombre, les mains jointes dans les manches, immobile comme une statue de cire qu’on aurait oublié d’éteindre.",
    "◈",
-   "Elle ne se retournera pas, pensa Sœur Alice Dominica, et elle observa sa cousine monter vers elle avec l’attention froide qu’on réserve aux choses qu’on aime et qu’on surveille en même temps. Elle a appris cela. Bien. Le Chapitre sera content. Dominica avait pour mission d’accompagner l’héritière jusqu’à l’École, et une",
-   "autre mission, plus ancienne, dont l’héritière ne savait rien. Car une Sœur sert toujours deux maîtres, et le second se tient toujours dans l’ombre du premier.",
+   "Elle ne se retournera pas, pensa Sœur Alice Dominica, et elle observa sa cousine monter vers elle avec l’attention froide qu’on réserve aux choses qu’on aime et qu’on surveille en même temps. Elle a appris cela. Bien. Le Chapitre sera content. Dominica avait pour mission d’accompagner l’héritière jusqu’à l’École, et une autre mission, plus ancienne, dont l’héritière ne savait rien. Car une Sœur sert toujours deux maîtres, et le second se tient toujours dans l’ombre du premier.",
    "Mais Dominica vit aussi, au bas de la rampe, ce que Shizu ne voyait pas encore : un homme qui traversait le tarmac rapidement.",
    "◈",
    "Il venait vite, pour un homme de son âge. Le vent du spatioport plaquait sa cape grise contre ses jambes et lui arrachait des mots que Shizu, plus haut, n’entendait pas encore. C’était Zafir Callas. Le maître d’armes. Celui qui lui avait mis sa première lame dans la main quand elle avait six ans, celui qui avait essuyé le sang de son premier entraînement avec la même main rude dont il essuyait, à présent, autre chose sur son visage. Et le vent emporta cela aussi.",
@@ -1965,11 +2019,12 @@
    "◈",
    "Le mot la frappa avant le sens.",
    "Domina. On ne dit pas Domina à une cadette. On ne dit pas Domina à une fille qu’on envoie chez les Sœurs parce qu’elle ne régnera pas, parce qu’un père et un frère se tiennent entre elle et le siège, parce que sa vie sera celle des secondes filles : utile, savante, mariée ailleurs, oubliée. On dit Domina à celle qui porte le nom. À celle qui porte tout le nom.",
-   "Shizu avait été entraînée à dominer son corps. C’était la première discipline et la dernière, celle dont toutes les autres découlaient : le contrôle du souffle qui ralentit le cœur, le cœur qui ralentit la peur, la peur domptée qui rend le visage lisse. Elle sentit son corps vouloir trahir : la chaleur monter à la gorge, les genoux se rappeler qu’ils étaient des genoux ? Et elle le tint. Elle le tint parce qu’il",
-   "y avait, à dix pas, un homme qui regardait, et qu’elle savait, sans le connaître encore, qu’il rapporterait tout.",
+   "◈",
+   "Shizu avait été entraînée à dominer son corps. C’était la première discipline et la dernière, celle dont toutes les autres découlaient : le contrôle du souffle qui ralentit le cœur, le cœur qui ralentit la peur, la peur domptée qui rend le visage lisse. Elle sentit son corps vouloir trahir : la chaleur monter à la gorge, les genoux se rappeler qu’ils étaient des genoux. Elle le tint parce qu’il y avait, à dix pas, un homme qui regardait, et qu’elle savait, sans le connaître encore, qu’il rapporterait tout.",
    "◈",
    "Intéressant, pensa Hadrek Vunt.",
    "Le factotum harkonnen n’avait pas bougé. Il se tenait dans cet entre-deux qu’il affectionnait, ni assez près pour qu’on l’invite, ni assez loin pour qu’on l’oublie, et il regardait la jeune femme sur la rampe avec l’œil d’un homme qui évalue une cargaison. Il avait reçu la nouvelle d’Arrakis trois jours avant elle ; c’était son métier de savoir les choses trois jours avant ceux qu’elles concernaient. Le Comte Nagara était mort. Une attaque dans le désert, disait-on, l’action de quelques sauvages ou de terroristes Fremen.",
+   "◈",
    "Restait une fille de couvent, songea Vunt. Et une mère vieillissante. Et un garçon trop jeune. Le Baron aimait les Maisons dans cet état : décapitées, tremblantes, faciles à façonner. Vunt nota la pâleur de l’héritière, et il nota aussi, car il était bon dans son domaine, qu’elle ne vacillait pas. Dommage, pensa-t-il. Une qui vacille se brise vite. Une qui tient coûte plus cher. Il rangea l’observation quelque part derrière son sourire, pour le Baron, pour plus tard.",
    "◈",
    "Trois pas derrière le factotum, Natalia Khan ne regardait pas l’héritière. Elle regardait Vunt la regarder, et c’était une donnée plus utile. Le Mentat avait fait le calcul à la volée : Le Comte, mort. L’aîné, mort avec lui. L’aîné, le fils de la première, la concubine chassée pour une faute que nul n’avait nommée, mais l’enfant, lui, devait régner. La succession venait de glisser vers les deux enfants de la Comtesse, et une mort pareille ne crée pas un coupable : elle en désigne un aux yeux de qui souffre. Probabilité que cette première épouse tienne les puînés pour responsables : haute. Qu’elle ait raison : hors de propos. Ce qui compterait, ce n’était pas la vérité du complot, mais la certitude qu’elle en aurait. Khan horodata l’angle mort de l’équation (une ennemie qu’on n’avait pas vue venir parce qu’elle n’était plus rien) et la rangea derrière son front lisse.",
@@ -1977,91 +2032,93 @@
    "« Mon père », dit Shizu. Sa voix ne trembla pas. Ce ne fut pas une question.",
    "« Sur Arrakis. » Zafir n’avait pas relevé la tête. « Et votre frère avec lui. On dit le désert. On dit beaucoup de choses, Domina. Aucune ne me satisfait. »",
    "Le vent passa entre eux. Quelque part, un moteur de navette s’éveilla en grondant, puis se tut, comme s’il avait compris qu’il n’était plus l’heure de partir.",
-   "Shizu regarda le vieil homme à genoux. Elle regarda, plus haut, la Sœur immobile qui ne disait rien — qui ne dirait rien, comprit-elle, parce que le Chapitre comprenait les deuils et avait la mémoire longue, et que c’était là une autre façon de dire que le Chapitre attendait de voir. Elle regarda l’homme onctueux qui souriait sans sourire. Et elle vit, comme on voit soudain le fond d’un puits quand la lampe descend assez bas, ce que signifiait ce mot qu’on venait de poser sur ses épaules.",
+   "Shizu regarda le vieil homme à genoux. Elle regarda, plus haut, la Sœur immobile qui ne disait rien, qui ne dirait rien, comprit-elle, parce que le Chapitre comprenait les deuils et avait la mémoire longue, et que c’était là une autre façon de dire que le Chapitre attendait de voir. Elle regarda l’homme onctueux qui souriait sans sourire. Et elle vit, comme on voit soudain le fond d’un puits quand la lampe descend assez bas, ce que signifiait ce mot qu’on venait de poser sur ses épaules.",
+   "◈",
    "Si elle montait dans la navette, son monde (le nom de son sang) tomberait en une saison. Les Puits passeraient à Vael. L’Arsenal à Caradec. Le reste aux charognards. Sa mère mourrait régente d’un fief vide, et son petit frère grandirait l’otage poli de quelqu’un d’autre. Le nom Nagara deviendrait une ligne dans les archives d’une Sœur, sous la rubrique des Maisons qui n’avaient pas su se relever.",
    "Si elle redescendait, elle n’avait rien. Pas d’argent (les caisses étaient vides, elle le savait). Pas d’armée (elle avait accompagné le Comte Nagara sur Arrakis). Pas d’alliés. Seulement de vieilles dettes et de vieux ennemis, ce qui revenait souvent au même. Elle avait une mère qui ne pleurerait pas devant les vassaux, un maître d’armes à genoux, une poignée de fidèles, et un nom trop lourd pour ses épaules de vingt ans.",
    "◈",
    "Au sommet de la rampe, Dominica attendait. Elle aurait pu parler. Un mot aurait suffi : viens, ou reste, et la Sœur connaissait l’art de glisser un mot sous la peau comme on glisse une lame entre deux côtes. Le Chapitre, peut-être, aurait préféré qu’elle parlât. Mais Dominica avait appris une chose que les jeunes Sœurs n’apprenaient pas dans les livres : que les meilleurs desseins sont ceux qu’on laisse l’autre croire siens. Alors elle se tut, et elle regarda sa cousine choisir, et elle nota le choix pour ceux à qui elle le rapporterait.",
    "◈",
    "Un peu à l’écart des fidèles, Jiro Nagara avait vu Zafir s’agenouiller, et son visage s’était composé tout seul : le maintien qu’on attendait du second fils de la Comtesse. Il était bon à cela. Mais sous le masque, une pensée froide se déroulait, et celle-là ne souriait pas.",
+   "◈",
    "Notre frère est mort. Le demi-frère, l’aîné, le fils de la concubine déchue, celui qui aurait dû descendre cette rampe à sa place. Et déjà Jiro entendait ce que diraient les bouches : que la mort tombait bien, que les enfants de la Comtesse n’avaient eu qu’à attendre. Sa mère ne le penserait jamais. Mais l’autre, oui ; la mère d’un fils enterré, qui croirait qu’on le lui avait volé parce que c’était plus supportable qu’un fils tué par hasard. Jiro n’avait ni la lame de Zafir ni le sang-froid de sa sœur. Il avait sa langue, ses réseaux, et (il y songea soudain) : les dossiers. Ce que les Harkonnen croyaient caché sur Arrakis. Si elle reste, elle aura besoin d’une arme qui ne se voit pas. Et celle-là, je l’ai déjà.",
+   "◈",
    "Il regarda sa sœur sur la rampe comme on regarde quelqu’un qu’on a décidé de servir ; par choix, non par sang.",
    "◈",
    "Shizu posa le pied sur la marche du dessous.",
-   "Ce ne fut qu’un pas. Un seul. Mais le tarmac, soudain, sembla très loin et très proche à la fois, comme ces choses qu’on a décidées avant de savoir qu’on les décidait. Elle descendit la rampe. La malle suivit, traînant son petit poids dérisoire. À chaque marche, elle sentait le mot grandir en elle, prendre la place,",
-   "déloger la cadette pour installer autre chose à sa place, quelque chose de droit, de froid, de terriblement éveillé.",
+   "Ce ne fut qu’un pas. Un seul. Mais le tarmac, soudain, sembla très loin et très proche à la fois, comme ces choses qu’on a décidées avant de savoir qu’on les décidait. Elle descendit la rampe. La malle suivit, traînant son petit poids dérisoire. À chaque marche, elle sentait le mot grandir en elle, prendre la place, déloger la cadette pour installer autre chose à sa place, quelque chose de droit, de froid, de terriblement éveillé.",
    "Quand son pied toucha le métal du monde Nagara, elle ne s’arrêta pas devant Zafir. Elle alla jusqu’à lui, posa la main sur l’épaule courbée du vieil homme, et le releva. Car on ne laisse pas s’agenouiller trop longtemps celui qui vous a appris à vous tenir debout.",
+   "◈",
    "« Relève-toi, Zafir Callas. » Elle entendit sa propre voix et reconnut à peine la femme qui la portait. « Une Domina ne parle pas à un homme à genoux. Elle parle à ses épées. »",
    "Quelque chose passa dans les yeux du vieux maître d’armes ; pas des larmes, il était trop fier pour cela, mais le reflet de quelque chose qui aurait pu en être, autrefois, chez un autre homme. Il se releva. Il était plus grand qu’elle. Il le serait toujours. Cela n’avait plus d’importance.",
    "◈",
    "À dix pas, Hadrek Vunt cessa de sourire pour de bon, et ce fut là sa façon à lui de saluer. Il tourna les talons et s’en fut vers sa propre navette, pour porter au Baron une nouvelle qui n’était pas tout à fait celle qu’on attendait : il y a, sur le monde Nagara, une héritière qui n’est pas montée dans la navette. Le Baron trouvera cela utile. Le Baron trouve toujours quelque chose d’utile.",
    "Et tout en haut de la rampe, la Sœur Alice Dominica défit lentement ses mains jointes, descendit à son tour, et vint se placer non plus au-dessus de l’héritière, mais à son côté ; ce qui, pour qui savait lire les Sœurs, disait beaucoup.",
+   "◈",
    "« Le Chapitre comprend les deuils, Domina », murmura-t-elle. « Et il a la mémoire longue. »",
    "Shizu ne répondit pas. Elle regardait, au loin, par-delà les hangars et les grues, la ligne sombre des montagnes derrière lesquelles dormaient les Puits, l’Arsenal, les Greniers… son monde, son monde volé, qu’il allait falloir reprendre une étape à la fois.",
    "Le ciel d’ardoise ne connaissait pas le bleu. Mais pour la première fois, Shizu Nagara le regarda comme une chose qui lui appartenait. Et le poids du nom, sur ses épaules, cessa peu à peu d’être un fardeau pour devenir ce qu’il avait toujours été, sous le deuil et sous la peur : une arme."
-  ],
-  "conseil": "Ce prologue s’adresse aux joueurs, pas seulement aux personnages : il installe le deuil, l’injustice et l’enjeu du nom. Enchaînez sur la scène d’introduction, La Hayate, qui apprend les règles pas à pas, puis sur la première Phase Intrigue au Donjon (Tableau I), où la table choisira ses premières cibles sur l’Atlas. Posez d’emblée les horloges à zéro et la Maison au statut Naissante (1 jeton par agent). Le ton de l’Acte I est intime et politique : le danger vient d’en haut, pas des armées.",
-  "image": "img/scenes/prologue.webp",
-  "ambiance": "Nordic Noir"
+  ]
  },
  "cloture": {
   "titre": "Clôture de l’Acte I",
   "lire": [
-   "Vous tenez entre les mains la vérité pour laquelle votre père est mort : la preuve que les Harkonnen volent l’épice de l’Empire lui-même. Le monde Nagara, peu à peu, redevient le vôtre — pierre après pierre, serment après serment. Mais le poids du nom n’a jamais été aussi lourd.",
+   "Vous tenez entre les mains la vérité pour laquelle votre père est mort : la preuve que les Harkonnen volent l’épice de l’Empire lui-même. Le monde Nagara, peu à peu, redevient le vôtre : pierre après pierre, serment après serment. Mais le poids du nom n’a jamais été aussi lourd.",
    "Car on vous observe, désormais, depuis très haut. Et dans quelque temps, une main gantée vous tendra un cadeau qui ressemble à une victoire : un fief sur Arrakis, là où coule l’épice. Vous saurez, vous, pourquoi on préfère vous y tenir à l’œil plutôt que de vous laisser libres, ici, avec ce que vous savez."
   ],
-  "conseil": "Tout converge vers la décision prise à La Cache scellée. Notez soigneusement la voie choisie : elle détermine quelle main la Maison jouera face aux Harkonnen, aux Atréides et au désert. Garder la preuve — un levier permanent, mais une cible dans le dos. La monnayer aux Harkonnen — promotion accélérée (Faveur harkonnen comblée), au prix d’entériner le meurtre du père. La transmettre à un tiers — Bene Gesserit (via Alice), CHOM ou Landsraad : chaque destinataire ouvre une voie d’Acte II distincte. L’Acte II portera la Maison à Arrakis : moissonneuses, sietchs, et le grand jeu de l’épice. Mais cela, c’est une autre histoire — et un autre livret.",
+  "conseil": "Tout converge vers la décision prise à La Cache scellée. Notez soigneusement la voie choisie : elle détermine quelle main la Maison jouera face aux Harkonnen, aux Atréides et au désert. Garder la preuve : un levier permanent, mais une cible dans le dos. La monnayer aux Harkonnen : promotion accélérée (Faveur harkonnen comblée), au prix d’entériner le meurtre du père. La transmettre à un tiers. Bene Gesserit (via Alice), CHOM ou Landsraad : chaque destinataire ouvre une voie d’Acte II distincte. L’Acte II portera la Maison à Arrakis : moissonneuses, sietchs, et le grand jeu de l’épice. Mais cela, c’est une autre histoire, et un autre livret.",
   "image": "img/scenes/cloture.webp",
   "ambiance": "The Desert Awaits"
  },
  "epilogue": {
   "titre": "Le départ sur le tarmac",
-  "motscles": "spatioport reconquis sous la bannière au loup d’argent — cales pleines, vent sec — une navette qui monte vers Kaitain et le Trône du Lion d’Or · à lire en générique de fin",
+  "motscles": "spatioport reconquis sous la bannière au loup d’argent (cales pleines, vent sec) une navette qui monte vers Kaitain et le Trône du Lion d’Or · à lire en générique de fin",
   "lire": [
    "Le ciel d’ardoise du monde Nagara ne connaissait toujours pas le bleu.",
-   "Mais ce matin-là, pour la première fois depuis des générations, il n’écrasait plus rien. La bannière bleue et noire au loup d’argent claquait au sommet de la tour de contrôle, et le spatioport tout entier travaillait sous elle — les grues, le fret, les livrées Nagara sur des quais que Vael tenait encore une saison plus tôt.",
+   "Mais ce matin-là, pour la première fois depuis des générations, il n’écrasait plus rien. La bannière bleue et noire au loup d’argent claquait au sommet de la tour de contrôle, et le spatioport tout entier travaillait sous elle : les grues, le fret, les livrées Nagara sur des quais que Vael tenait encore une saison plus tôt.",
    "Shizu Nagara gravissait la rampe de la navette, et elle ne se forçait plus à rien.",
-   "Au sommet, elle se retourna. Ce n’était plus un aveu — on ne s’interdit pas de regarder ce qui vous appartient. Elle prit le temps de tout compter : les Puits au nord, la ligne sombre des Manufactures, le Donjon posé sur son éperon comme une lame au repos. Chaque chose comptée était une chose reprise. Puis elle franchit le seuil, et l’air recyclé de la navette ne lui parut plus étranger. Une saison. Le nom avait tenu.",
+   "Au sommet, elle se retourna. Ce n’était plus un aveu : on ne s’interdit pas de regarder ce qui vous appartient. Elle prit le temps de tout compter : les Puits au nord, la ligne sombre des Manufactures, le Donjon posé sur son éperon comme une lame au repos. Chaque chose comptée était une chose reprise. Puis elle franchit le seuil, et l’air recyclé de la navette ne lui parut plus étranger. Une saison. Le nom avait tenu.",
    "◈",
    "Au pied de la rampe, Zafir Callas ne s’agenouilla pas.",
-   "Un maître d’armes ne plie le genou qu’une fois — pour faire une Domina, quand il n’a plus rien d’autre à offrir que lui-même. Ce matin, il avait mieux : deux cents lames formées à l’Arsenal, un serment tenu, et l’honneur de monter en dernier, comme on ferme une porte. Avant de poser le pied sur la rampe, il chercha des yeux l’endroit exact où le métal froid avait mordu son genou. Le vent n’y avait rien laissé. C’était bien ainsi : ce qui est gravé dans les hommes n’a pas besoin de l’être dans le sol.",
+   "Un maître d’armes ne plie le genou qu’une fois, pour faire une Domina, quand il n’a plus rien d’autre à offrir que lui-même. Ce matin, il avait mieux : deux cents lames formées à l’Arsenal, un serment tenu, et l’honneur de monter en dernier, comme on ferme une porte. Avant de poser le pied sur la rampe, il chercha des yeux l’endroit exact où le métal froid avait mordu son genou. Le vent n’y avait rien laissé. C’était bien ainsi : ce qui est gravé dans les hommes n’a pas besoin de l’être dans le sol.",
    "◈",
    "Jiro Nagara montait avec une mallette qu’il ne confiait à personne.",
-   "On lui avait proposé trois fois de la mettre au fret ; il avait souri trois fois, de ce sourire composé qu’on attend du second fils de la Comtesse. Les bouches, jadis, disaient que la mort tombait bien pour lui. Elles disaient désormais que le cadet avait des yeux partout — et elles ne savaient pas encore à quel point. Contre sa poitrine, sous le cuir, dormaient des chiffres qui parlaient d’Arrakis : des tonnages qui n’existaient sur aucun registre du CHOM. Son père était mort pour moins que cela. Jiro comptait bien vivre pour davantage.",
+   "On lui avait proposé trois fois de la mettre au fret ; il avait souri trois fois, de ce sourire composé qu’on attend du second fils de la Comtesse. Les bouches, jadis, disaient que la mort tombait bien pour lui. Elles disaient désormais que le cadet avait des yeux partout, et elles ne savaient pas encore à quel point. Contre sa poitrine, sous le cuir, dormaient des chiffres qui parlaient d’Arrakis : des tonnages qui n’existaient sur aucun registre du CHOM. Son père était mort pour moins que cela. Jiro comptait bien vivre pour davantage.",
    "◈",
    "Sœur Alice Dominica fut la dernière à quitter l’ombre du hangar.",
-   "Elle avait écrit trois fois au Chapitre depuis l’hiver — trois lettres pesées au milligramme, comme on le lui avait appris. Sœur Marie n’avait pas répondu. Or le silence du Chapitre n’est jamais du silence : c’est une instruction qu’on n’a pas encore su lire. Alice monta la rampe du même pas mesuré que sa cousine, les",
+   "Elle avait écrit trois fois au Chapitre depuis l’hiver : trois lettres pesées au milligramme, comme on le lui avait appris. Sœur Marie n’avait pas répondu. Or le silence du Chapitre n’est jamais du silence : c’est une instruction qu’on n’a pas encore su lire. Alice monta la rampe du même pas mesuré que sa cousine, les",
    "mains jointes dans les manches. Une Sœur sert toujours deux maîtres, songea-t- elle. Restait à savoir lequel des deux venait de se taire.",
    "◈",
    "La Comtesse monta au bras d’Akira Tsumo, qui ne portait pour tout bagage que ses caisses scellées de l’École Suk et n’avait laissé personne d’autre les toucher.",
-   "Sur la dernière marche, elle s’arrêta. Le médecin attendit sans un mot ; il savait que certains arrêts ne se soignent pas. Elle regarda longtemps le ciel gris — ce ciel que le Comte appelait « notre plafond », avec cette tendresse rugueuse qu’il réservait aux choses qui ne changent pas. Elle n’aurait pas su dire pourquoi elle le regardait ainsi, comme on regarde quelqu’un pour la dernière fois. Puis elle reprit le bras du docteur. « Allons. On ne fait pas attendre un Empereur. »",
+   "Sur la dernière marche, elle s’arrêta. Le médecin attendit sans un mot ; il savait que certains arrêts ne se soignent pas. Elle regarda longtemps le ciel gris : ce ciel que le Comte appelait « notre plafond », avec cette tendresse rugueuse qu’il réservait aux choses qui ne changent pas. Elle n’aurait pas su dire pourquoi elle le regardait ainsi, comme on regarde quelqu’un pour la dernière fois. Puis elle reprit le bras du docteur. « Allons. On ne fait pas attendre un Empereur. »",
    "◈",
    "Intéressant, pensa Hadrek Vunt.",
-   "Le factotum se tenait dans son entre-deux favori, ni assez près pour saluer, ni assez loin pour manquer quelque chose, et il regardait la Maison Nagara monter dans sa navette comme on regarde une pièce se déplacer d’elle-même vers la case qu’on lui destinait. Le rapport se composait déjà dans sa tête, sec, chiffré : La convocation est arrivée. Ils partent pour Kaitain. Le gant sera tendu au pied du Trône, devant tout le Landsraad — et ils le prendront, car on ne refuse rien à un Empereur qui donne. La fille a du fer, le cadet des yeux, la mère du sang ancien — rien que Giedi Prime ne sache employer, ou user. Trois pas derrière lui, il le savait, le Mentat Khan le regardait composer son visage. Il l’y encourageait presque : ce qu’elle y lisait, il l’avait écrit pour elle.",
-   "La navette s’arracha du tarmac dans un grondement, monta, se réduisit à une étincelle, et le ciel d’ardoise se referma dessus.",
-   "Décapitées, tremblantes, faciles à façonner, songea Vunt en tournant les talons. Le Baron aimait les Maisons dans cet état. Celle-ci s’était relevée — et il aimait mieux encore celles-là. Elles avaient quelque chose à perdre.",
+   "Le factotum se tenait dans son entre-deux favori, ni assez près pour saluer, ni assez loin pour manquer quelque chose, et il regardait la Maison Nagara monter dans sa navette comme on regarde une pièce se déplacer d’elle-même vers la case qu’on lui destinait. Le rapport se composait déjà dans sa tête, sec, chiffré : La convocation est arrivée. Ils partent pour Kaitain. Le gant sera tendu au pied du Trône, devant tout le Landsraad, et ils le prendront, car on ne refuse rien à un Empereur qui donne. La fille a du fer, le cadet des yeux, la mère du sang ancien : rien que Giedi Prime ne sache employer, ou user. Trois pas derrière lui, il le savait, le Mentat Khan le regardait composer son visage. Il l’y encourageait presque : ce qu’elle y lisait, il l’avait écrit pour elle.",
    "◈",
-   "Très loin de là, sous deux lunes qui ne se ressemblaient pas, un homme se tenait au sommet d’une dune et regardait le nord du ciel — là où, disent les passeurs, se lèvent les feux de Kaitain.",
+   "La navette s’arracha du tarmac dans un grondement, monta, se réduisit à une étincelle, et le ciel d’ardoise se referma dessus.",
+   "Décapitées, tremblantes, faciles à façonner, songea Vunt en tournant les talons. Le Baron aimait les Maisons dans cet état. Celle-ci s’était relevée, et il aimait mieux encore celles-là. Elles avaient quelque chose à perdre.",
+   "◈",
+   "Très loin de là, sous deux lunes qui ne se ressemblaient pas, un homme se tenait au sommet d’une dune et regardait le nord du ciel : là où, disent les passeurs, se lèvent les feux de Kaitain.",
    "Les contrebandiers lui avaient vendu la nouvelle contre trois mesures d’eau : la Maison Nagara convoquée au pied du Trône du Lion d’Or, et le nom d’Arrakis murmuré dans les antichambres. Il n’avait rien répondu. Il avait payé, et il était monté sur la dune.",
    "Ses yeux, qui avaient été gris comme le ciel d’ardoise d’un monde lointain, viraient lentement au bleu. Un mort n’a pas le droit de rentrer chez lui, pensa le Comte Nagara. Mais un mort sait attendre."
   ],
   "image": "img/scenes/epilogue.webp"
  },
- "synopsis": "Le Comte Nagara est mort sur Arrakis. Officiellement, un accident ; en vérité, on l’a fait taire. Il avait découvert que les Harkonnen détournaient de l’épice hors-livres — l’écrémaient au nez du CHOM et de l’Empereur — et il en avait caché la preuve avant de partir. La Maison Vael, créature locale des Harkonnen, a été payée pour le trahir et s’est emparée des biens Nagara « pour assurer la continuité ».",
+ "synopsis": "Le Comte Nagara est mort sur Arrakis. Officiellement, un accident ; en vérité, on l’a fait taire. Il avait découvert que les Harkonnen détournaient de l’épice hors-livres, l’écrémaient au nez du CHOM et de l’Empereur, et il en avait caché la preuve avant de partir. La Maison Vael, créature locale des Harkonnen, a été payée pour le trahir et s’est emparée des biens Nagara « pour assurer la continuité ».",
  "chronologie": [
-  "Le synopsis donne la situation ; voici la séquence, pour le seul MJ. Quatre temps, une seule logique : la mainmise des rivales n’est pas un hasard opportuniste — c’est un nettoyage, déclenché par ce que le Comte avait découvert.",
-  "Un — l’écrémage. Depuis des années, les Harkonnen détournent de l’épice hors-livres en la faisant transiter par l’infrastructure minière Nagara — la veine pure des Puits, les terrils du Comptoir, quelques complices achetés. Le Comte n’en sait rien.",
-  "Deux — la découverte. Le Comte tombe sur ce qui n’a rien à faire sur son monde : du mélange d’Arrakis. Il en dérobe un échantillon, réunit les preuves et scelle le tout dans une cache que lui seul connaît — puis part pour Arrakis, officiellement convoqué pour ses quotas, en réalité pour remonter la chaîne jusqu’au commanditaire.",
-  "Trois — la dénonciation. Vael, déjà œil local du Baron, signale que le Comte fouine et vend son itinéraire. C’est le paiement masqué des Puits et le manifeste du Spatioport : sa position, annoncée d’avance à un destinataire hors-monde.",
-  "Quatre — le nettoyage. On croit le tuer sur Arrakis : l’embuscade emporte l’ost et le fils aîné, et nul, dit-on, ne survit au désert profond. Vael reçoit l’ordre d’étouffer le monde natal : saisir les actifs productifs, traquer toute fuite. La mainmise est le containment de la découverte — elle commence au départ du Comte, pas à sa mort. Vunt reste pour surveiller une fuite qu’on n’a jamais localisée : nul, en haut, ne sait qu’une cache physique existe.",
-  "Cinq — le mort du désert (à ne dévoiler à aucun agent). Le Comte a survécu. Blessé, recueilli par un sietch, lié par sa dette d’eau, il a compris que son retour condamnerait les siens : vivant, il est le témoin oculaire de l’écrémage — le Baron brûlerait tout ; mort, sa famille vit. Les fragments du « dernier message », passés par les vieux vassaux, sont le canal lent d’un vivant qui ne sait plus à qui se fier. La Comtesse ne l’a jamais cru mort : elle se rattache à l’idée qu’il a survécu — le cap dans le fragment, l’écriture datée d’après l’embuscade — et n’en dira jamais rien, à personne. Les joueurs le savent (l’Épilogue le leur montre) ; les agents, non. Jouez cette ironie sans jamais la trahir : il reparaîtra à l’Acte III.",
-  "Pourquoi tout est aux rivales. Seule Vael est pilotée par les Harkonnen. Caradec et Drosse ne sont pas des outils : des opportunistes d’un vide réel — caisses déjà épuisées,",
+  "Le synopsis donne la situation ; voici la séquence, pour le seul MJ. Quatre temps, une seule logique : la mainmise des rivales n’est pas un hasard opportuniste, c’est un nettoyage, déclenché par ce que le Comte avait découvert.",
+  "Un : l’écrémage. Depuis des années, les Harkonnen détournent de l’épice hors-livres en la faisant transiter par l’infrastructure minière Nagara : la veine pure des Puits, les terrils du Comptoir, quelques complices achetés. Le Comte n’en sait rien.",
+  "Deux : la découverte. Le Comte tombe sur ce qui n’a rien à faire sur son monde : du mélange d’Arrakis. Il en dérobe un échantillon, réunit les preuves et scelle le tout dans une cache que lui seul connaît, puis part pour Arrakis, officiellement convoqué pour ses quotas, en réalité pour remonter la chaîne jusqu’au commanditaire.",
+  "Trois : la dénonciation. Vael, déjà œil local du Baron, signale que le Comte fouine et vend son itinéraire. C’est le paiement masqué des Puits et le manifeste du Spatioport : sa position, annoncée d’avance à un destinataire hors-monde.",
+  "Quatre : le nettoyage. On croit le tuer sur Arrakis : l’embuscade emporte l’ost et le fils aîné, et nul, dit-on, ne survit au désert profond. Vael reçoit l’ordre d’étouffer le monde natal : saisir les actifs productifs, traquer toute fuite. La mainmise est le containment de la découverte : elle commence au départ du Comte, pas à sa mort. Vunt reste pour surveiller une fuite qu’on n’a jamais localisée : nul, en haut, ne sait qu’une cache physique existe.",
+  "Cinq : le mort du désert (à ne dévoiler à aucun agent). Le Comte a survécu. Blessé, recueilli par un sietch, lié par sa dette d’eau, il a compris que son retour condamnerait les siens : vivant, il est le témoin oculaire de l’écrémage, le Baron brûlerait tout ; mort, sa famille vit. Les fragments du « dernier message », passés par les vieux vassaux, sont le canal lent d’un vivant qui ne sait plus à qui se fier. La Comtesse ne l’a jamais cru mort : elle se rattache à l’idée qu’il a survécu (le cap dans le fragment, l’écriture datée d’après l’embuscade) et n’en dira jamais rien, à personne. Les joueurs le savent (l’Épilogue le leur montre) ; les agents, non. Jouez cette ironie sans jamais la trahir : il reparaîtra à l’Acte III.",
+  "Pourquoi tout est aux rivales. Seule Vael est pilotée par les Harkonnen. Caradec et Drosse ne sont pas des outils : des opportunistes d’un vide réel, caisses déjà épuisées,",
   "l’ost parti et perdu avec le Comte sur Arrakis, régente âgée, héritière expédiée au couvent. Une Maison creuse se dépèce vite. C’est pourquoi deux d’entre elles se rallient : elles comblent un vide, elles ne haïssent pas."
  ],
  "boucle": [
   "1. Phase Intrigue (niveau Maison, 10–15 min). La table consulte l’Atlas, regarde les horloges, et choisit quel(s) Tableau(x) engager. Pour chacun, on lance un jet étendu de Maison (Domaines + Traits) ou une opération d’épiçage. Le compteur de jet étendu de l’Atlas suit la progression jusqu’au Seuil du Tableau.",
   "2. Phase Agents (niveau PJ, le cœur de la séance). On joue sur le terrain le Tableau retenu: duels, espionnage, escarmouches, négociations. Chaque agent reçoit son quota (1/2/3 jetons selon le statut) plus une part de la réserve de Maison, redistribuée avant de partir.",
-  "3. Récolte. Réussites et échecs nourrissent l’Atlas : Domaines qui montent, Atouts gagnés, Traits débloqués, réserve de Mélange alimentée — et Menace pour le MJ."
+  "3. Récolte. Réussites et échecs nourrissent l’Atlas : Domaines qui montent, Atouts gagnés, Traits débloqués, réserve de Mélange alimentée, et Menace pour le MJ."
  ],
  "horloges": [
   {
@@ -2139,7 +2196,7 @@
   "piste": {
    "tenue": {
     "nom": "Tenir la navette",
-    "seg": 6
+    "seg": 8
    },
    "chute": {
     "nom": "La chute",
@@ -2152,18 +2209,18 @@
     "pj": [
      "akira",
      "natalia",
-     "alice"
+     "jiro"
     ],
     "titre": "Le test",
-    "geste": "Nommer le poison",
-    "fiction": "Avant toute chose, savoir ce qui tue les pilotes, et si cela vous tue aussi.",
+    "geste": "Sauver les pilotes",
+    "fiction": "Ren ne respire plus que par saccades. Tamaki a les lèvres grises. Il faut les ramener, et vite, avant que le même air ne vous couche à votre tour.",
     "comp": "analyse",
     "diff": 1,
     "princ": [
      "verite",
      "devoir"
     ],
-    "jet": "Analyse, difficulté 1 (moyenne). Le joueur choisit son Principe : Vérité ou Devoir conviennent à un médecin.",
+    "jet": "Analyse, difficulté 1 (moyenne). Le joueur choisit son Principe : Vérité pour lire les symptômes, Devoir pour tenir bon.",
     "regle": [
      "Tu décris ce que fait ton agent.",
      "Le MJ choisit la compétence et la difficulté, de 0 à 5.",
@@ -2171,9 +2228,9 @@
      "Seuil = Compétence + Principe. Tu lances 2d20 : chaque dé égal ou inférieur au seuil est un succès.",
      "Autant de succès que la difficulté, ou davantage : c’est réussi."
     ],
-    "mj": "Laissez le joueur dire son geste avant de nommer la compétence. Faites-lui calculer son seuil à voix haute : c’est la seule fois.",
+    "mj": "Laissez le joueur dire son geste avant de nommer la compétence. Faites-lui calculer son seuil à voix haute : c’est la seule fois. Si Akira est joué, il nomme le poison sans jet, par son talent ; le jet sert à soigner.",
     "issues": {
-     "r": "Le poison est nommé : un neurotoxique volatil, dosé pour un espace clos. Masques sur les visages. Tamaki survivra et pourra parler au Donjon.",
+     "r": "Masques sur les visages, air détourné, cœurs relancés. C’est un neurotoxique volatil, dosé pour un espace clos. Tamaki survivra et pourra parler au Donjon.",
      "e": "Les masques arrivent tard. Tout le monde a la tête lourde, et Tamaki ne se réveillera pas."
     },
     "ops": {
@@ -2212,13 +2269,13 @@
     "spec": "Pilotage",
     "jet": "Mobilité, difficulté 2, à chaque jet. Shizu a la Spécialisation Pilotage (ornithoptère) : on l’accepte pour la navette. Chaque succès noircit une case de « Tenir la navette ».",
     "regle": [
-     "Certaines actions demandent plusieurs jets : les succès s’accumulent d’un jet à l’autre. Ici, Tenir la navette : 6 succès.",
-     "Pendant ce temps, une horloge avance : La chute prend 1 case à chaque tour. Six cases, c’est l’impact.",
+     "Certaines actions demandent plusieurs jets : les succès s’accumulent d’un jet à l’autre. Ici, Tenir la navette : 8 succès.",
+     "Pendant ce temps, une horloge avance : La chute prend 1 case à chaque tour. La sixième, c’est l’impact.",
      "Si une Spécialisation s’applique, ou la maxime de ton Principe, chaque 1 vaut deux succès.",
      "Un 20 sur un dé : complication. Le MJ en tire une conséquence."
     ],
     "regleOff": [
-     "Certaines actions demandent plusieurs jets : les succès s’accumulent d’un jet à l’autre. Ici, Tenir la navette : 6 succès.",
+     "Certaines actions demandent plusieurs jets : les succès s’accumulent d’un jet à l’autre. Ici, Tenir la navette : 8 succès.",
      "Pendant ce temps, une horloge avance : La chute prend 1 case à chaque tour.",
      "Avec une Spécialisation, chaque dé égal ou inférieur à la Compétence vaut deux succès.",
      "Un 20 sur un dé : complication."
@@ -2228,6 +2285,7 @@
    },
    {
     "id": "aide",
+    "commune": true,
     "pj": [
      "natalia",
      "jiro",
@@ -2235,16 +2293,16 @@
     ],
     "titre": "L’aide",
     "geste": "Calculer la descente",
-    "fiction": "La gorge se resserre. Quelqu’un doit lire les instruments, compter les secondes et dire au pilote quand tirer.",
+    "fiction": "La gorge se resserre. Il faut lire les instruments, compter les secondes et dire au pilote quand tirer.",
     "comp": "analyse",
     "diff": null,
     "princ": [
      "verite",
      "foi"
     ],
-    "jet": "L’agent aide le prochain jet de pilotage : il lance 1d20 à son propre seuil (Analyse + Principe).",
+    "jet": "Un agent aide le prochain jet de pilotage : il lance 1d20 à son propre seuil (Analyse + Principe). À chaque tour, un autre peut prendre le relais.",
     "regle": [
-     "Un agent peut aider le jet d’un autre : il lance 1d20, à son propre seuil.",
+     "Un seul agent peut aider le jet d’un autre : il lance 1d20, à son propre seuil.",
      "Ses succès s’ajoutent à ceux de l’agent principal, à condition que celui-ci en obtienne au moins un.",
      "On peut aider avec une autre compétence que celle du jet, si la fiction s’y prête."
     ],
@@ -2402,7 +2460,7 @@
    }
   ],
   "pose": {
-   "texte": "Quand « Tenir la navette » atteint 6 avant « La chute », la Hayate se pose sur l’éperon. Si La chute arrive à 6 la première, elle s’écrase dans les éboulis au pied du Donjon : personne ne meurt, mais chaque agent garde une blessure à décrire et la garnison a tout vu.",
+   "texte": "Quand « Tenir la navette » atteint 8 avant « La chute », la Hayate se pose sur l’éperon. Si La chute arrive à 6 la première, elle s’écrase dans les éboulis au pied du Donjon : personne ne meurt, mais chaque agent garde une blessure à décrire et la garnison a tout vu.",
    "lib": {
     "pose": "Posée sur l’éperon",
     "dure": "Écrasée dans les éboulis"
@@ -2432,12 +2490,13 @@
    }
   },
   "indices": [
-   "Le poison : un neurotoxique volatil, dosé pour un cockpit. Pas un produit de contrebande : du matériel de professionnel.",
+   "Le paiement (si l’on fouille la soute) : une bourse oubliée, en solaris frappés à Carthag. Tout accuse les Harkonnen. Un détail cloche : l’étoffe est brodée d’un motif de vagues, à la mode du monde natal.",
+   "Le poison : un neurotoxique volatil, rare et cher, dosé pour un cockpit. Il se fabrique hors du monde natal.",
    "La cartouche : fixée sur l’échangeur de chaleur, réglée pour se vider vingt minutes après le décollage. L’homme savait la durée du vol.",
    "L’étiquette de stock (si Zafir ou un autre l’a arrachée) : du matériel du Spatioport. Elle mène au Tableau IV.",
    "Tamaki (si elle survit) : l’homme avait un badge d’équipe du hangar. Elle ne l’avait jamais vu avant ce matin."
   ],
-  "verite": "Ce qui s’est vraiment passé (MJ seul) : Vael a payé l’homme, sur ordre venu d’en haut. Avec les deux héritiers morts, la Comtesse resterait seule, la lignée éteinte, et l’annexion des fiefs deviendrait une simple formalité. L’assassin a quitté le monde par le Spatioport le soir même ; ne le faites reparaître que si la table remonte sa piste.",
+  "verite": "Ce qui s’est vraiment passé (MJ seul) : ni Vael ni Vunt n’ont voulu ce sabotage. Le Baron veut une Maison docile, pas une Maison morte. L’ordre vient d’Arrakeen, de Dame Orin, la première épouse du Comte. Elle a appris avant vous la mort de son fils et tient les enfants de la Comtesse pour responsables ; elle a payé un homme sur-le-champ. C’est sa première tentative, maladroite et solitaire. Le goûteur empoisonné du Donjon sera la deuxième. En remontant la piste de l’assassin, Vunt la trouvera avant vous et saura quoi faire d’elle à l’Acte II. Laissez la table accuser Vael ou Vunt : c’est plausible, et c’est faux. L’assassin a quitté le monde par le Spatioport le soir même.",
   "choix": {
    "intro": "Au Donjon, quelqu’un finit par le dire à voix haute : tant que Shizu et Jiro voyagent ensemble, un seul coup suffit à éteindre la Maison.",
    "conseil": "Poussez la table vers ce choix sans le lui imposer. Natalia peut le formuler en Mentat (« deux héritiers dans une carlingue, c’est une seule cible »), Zafir en garde du corps, la Comtesse en mère qui a compté deux fois sur les marches.",
@@ -2445,7 +2504,7 @@
     {
      "id": "separer",
      "nom": "Séparer les héritiers",
-     "texte": "Shizu et Jiro ne voyagent plus ensemble et ne siègent plus ensemble hors du Donjon. Chaque expédition emporte l’un ou l’autre, jamais les deux. La table doit désormais se partager."
+     "texte": "Shizu et Jiro ne voyagent plus ensemble et ne siègent plus ensemble hors du Donjon. Chaque expédition emporte l’un ou l’autre, jamais les deux. La table forme deux équipes, menées en parallèle : la console les tient et rappelle à qui passer la main."
     },
     {
      "id": "ensemble",
