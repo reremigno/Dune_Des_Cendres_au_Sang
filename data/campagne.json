@@ -1617,7 +1617,7 @@
    "titre": "Livret du MJ · Acte I, Le Poids du Nom",
    "pdf": "livres/Des_Cendres_au_Sang_Acte_I.pdf",
    "pages": "livres/acte1/",
-   "n": 55,
+   "n": 65,
    "pour": "mj",
    "couv": "img/scenes/couverture.webp"
   },
@@ -1626,7 +1626,7 @@
    "titre": "Livret du MJ · Acte II, Le Prix de l’Épice",
    "pdf": "livres/Des_Cendres_au_Sang_Acte_II.pdf",
    "pages": "livres/acte2/",
-   "n": 51,
+   "n": 52,
    "pour": "mj",
    "couv": "img/scenes2/couverture.webp"
   },
@@ -1635,7 +1635,7 @@
    "titre": "Livret du MJ · Acte III, L’Eau des Morts",
    "pdf": "livres/Des_Cendres_au_Sang_Acte_III.pdf",
    "pages": "livres/acte3/",
-   "n": 44,
+   "n": 53,
    "pour": "mj",
    "couv": "img/tableaux3/couverture.webp"
   },
@@ -1644,7 +1644,7 @@
    "titre": "Le Système Mélange · manuel de règles simplifiées",
    "pdf": "livres/Systeme_Melange.pdf",
    "pages": "livres/melange/",
-   "n": 16,
+   "n": 17,
    "pour": "joueurs",
    "couv": "img/scenes/arrakis-carte.webp"
   },
@@ -1695,12 +1695,13 @@
    ]
   },
   {
-   "titre": "Jet étendu de Maison",
+   "titre": "Le jet de Maison",
    "lignes": [
-    "Seuil = Domaine + Principe de l’agent + 3. Le Principe conseillé, ou un autre si sa maxime colle au geste.",
-    "Cinq jets au plus, portés à tour de rôle par des agents différents.",
-    "Un jet de moins par point de difficulté au-delà de 2.",
-    "Les succès s’additionnent. Seuil du Tableau atteint : réussite majeure. À deux succès près : mineure. Sinon : échec."
+    "Un agent mène l’intrigue. Seuil = Domaine de Maison + son Principe.",
+    "Trois à cinq jets. Tous les succès s’additionnent jusqu’au seuil du Tableau.",
+    "Un jet sous la difficulté verse ses succès, mais donne 1 Menace ou fait avancer une horloge.",
+    "Seuil atteint au dernier jet : mineure. Un jet d’avance : majeure. Deux jets d’avance : magistrale.",
+    "Une jeune Maison n’y arrive guère sans payer : c’est le moment de dépenser un jeton."
    ]
   },
   {

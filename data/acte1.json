@@ -24,7 +24,7 @@
  "livre": {
   "pdf": "livres/Des_Cendres_au_Sang_Acte_I.pdf",
   "pages": "livres/acte1/",
-  "n": 55,
+  "n": 65,
   "titre": "Acte I · Le Poids du Nom"
  },
  "tableaux": [
@@ -42,7 +42,7 @@
     "dp": "Rhétorique de Maison + Devoir",
     "difficulte": "2",
     "seuilTxt": "≈ 6 succès (jet étendu)",
-    "enjeu": "Asseoir la régence. Tant que la régence n’est pas reconnue, toutes les actions de Maison se jouent avec un jet de moins : c’est le verrou de l’Acte I.",
+    "enjeu": "Asseoir la régence. Tant que la régence n’est pas reconnue, toutes les actions de Maison subissent +1 de difficulté : c’est le verrou de l’Acte I.",
     "mineure": "On gagne du temps : +1 point d’Influence, mais le malus subsiste.",
     "majeure": "Régence affermie : le malus disparaît, +1 jeton à la réserve, le Trait « Le loup ne meurt pas » se déploie.",
     "echec": "Un vassal se cabre, retient hommes ou vivres : Menace au MJ, l’horloge « Soupçons du cercle » avance.",
@@ -146,7 +146,7 @@
     "type": "Siège de la Maison Nagara",
     "proprio": "Votre Maison, depuis toujours.",
     "decor": "Moins un château qu’une enclume, bâti à même la roche-mère dans la première faille qu’aient creusée les Nagara. Murs épais, salles basses, un grand âtre où brûle un feu qu’on dit n’avoir jamais cessé. Aux poutres pendent les lames des aïeux : la dernière, celle du Comte mort sur Arrakis, tournée vers le bas. Personne n’ose encore y suspendre celle de l’héritière.",
-    "enjeu": "Le cœur de la Maison, et votre seul point d’appui sûr. Tant que la régence n’est pas pleinement reconnue, la Maison agit avec prudence et une autorité encore fragile (vos actions de Maison se jouent avec un jet de moins). C’est ici que se tient le Conseil, que se décident les expéditions, et que l’héritière doit asseoir sa légitimité. Rien ne se reconquiert au-dehors tant que l’on ne tient pas fermement le dedans.",
+    "enjeu": "Le cœur de la Maison, et votre seul point d’appui sûr. Tant que la régence n’est pas pleinement reconnue, la Maison agit avec prudence et une autorité encore fragile (vos actions de Maison subissent +1 de difficulté). C’est ici que se tient le Conseil, que se décident les expéditions, et que l’héritière doit asseoir sa légitimité. Rien ne se reconquiert au-dehors tant que l’on ne tient pas fermement le dedans.",
     "recompense": "Déjà acquis : refuge + centre de commandement. Une fois la régence affermie, le malus disparaît et le Trait « Le loup ne meurt pas » se déploie pleinement."
    },
    "image": "img/tableaux/donjon.webp",
@@ -2220,7 +2220,7 @@
      "verite",
      "devoir"
     ],
-    "jet": "Analyse, difficulté 1 (moyenne). Le joueur choisit son Principe : Vérité pour lire les symptômes, Devoir pour tenir bon.",
+    "jet": "Analyse, difficulté 1 (facile). Le joueur choisit son Principe : Vérité pour lire les symptômes, Devoir pour tenir bon.",
     "regle": [
      "Tu décris ce que fait ton agent.",
      "Le MJ choisit la compétence et la difficulté, de 0 à 5.",
@@ -2326,7 +2326,7 @@
      "domination"
     ],
     "trait": "Bene Gesserit",
-    "jet": "Discipline, difficulté 3 (ardue). Le Trait Bene Gesserit d’Alice (maîtrise du souffle) la ramène à 2.",
+    "jet": "Discipline, difficulté 3 (difficile). Le Trait Bene Gesserit d’Alice (maîtrise du souffle) la ramène à 2.",
     "regle": [
      "Un Trait dit ce que l’on est : Bene Gesserit, Mentat, Noble, Honorable…",
      "S’il aide, la difficulté baisse de 1. S’il gêne, elle monte de 1.",

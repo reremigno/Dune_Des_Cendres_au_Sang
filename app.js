@@ -381,7 +381,7 @@ function forgeEncadre(t) {
   let h = '';
   if (FX().install === t.id) h += `<div class="encadre meca"><b>Fief tenu depuis la Forge</b>La table a choisi ce lieu à la séance zéro : la Maison le tient au début de l’acte. Ici, on ne reprend pas, on défend. Réussite : le rival renonce et le lieu reste au loup. Échec : il passe à l’ennemi (changez son état sur l’Atlas).</div>`;
   const v = vocFav(t.id);
-  if (v) h += `<div class="encadre meca"><b>Vocation · ${esc(v.nom)}</b>Le Tableau touche au cœur de la vocation choisie à la Forge (${esc(v.equip)}). La Maison dispose d’un jet de plus au jet étendu, et le Trait « ${esc((MAI.traits.find(x => x.id === v.trait) || {}).nom || '')} » s’y invoque sans dépenser de jeton, une fois.</div>`;
+  if (v) h += `<div class="encadre meca"><b>Vocation · ${esc(v.nom)}</b>Le Tableau touche au cœur de la vocation choisie à la Forge (${esc(v.equip)}). Difficulté du jet étendu −1, et le Trait « ${esc((MAI.traits.find(x => x.id === v.trait) || {}).nom || '')} » s’y invoque sans dépenser de jeton, une fois.</div>`;
   return h;
 }
 function vTableau() {
@@ -425,7 +425,7 @@ function vChoix() {
 }
 function resumeMaison() {
   const M = E.maison;
-  return `<p><b>Statut&nbsp;:</b> ${esc((MAI.statuts.find(s => s.id === M.statut) || {}).nom)} · <b>Réserve&nbsp;:</b> ${M.res} · <b>Menace&nbsp;:</b> ${M.menace} · <b>Influence&nbsp;:</b> ${M.infl}${M.regence || ACTE.num !== 'I' ? '' : ' · <span class="etiq ko">régence non affermie : un jet de Maison en moins</span>'}${M.separes && ACTE.num === 'I' ? ' · <span class="etiq">héritiers séparés</span>' : ''}</p>
+  return `<p><b>Statut&nbsp;:</b> ${esc((MAI.statuts.find(s => s.id === M.statut) || {}).nom)} · <b>Réserve&nbsp;:</b> ${M.res} · <b>Menace&nbsp;:</b> ${M.menace} · <b>Influence&nbsp;:</b> ${M.infl}${M.regence || ACTE.num !== 'I' ? '' : ' · <span class="etiq ko">régence non affermie : +1 aux actions de Maison</span>'}${M.separes && ACTE.num === 'I' ? ' · <span class="etiq">héritiers séparés</span>' : ''}</p>
   <p class="petit">${MAI.domaines.map(d => `${d.nom}${NB}${M.dom[d.id]}`).join(' · ')}</p>
   ${ACTE.horloges.map(h => `<div class="petit">${esc(h.nom)}${h.secret ? ' <span class="doux">(secrète)</span>' : ''} ${E.horl[h.id]}/${h.seg}</div><div class="horloge" style="margin-bottom:6px">${Array.from({ length: h.seg }, (_, i) => `<button class="${i < E.horl[h.id] ? 'on' : ''}" data-act="horl" data-id="${h.id}" data-n="${i + 1}" aria-label="${esc(h.nom)} ${i + 1}"></button>`).join('')}</div>`).join('')}`;
 }
@@ -721,16 +721,17 @@ function etapeTableau(t, e) {
     const dom = Object.values(DOMS).find(d => I.dp.startsWith(d.nom)), v = dom ? E.maison.dom[dom.id] : null;
     const horlSeuil = I.horlogeSeuil && HORL[I.horlogeSeuil];
     const prog = horlSeuil ? E.horl[I.horlogeSeuil] : (E.intrigue[t.id] || {}).prog || 0, seuil = horlSeuil ? horlSeuil.seg : (E.intrigue[t.id] || {}).seuil || I.seuil;
-    const malus = !E.maison.regence && ACTE.num === 'I' && t.id !== 'donjon', off = E.systeme === 'officiel', voc = ACTE.num === 'I' && vocFav(t.id);
-    const dif = (parseInt(I.difficulte, 10) || 2) + (malus ? 1 : 0) - (voc ? 1 : 0), jmax = clamp(7 - dif, 2, 6), jf = (E.intrigue[t.id] || {}).jets || 0;
+    const malus = !E.maison.regence && ACTE.num === 'I' && t.id !== 'donjon', off = E.systeme === 'officiel', voc = ACTE.num === 'I' && vocFav(t.id), jf = (E.intrigue[t.id] || {}).jets || 0;
     const paires = [...I.dp.matchAll(/(Analyse|Combat|Discipline|Mobilité|Rhétorique)(?: de Maison)? \+ (Devoir|Domination|Foi|Justice|Vérité)/g)].map(m => [Object.values(DOMS).find(d => d.nom === m[1]), Object.keys(PRINN).find(k => PRINN[k] === m[2])]).slice(0, 2);
-    const seuils = !off && paires.length ? `<table class="tab petit"><tr><th>Agent</th>${paires.map(([d, q]) => `<th>${d.nom} + ${PRINN[q]}</th>`).join('')}</tr>${joues().map(a => `<tr><td>${esc(a.nom.split(' ')[0])}</td>${paires.map(([d, q]) => `<td class="n">${E.maison.dom[d.id]} + ${a.principes[q][0]} + 3 = <b>${E.maison.dom[d.id] + a.principes[q][0] + 3}</b></td>`).join('')}</tr>`).join('')}</table>` : '';
-    return consigne(['Les agents se relaient&nbsp;: chacun dit ce qu’il fait pour la Maison, puis lance.', horlSeuil ? `Ici, c’est l’horloge « ${esc(horlSeuil.nom)} » qui sert de compteur.` : 'Reportez les succès sur le compteur, et cochez un jet à chaque lancer.', 'Choisissez l’aboutissement&nbsp;: la console applique Domaines, Atouts, réserve et horloges.'])
-      + `<div class="encadre meca"><b>Jet étendu de Maison</b><p><b>Domaine + Principe${off ? '' : ' + 3'}&nbsp;:</b> ${esc(I.dp)}${dom ? ` <span class="etiq vin">${dom.nom} de Maison&nbsp;: ${v}</span>` : ''}</p>
-       ${off ? `<p><b>Difficulté par jet&nbsp;:</b> ${esc(I.difficulte)}${malus ? ' <span class="etiq ko">+1 tant que la régence n’est pas affermie</span>' : ''} · <b>Seuil&nbsp;:</b> ${seuil} succès</p><p class="petit">Les Agents de Dune&nbsp;: tâche étendue de Maison, mêmes Domaines, achat de d20 possible.</p>`
-        : `${seuils}<p><b>À atteindre&nbsp;:</b> ${horlSeuil ? esc(I.seuilTxt) : `${seuil} succès en ${jmax} jets au plus`}${malus ? ' <span class="etiq ko">un jet de moins&nbsp;: régence non affermie</span>' : ''}${voc ? ' <span class="etiq ok">un jet de plus&nbsp;: vocation</span>' : ''}</p>
-         <p class="petit">Chaque dé réussi noircit une case. Seuil atteint&nbsp;: réussite majeure. À un ou deux succès près&nbsp;: mineure. Sinon&nbsp;: échec. Un 1 vaut deux succès si un Trait de Maison ou la maxime s’applique&nbsp;; un 20 fait avancer une horloge. Un agent peut invoquer un autre Principe, si sa maxime colle à ce qu’il fait. Un jeton donne un succès sûr.</p>
-         ${horlSeuil ? '' : `<div class="rang" style="align-items:center"><span class="petit"><b>Jets lancés</b> ${jf}/${jmax}</span><div class="horloge" style="width:200px">${Array.from({ length: jmax }, (_, k) => `<button class="${k < jf ? 'on' : ''}" data-act="intrigueJet" data-id="${t.id}" data-n="${k + 1}" aria-label="Jet ${k + 1}"></button>`).join('')}</div></div>`}`}</div>
+    const seuils = !off && paires.length ? `<table class="tab petit"><tr><th>Agent qui mène</th>${paires.map(([d, q]) => `<th>${d.nom} + ${PRINN[q]}</th>`).join('')}</tr>${joues().map(a => `<tr><td>${esc(a.nom.split(' ')[0])}</td>${paires.map(([d, q]) => `<td class="n">${E.maison.dom[d.id]} + ${a.principes[q][0]} = <b>${E.maison.dom[d.id] + a.principes[q][0]}</b></td>`).join('')}</tr>`).join('')}</table>` : '';
+    return consigne(['Un joueur engage la Maison et lance pour elle, avec le Principe de son agent.', horlSeuil ? `Ici, c’est l’horloge « ${esc(horlSeuil.nom)} » qui sert de compteur.` : 'Reportez les succès cumulés sur le compteur, jet après jet (3 à 5 jets).', 'Choisissez l’aboutissement&nbsp;: la console applique Domaines, Atouts, réserve et horloges.'])
+      + `<div class="encadre meca"><b>Jet étendu de Maison</b><p><b>Domaine + Principe&nbsp;:</b> ${esc(I.dp)}${dom ? ` <span class="etiq vin">${dom.nom} de Maison&nbsp;: ${v}</span>` : ''}</p>
+       ${seuils}
+       <p><b>Difficulté par jet&nbsp;:</b> ${esc(I.difficulte)}${malus ? ' <span class="etiq ko">+1 tant que la régence n’est pas affermie</span>' : ''}${voc ? ' <span class="etiq ok">−1&nbsp;: vocation</span>' : ''} · <b>Seuil&nbsp;:</b> ${horlSeuil ? esc(I.seuilTxt) : seuil + ' succès'}</p>
+       ${off ? '<p class="petit">Les Agents de Dune&nbsp;: tâche étendue de Maison, mêmes Domaines, achat de d20 possible.</p>' : `<p class="petit">Tous les succès s’additionnent. Un jet sous la difficulté verse quand même les siens, mais l’étape tourne mal&nbsp;: +1 Menace, ou une horloge avance. Un 1 vaut deux succès si un Trait de Maison ou la maxime de l’agent s’applique&nbsp;; un 20 fait fuiter l’intrigue. Un jeton donne un succès sûr.</p>
+       ${horlSeuil ? '' : `<p class="petit"><b>Aboutissement</b> (3 à 5 jets)&nbsp;: seuil atteint au dernier jet, mineure&nbsp;; avec un jet d’avance ou dépassé de moitié, majeure&nbsp;; avec deux jets d’avance ou doublé, magistrale&nbsp;; sinon, échec.</p>
+       <div class="rang" style="align-items:center"><span class="petit"><b>Jets lancés</b> ${jf}/5</span><div class="horloge" style="width:200px">${Array.from({ length: 5 }, (_, k) => `<button class="${k < jf ? 'on' : ''}" data-act="intrigueJet" data-id="${t.id}" data-n="${k + 1}" aria-label="Jet ${k + 1}"></button>`).join('')}</div></div>`}
+       <div class="rang"><button class="b petit" data-act="menace" data-d="1">Jet insuffisant&nbsp;: +1 Menace</button><span class="petit doux">ou avancez une horloge dans La Maison</span></div>`}</div>
       <p><b>Enjeu&nbsp;:</b> ${esc(I.enjeu)}</p>
       <div class="rang"><span class="sur" style="margin:0">${horlSeuil ? esc(horlSeuil.nom) : 'Succès cumulés'} ${prog}/${seuil}</span></div>
       <div class="horloge" style="max-width:520px">${Array.from({ length: seuil }, (_, k) => `<button class="${k < prog ? 'on' : ''}" data-act="${horlSeuil ? 'horl' : 'intriguePas'}" data-id="${horlSeuil ? I.horlogeSeuil : t.id}" data-n="${k + 1}" aria-label="${k + 1} succès"></button>`).join('')}</div>
@@ -798,7 +799,7 @@ function vMaison() {
   <div class="deux"><div>
    <div class="carte coins"><div class="rang"><img src="img/blason/ecu.webp" alt="" style="height:90px"><div><div class="sur">Statut</div>${seg('statut', M.statut, MAI.statuts.map(s => [s.id, s.nom]))}
     <p class="petit doux">Quota d’amorce&nbsp;: ${quota()} jeton${quota() > 1 ? 's' : ''} par agent joué.</p></div></div>
-    <p ${ACTE.num !== 'I' ? 'hidden' : ''}>${M.regence ? '<span class="etiq ok">Régence affermie</span>' : '<span class="etiq ko">Régence non affermie&nbsp;: un jet de moins aux actions de Maison</span>'} <button class="b petit exp" data-act="regence">${M.regence ? 'Retirer' : 'Affermir'}</button></p></div>
+    <p ${ACTE.num !== 'I' ? 'hidden' : ''}>${M.regence ? '<span class="etiq ok">Régence affermie</span>' : '<span class="etiq ko">Régence non affermie&nbsp;: +1 de difficulté aux actions de Maison</span>'} <button class="b petit exp" data-act="regence">${M.regence ? 'Retirer' : 'Affermir'}</button></p></div>
    <div class="carte coins" style="margin-top:14px"><h3>Domaines</h3>
     ${MAI.domaines.map(d => `<div class="rang" style="justify-content:space-between"><span><b>${d.nom}</b> <span class="doux petit">${esc(d.sous)}</span></span><span class="pips">${Array.from({ length: 6 }, (_, k) => `<button class="${k < M.dom[d.id] ? 'on' : ''}" data-act="dom" data-id="${d.id}" data-n="${k + 1}" aria-label="${d.nom} ${k + 1}"></button>`).join('')}<b style="margin-left:8px">${M.dom[d.id]}</b></span></div>`).join('')}
     <p class="petit doux">De 0 à 6. Une Maison ne s’entraîne pas&nbsp;: elle grandit de ce qu’elle prend.</p></div>
@@ -1058,7 +1059,7 @@ function aideOnglet(o) {
 function aideEtape() {
   const p = E.pilote; if (!p || etatLocalVue.onglet !== 'tableau') return '';
   const e = etapes(p.cle)[p.etape] || {};
-  const S = { intrigue: 'Cinq jets au plus, à tour de rôle. Seuil atteint, réussite majeure&nbsp;; à deux succès près, mineure&nbsp;; sinon, échec.',
+  const S = { intrigue: 'Le seuil, c’est le total de succès sur 3 à 5 jets. Sous le seuil à la fin, c’est un échec&nbsp;; atteint avec un jet d’avance, une réussite majeure.',
     compli: 'Une complication n’est pas une punition. C’est une porte. Ouvre-la quand la table a été trop prudente.', recolte: 'Fais-leur compter ce qu’ils ont repris. Vael, elle, compte ce qu’ils ont perdu.',
     lancer: 'Le ton de l’Acte I est intime et politique. Le danger vient d’en haut, pas des armées.', ame: 'Ne les aide pas. Ce choix est le leur, et il nous intéresse beaucoup.' };
   return S[e.id] ? `<div class="bulle"><b>Sur cette étape&nbsp;:</b> ${S[e.id]}</div>` : '';

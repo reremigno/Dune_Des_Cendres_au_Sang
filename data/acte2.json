@@ -37,7 +37,7 @@
  "livre": {
   "pdf": "livres/Des_Cendres_au_Sang_Acte_II.pdf",
   "pages": "livres/acte2/",
-  "n": 51,
+  "n": 52,
   "titre": "Acte II · Le Prix de l’Épice"
  },
  "tableaux": [
@@ -1625,7 +1625,7 @@
    ],
    "couches": [
     "La régente douairière s’est éteinte de sa longue maladie : version officielle, plausible, presque vraie.",
-    "Le poison est réel, la voie d’accès identifiable, et elle porte la même signature intime que la tentative de l’Acte I : quelqu’un qui connaît la Maison de l’intérieur.",
+    "Le poison est réel, la voie d’accès identifiable, et elle porte la même signature intime que les deux coups de l’Acte I, la navette et le plateau de la régente : quelqu’un qui connaît la Maison de l’intérieur.",
     "La main est celle d’Orin, la Répudiée, mais le poison venait des laboratoires de Carthag, et l’ordre du calendrier venait du Baron : frapper après la stabilisation, pour briser l’élan sans casser l’outil. Orin croit avoir mené sa vengeance. Elle a exécuté un planning. Cette vérité-là est la clef du Tableau XI."
    ],
    "pnj": [
@@ -1785,7 +1785,7 @@
    "couches": [
     "Une dame du Nord vit dans la Vieille Ville depuis des années.",
     "C’est la première épouse du Comte, mère de l’aîné mort sur Arrakis, chassée jadis pour une faute jamais nommée ; elle tient les puînés pour les voleurs du trône et de la vie de son fils.",
-    "Elle sait que Vunt l’« aide » : elle croit acheter, par l’obéissance, le corps de son fils. Ce qu’elle ignore : que les Harkonnen ont tué ce fils, et que sa vengeance suit leur calendrier, poison de Carthag, minutage de Vunt. Elle fut la lame déniable du Baron sans jamais lire le nom gravé sur le manche. Elle détient, sans en mesurer le prix, une voie de service du Dépôt. Et la « faute jamais nommée » de jadis : elle avait découvert, la première, un versement harkonnen dans les caisses d’un vassal, le Comte ne l’a pas crue, d’autres ont fait le reste. Elle avait raison vingt ans trop tôt. C’est le dernier vertige de la scène, à ne lâcher qu’au moment juste."
+    "Elle a d’abord frappé seule : la Hayate, c’était elle, un homme payé sur-le-champ, un échec. Vunt a remonté la piste jusqu’à sa porte. Elle sait qu’il l’« aide » : elle croit acheter, par l’obéissance, le corps de son fils. Ce qu’elle ignore : que les Harkonnen ont tué ce fils, et que sa vengeance suit leur calendrier, poison de Carthag, minutage de Vunt. Elle fut la lame déniable du Baron sans jamais lire le nom gravé sur le manche. Elle détient, sans en mesurer le prix, une voie de service du Dépôt. Et la « faute jamais nommée » de jadis : elle avait découvert, la première, un versement harkonnen dans les caisses d’un vassal, le Comte ne l’a pas crue, d’autres ont fait le reste. Elle avait raison vingt ans trop tôt. C’est le dernier vertige de la scène, à ne lâcher qu’au moment juste."
    ],
    "pnj": [
     "orin"
@@ -2189,7 +2189,7 @@
   "Le synopsis donne la situation ; voici la séquence, pour le seul MJ. Quatre temps, une seule logique : le fief d’Arrakeen n’est pas une récompense, c’est une mise sous verre. Un : le cadeau empoisonné. Après l’Acte I, la Maison sait trop de choses pour rester libre sur son monde. C’est le Baron lui-même qui souffle à la cour l’idée du fief :",
   "l’Empereur y voit un contrepoids commode aux Harkonnen et une leçon d’humilité pour une Maison remuante ; le Baron y voit une cage de verre : garder les survivants là où on peut les regarder, et les dossiers avec eux.",
   "Deux : la tutelle. Le Baron obtient la suzeraineté et la charge de « former » les héritiers. Le Précepteur Sarn Voss, Mentat tordu, entre à la Résidence avec un droit de regard sur tout : c’est un espion en livrée de maître d’école, et sa vraie mission est de trouver ce que la Maison a retiré de la Cache.",
-  "Trois : la lame répudiée. Vunt a retrouvé sur Arrakis la première épouse du Comte : son exil l’avait menée à Arrakeen des années plus tôt, aussi loin du monde Nagara que l’Imperium le permet, et c’est là, à sa porte, que son fils est mort. Carthag lui a refusé le corps. On a nourri sa certitude que les puînés ont volé le trône, puis la vie, de son enfant. On l’a armée. Elle est la lame déniable du Baron : si elle frappe, ce n’est qu’un drame de famille.",
+  "Trois : la lame répudiée. Vunt a retrouvé sur Arrakis la première épouse du Comte : son exil l’avait menée à Arrakeen des années plus tôt, aussi loin du monde Nagara que l’Imperium le permet, et c’est là, à sa porte, que son fils est mort. Carthag lui a refusé le corps. On a nourri sa certitude que les puînés ont volé le trône, puis la vie, de son enfant. On l’a armée. Elle avait déjà frappé une fois, seule et trop vite : le sabotage de la Hayate, le jour du départ. C’est en remontant la piste de l’assassin que Vunt l’a trouvée. Elle est la lame déniable du Baron : si elle frappe, ce n’est qu’un drame de famille.",
   "Quatre : le sablier impérial. En secret, l’Empereur prépare le transfert d’Arrakis aux Atréides. Nul ne le sait encore, pas même le Baron, qui le soupçonne. Quand l’annonce tombera, les Harkonnen évacueront en brûlant ce qui doit l’être : le Dépôt d’abord, les témoins ensuite. La Maison Nagara est sur les deux listes.",
   "Cinq : le mort du désert (à ne dévoiler à aucun agent). Le Comte est vivant, l’Épilogue de l’Acte I l’a montré aux joueurs ; leurs agents, eux, n’en savent rien : jouez cette ironie sans jamais la trahir. Recueilli par un sietch, lié par sa dette d’eau, il sait que son retour condamnerait les siens. Il n’apparaît jamais dans cet acte : il se manifeste en anomalies ; le Naib qui connaît un détail que seul le Comte pouvait donner ; un don d’eau anonyme au pire moment ; une porte de service de S-17 déjà déverrouillée ; le cap du fragment exact au mètre. Une aide qui ressemble à de la chance, jusqu’à ce que Natalia remarque que la chance a une signature : ne confirmez rien. La Comtesse se rattache à l’idée qu’il a survécu et n’en dira jamais rien : relisez ses répliques, elle n’affirme que ce qu’on lui a fait, jamais ce qu’il est devenu. Sa révélation appartient à l’Acte III."
  ],
