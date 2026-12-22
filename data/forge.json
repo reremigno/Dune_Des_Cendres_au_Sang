@@ -1,0 +1,231 @@
+{
+ "url": "https://reremigno.github.io/Dune_forge_planetologie/",
+ "noms": [
+  "Hagane",
+  "Tsurugi",
+  "Kaer-Shido",
+  "Yomihara",
+  "Aoki",
+  "Korin",
+  "Shiden",
+  "Yukimori",
+  "Kurogane",
+  "Tessen"
+ ],
+ "devises": [
+  "Le loup ne meurt pas.",
+  "Nous tenons.",
+  "Du fer, du sang, et de la patience.",
+  "Une dette se paie, une lame se rend.",
+  "L’ombre du loup couvre les siens.",
+  "On ne nous relève pas : nous nous relevons."
+ ],
+ "envs": [
+  {
+   "id": "forge",
+   "nom": "Monde-forge",
+   "desc": "Ciel d’ardoise et fonderies sans fin ; la roche y saigne le métal."
+  },
+  {
+   "id": "mers",
+   "nom": "Archipel sombre",
+   "desc": "Îles-citadelles dispersées sur un océan de saumure minérale."
+  },
+  {
+   "id": "steppe",
+   "nom": "Steppe des vents",
+   "desc": "Plaines grises sans fin où l’on apprend tôt à tenir debout."
+  },
+  {
+   "id": "jardin",
+   "nom": "Monde-jardin",
+   "desc": "Vergers en terrasses et brumes douces : rare clémence de l’Imperium."
+  },
+  {
+   "id": "toundra",
+   "nom": "Toundra de fer",
+   "desc": "Gel permanent, mines profondes, peuple endurci par le froid."
+  },
+  {
+   "id": "canyons",
+   "nom": "Cités-canyons",
+   "desc": "Villes creusées dans des gorges vertigineuses, à l’abri des tempêtes."
+  }
+ ],
+ "traitsMonde": [
+  "Cieux d’ardoise",
+  "Gravité lourde",
+  "Tempêtes saisonnières",
+  "Faune prédatrice",
+  "Filons rares",
+  "Population stoïque",
+  "Vieilles forteresses",
+  "Carrefour commercial",
+  "Eau précieuse",
+  "Sanctuaires de l’épée"
+ ],
+ "installs": [
+  {
+   "nom": "Puits-profonds",
+   "tableau": "puits"
+  },
+  {
+   "nom": "Grandes manufactures",
+   "tableau": "manufactures"
+  },
+  {
+   "nom": "Académie de l’épée",
+   "tableau": "academie"
+  },
+  {
+   "nom": "Spatioport d’ardoise",
+   "tableau": "spatioport"
+  },
+  {
+   "nom": "Laboratoires",
+   "tableau": "labos"
+  },
+  {
+   "nom": "Greniers fortifiés",
+   "tableau": "greniers"
+  },
+  {
+   "nom": "Réseau d’informateurs",
+   "tableau": "reseau"
+  },
+  {
+   "nom": "Arsenal de Maison",
+   "tableau": "arsenal"
+  }
+ ],
+ "vocs": [
+  {
+   "id": "armee",
+   "nom": "Armée",
+   "equip": "Le Fusil Maula Nagara",
+   "dom": "combat",
+   "trait": "lames",
+   "res": "des troupes aguerries et des armes de précision",
+   "tableaux": [
+    "arsenal",
+    "academie"
+   ]
+  },
+  {
+   "id": "industrie",
+   "nom": "Industrie",
+   "equip": "L’Omnigénérateur",
+   "dom": "rhetorique",
+   "trait": "manufacturiers",
+   "res": "des manufactures stratégiques et des contrats convoités",
+   "tableaux": [
+    "manufactures",
+    "puits"
+   ]
+  },
+  {
+   "id": "science",
+   "nom": "Science",
+   "equip": "L’Alithiascope",
+   "dom": "analyse",
+   "trait": "insatiables",
+   "res": "des brevets et un savoir que tous convoitent",
+   "tableaux": [
+    "labos"
+   ]
+  },
+  {
+   "id": "agriculture",
+   "nom": "Agriculture",
+   "equip": "Le Scanneur d’infestation",
+   "dom": "mobilite",
+   "trait": "greniers",
+   "res": "des récoltes et un savoir du vivant",
+   "tableaux": [
+    "greniers"
+   ]
+  },
+  {
+   "id": "espionnage",
+   "nom": "Espionnage",
+   "equip": "L’Amplificateur de focale",
+   "dom": "analyse",
+   "trait": "oreilles",
+   "res": "des secrets et des lames silencieuses",
+   "tableaux": [
+    "reseau",
+    "scories"
+   ]
+  }
+ ],
+ "base": {
+  "combat": 1,
+  "analyse": 1,
+  "discipline": 1,
+  "mobilite": 0,
+  "rhetorique": 1
+ },
+ "optionnels": [
+  "sangancien",
+  "patience",
+  "vassaux"
+ ],
+ "traits": [
+  {
+   "id": "manufacturiers",
+   "nom": "Maîtres-manufacturiers",
+   "desc": "Les fonderies du monde natal équipent l’Imperium : la Maison sait ce que vaut une chose et ce qu’elle coûtera demain.",
+   "acte": "I",
+   "forge": true
+  },
+  {
+   "id": "insatiables",
+   "nom": "Esprits insatiables",
+   "desc": "Des savants qui séparent le vrai du faux jusque dans la chimie des choses : aucune énigme ne reste longtemps fermée.",
+   "acte": "I",
+   "forge": true
+  },
+  {
+   "id": "greniers",
+   "nom": "Greniers du domaine",
+   "desc": "Un monde qui nourrit des planètes : la Maison tient quand les autres ont faim, et le fait savoir.",
+   "acte": "I",
+   "forge": true
+  },
+  {
+   "id": "oreilles",
+   "nom": "Mille oreilles, nul visage",
+   "desc": "Des yeux partout, des agents sans nom : la Maison apprend toujours avant qu’on ne lui dise.",
+   "acte": "I",
+   "forge": true
+  },
+  {
+   "id": "sangancien",
+   "nom": "Le sang ancien",
+   "desc": "Une lignée plus vieille que ses rivales : quand on invoque les ancêtres, le Landsraad se tait un instant.",
+   "acte": "I",
+   "forge": true
+  },
+  {
+   "id": "patience",
+   "nom": "Patience de pierre",
+   "desc": "La Maison sait attendre : une défaite n’est qu’un délai, et elle compte en générations.",
+   "acte": "I",
+   "forge": true
+  },
+  {
+   "id": "vassaux",
+   "nom": "Réseau d’anciens vassaux",
+   "desc": "D’anciennes familles servent encore le loup en secret : une porte s’ouvre là où on ne l’attendait pas.",
+   "acte": "I",
+   "forge": true
+  },
+  {
+   "id": "heritage",
+   "nom": "Héritage du monde natal",
+   "desc": "Le monde natal a forgé la Maison à son image : la table nomme l’héritage choisi à la Forge.",
+   "acte": "I",
+   "forge": true
+  }
+ ]
+}

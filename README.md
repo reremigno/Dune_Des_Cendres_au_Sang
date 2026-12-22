@@ -5,7 +5,7 @@ Console de meneur pour *Des Cendres au Sang*, campagne Dune en trois actes (Syst
 
 > Ce dépôt contient tous les secrets du scénario. Joueurs, passez votre chemin.
 
-Version 1.2 : Acte I, *Le Poids du Nom*, et Acte II, *Le Prix de l’Épice*. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur. L’Acte III viendra dans une version suivante.
+Version 1.2 : Acte I, *Le Poids du Nom*, et Acte II, *Le Prix de l’Épice*. La campagne commence par la séance zéro : la table crée sa Maison dans la Forge (https://reremigno.github.io/Dune_forge_planetologie/), puis colle le code obtenu dans la console. Le monde natal, la devise, la vocation, les Domaines, les Traits et le fief tenu sont repris, et la devise apparaît sur l’écran et les téléphones des joueurs. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur. L’Acte III viendra dans une version suivante.
 
 ## Contenu du dossier
 

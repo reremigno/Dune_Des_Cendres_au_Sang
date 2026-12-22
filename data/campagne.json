@@ -101,7 +101,7 @@
     "actif": false,
     "verrou": "mineure",
     "desc": "Le savoir-faire de la récolte sous le ver. Se débloque à l’Acte II.",
-    "acte": "I"
+    "acte": "II"
    },
    {
     "id": "visages",
@@ -109,7 +109,7 @@
     "actif": false,
     "verrou": "majeure",
     "desc": "L’art de servir deux maîtres sans trahir tout à fait. Se débloque à l’Acte III.",
-    "acte": "I"
+    "acte": "III"
    },
    {
     "id": "amis",

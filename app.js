@@ -23,6 +23,12 @@ const PNJ = new Proxy(PNJ_BASE, { get: (o, k) => (ACTE.pnj && ACTE.pnj[k]) || CA
 const PNJ_IDS = Object.keys(PNJ_BASE);
 const _ = PUI = CAMP.puissances, PUID = Object.fromEntries(PUI.map(p => [p.id, p]));
 const MAI = CAMP.maison;
+const FORGE = window.DUNE_DONNEES.forge || null;
+if (FORGE) FORGE.traits.forEach(t => { if (!MAI.traits.some(x => x.id === t.id)) MAI.traits.push(t); });
+const FX = () => E.forge || {};
+const forgeScellee = () => !!(E.faits && E.faits.forge);
+const devise = () => (FX().devise || '').trim();
+const mondeNatal = () => (FX().monde || '').trim();
 const DOMS = Object.fromEntries(MAI.domaines.map(d => [d.id, d]));
 const HORL = Object.fromEntries(Object.values(ACTES).flatMap(a => a.horloges).map(h => [h.id, h]));
 const ORDRE_RECO = ['donjon', 'puits', 'spatioport', 'manufactures', 'greniers', 'arsenal', 'academie', 'labos', 'reseau', 'scories', 'cendres', 'cache'];
@@ -135,6 +141,8 @@ const CHEMIN = {
   pnj: o => [['rel', 'pnj', o[1]], v => clamp(v + o[2], -2, 2)],
   puiFixe: o => [['rel', 'pui', o[1]], () => o[2]],
   resZero: o => [['maison', 'res'], () => 0],
+  domFixe: o => [['maison', 'dom', o[1]], () => o[2]],
+  spec: o => [['maison', 'spec'], () => o[1]],
   flag: o => [['maison', o[1]], () => o[2]],
   atout: o => [['maison', 'atouts'], v => [...v, { nom: o[1], niv: o[2], id: uid() }]],
 };
@@ -161,6 +169,8 @@ function fxTexte(ops) {
       case 'pui': return `${PUID[o[1]].nom} ${signe(o[2])}`;
       case 'puiFixe': return `${PUID[o[1]].nom} à ${o[2]}`;
       case 'resZero': return 'réserve à zéro';
+      case 'domFixe': return `${(MAI.domaines.find(d => d.id === o[1]) || {}).nom} ${o[2]}`;
+      case 'spec': return 'vocation ' + ((FORGE.vocs.find(v => v.id === o[1]) || {}).nom || o[1]);
       case 'pnj': return `${PNJ[o[1]].nom} ${signe(o[2])}`;
       case 'flag': return ({ regence: 'régence affermie', production: 'production stabilisée', comtesseMorte: 'la Comtesse est morte', effondrement: 'la réserve ne se reconstitue plus', poison: 'la voie du poison ouverte' })[o[1]] || o[1];
       case 'atout': return `Atout « ${o[1]} » (niv.${NB}${o[2]})`;
@@ -232,8 +242,8 @@ document.addEventListener('scroll', e => { if (e.target && e.target.id === 'ongl
 window.addEventListener('resize', ongletsBords);
 function rendre() {
   if (AGENTS) { rendreAgents(); return; }
-  { const d = $('#fen'); if (d && d.open && d.dataset.vue === 'inter') d.querySelector('.corps').innerHTML = interHTML(etatLocalVue.inter); }
-  $('#sousTitre').textContent = `Acte ${ACTE.num} · ${ACTE.titre}`;
+  { const d = $('#fen'); if (d && d.open && d.dataset.vue === 'inter') d.querySelector('.corps').innerHTML = interHTML(etatLocalVue.inter); if (d && d.open && d.dataset.vue === 'forge' && !d.contains(document.activeElement && document.activeElement.matches('input') ? document.activeElement : null)) { d.querySelector('.corps').innerHTML = forgeHTML(); qrs(d); } }
+  $('#sousTitre').textContent = `Acte ${ACTE.num} · ${ACTE.titre}` + (devise() ? ` · «${NB}${devise()}${NB}»` : '');
   $('#liberer').hidden = !E.montre;
   { const nav = $('#onglets'), h = ONGLETS.map(([id, nom]) => `<button role="tab" aria-selected="${etatLocalVue.onglet === id}" data-onglet="${id}">${nom}</button>`).join('');
     if (nav.dataset.h !== h) { const sl = nav.scrollLeft, change = nav.dataset.o !== etatLocalVue.onglet; nav.innerHTML = h; nav.dataset.h = h; nav.dataset.o = etatLocalVue.onglet; nav.scrollLeft = sl;
@@ -316,6 +326,16 @@ function banque() {
 
 /* ======================================================================== TABLEAU EN COURS : choix et pilote */
 function quota() { return (MAI.statuts.find(s => s.id === E.maison.statut) || {}).quota || 1; }
+function vocActive() { return forgeScellee() && FORGE ? FORGE.vocs.find(v => v.id === FX().voc) : null; }
+function vocFav(tid) { const v = vocActive(); return v && v.tableaux.includes(tid) ? v : null; }
+function forgeEncadre(t) {
+  if (ACTE.num !== 'I' || !forgeScellee()) return '';
+  let h = '';
+  if (FX().install === t.id) h += `<div class="encadre meca"><b>Fief tenu depuis la Forge</b>La table a choisi ce lieu à la séance zéro : la Maison le tient au début de l’acte. Ici, on ne reprend pas, on défend. Réussite : le rival renonce et le lieu reste au loup. Échec : il passe à l’ennemi (changez son état sur l’Atlas).</div>`;
+  const v = vocFav(t.id);
+  if (v) h += `<div class="encadre meca"><b>Vocation · ${esc(v.nom)}</b>Le Tableau touche au cœur de la vocation choisie à la Forge (${esc(v.equip)}). Difficulté du jet étendu −1, et le Trait « ${esc((MAI.traits.find(x => x.id === v.trait) || {}).nom || '')} » s’y invoque sans dépenser de jeton, une fois.</div>`;
+  return h;
+}
 function vTableau() {
   const p = E.pilote;
   const tete = `<div class="titre-onglet"><h2>${p ? esc(nomPilote(p.cle)) : 'Tableau en cours'}</h2>
@@ -337,13 +357,14 @@ function vChoix() {
     const cache = !st.rev;
     if (t.declenche) return `<button class="tcarte ${joue ? 'fini' : ''}" data-act="pilote" data-cle="${t.id}"><img src="${esc(imgTab(t.id))}" alt="" loading="lazy"><span><span class="sur">Tableau ${t.num} · se déclenche</span><b>${esc(t.nom)}</b><span class="petit doux">${esc(t.declenche)}</span>${joue ? '<span class="etiq ok">joué</span>' : ''}</span></button>`;
     return `<button class="tcarte ${r === t.id ? 'reco' : ''} ${joue ? 'fini' : ''}" data-act="pilote" data-cle="${t.id}"><img src="${esc(imgTab(t.id))}" alt="" loading="lazy">
-     <span><span class="sur">Tableau ${t.num}${t.verrou ? ' · verrou' : ''}</span><b>${esc(t.nom)}</b>
+     <span><span class="sur">Tableau ${t.num}${t.verrou ? ' · verrou' : ''}${ACTE.num === 'I' && FX().install === t.id && forgeScellee() ? ' · fief de la Forge' : ''}${ACTE.num === 'I' && vocFav(t.id) ? ' · vocation' : ''}</span><b>${esc(t.nom)}</b>
      <span class="etiq" style="border-color:${ETATS[st.etat] ? ETATS[st.etat][1] : ''}">${cache ? 'caché' : ETATS[st.etat] ? ETATS[st.etat][0] : ''}</span>${joue ? '<span class="etiq ok">joué</span>' : ''}${r === t.id ? '<span class="etiq vin">conseillé</span>' : ''}</span></button>`;
   };
   return `<div class="deux"><div>
    <div class="banniere"><h3>La boucle d’une séance</h3><p>Phase Intrigue (la Maison choisit et lance son jet étendu), Phase Agents (on joue le Tableau), puis Récolte. Choisissez un Tableau&nbsp;: le pilote vous mène de bout en bout.</p></div>
    <div class="choix-t" style="margin-top:14px">
-    <button class="tcarte ${r === 'prologue' ? 'reco' : ''} ${E.tableaux[cleJ('prologue')] === 'joue' ? 'fini' : ''}" data-act="pilote" data-cle="prologue"><img src="${esc(ACTE.prologue.image)}" alt=""><span><span class="sur">Ouverture</span><b>Prologue</b>${esc(ACTE.prologue.titre)}${r === 'prologue' ? ' <span class="etiq vin">conseillé</span>' : ''}</span></button>
+    ${ACTE.num === 'I' && FORGE ? `<button class="tcarte ${forgeScellee() ? 'fini' : 'reco'}" data-act="forge"><img src="img/blason/loup-grand.png" alt="" style="object-fit:contain;background:var(--papier2)"><span><span class="sur">Séance zéro · avant tout</span><b>La Forge</b>${forgeScellee() ? `${esc(mondeNatal())} · «${NB}${esc(devise())}${NB}»<span class="etiq ok">scellée</span>` : 'La table crée le monde natal et la Maison <span class="etiq vin">à faire en premier</span>'}</span></button>` : ''}
+    <button class="tcarte ${r === 'prologue' && forgeScellee() ? 'reco' : ''} ${E.tableaux[cleJ('prologue')] === 'joue' ? 'fini' : ''}" data-act="pilote" data-cle="prologue"><img src="${esc(ACTE.prologue.image)}" alt=""><span><span class="sur">Ouverture</span><b>Prologue</b>${esc(ACTE.prologue.titre)}${r === 'prologue' ? ' <span class="etiq vin">conseillé</span>' : ''}</span></button>
     ${ACTE.tableaux.map(carteT).join('')}
     <button class="tcarte ${E.tableaux[cleJ('cloture')] === 'joue' ? 'fini' : ''}" data-act="pilote" data-cle="cloture"><img src="${esc(ACTE.cloture.image)}" alt=""><span><span class="sur">Fin de l’acte</span><b>Clôture et Épilogue</b>${esc(ACTE.epilogue.titre)}</span></button>
    </div></div>
@@ -361,6 +382,7 @@ function resumeMaison() {
 }
 
 // --------- étapes du pilote
+function forgeRappel() { return ACTE.num === 'I' && FORGE && !forgeScellee() ? '<div class="spoiler"><b>Séance zéro</b>La Maison n’est pas encore scellée. La campagne commence par la Forge : <button class="b petit" data-act="forge">Ouvrir la séance zéro</button></div>' : ''; }
 function etapes(cle) {
   if (cle === 'prologue') {
     const parts = morceaux(ACTE.prologue.lire);
@@ -401,10 +423,10 @@ function lireBloc(titre, paras, cle) { return `<div class="lire"><b>${esc(titre)
 
 function etapeRecit(e, i) {
   const P = ACTE.prologue, parts = morceaux(P.lire);
-  if (e.id === 'ouv') return consigne(['Lancez le générique de l’acte, puis laissez la couverture à l’écran.', ACTE.num === 'I' ? 'Présentez la table&nbsp;: une Maison mineure, un deuil, un nom trop lourd.' : 'Rappelez où en est la Maison, puis laissez le récit faire le reste.', 'Passez au récit quand le silence s’installe.'])
+  if (e.id === 'ouv') return forgeRappel() + consigne(['Lancez le générique de l’acte, puis laissez la couverture à l’écran.', ACTE.num === 'I' ? 'Présentez la table&nbsp;: une Maison mineure, un deuil, un nom trop lourd.' : 'Rappelez où en est la Maison, puis laissez le récit faire le reste.', 'Passez au récit quand le silence s’installe.'])
     + `<div class="pilote"><img class="illus" src="${esc(ACTE.couverture)}" alt=""><div><p><a class="b" href="${esc(ACTE.generique)}" target="_blank" rel="noopener">♪ Générique (YouTube)</a></p><p class="doux">Ambiance conseillée pour le Prologue&nbsp;: « ${esc(P.ambiance)} » (Tabletop Audio).</p><div class="rang"><button class="b" data-act="ambiance" data-v="${esc(P.ambiance)}">Noter cette ambiance</button></div><p class="petit doux">Mots clés de l’illustration&nbsp;: ${esc(P.motscles)}</p></div></div>`;
   if (e.id === 'lancer') return consigne(['Lisez le conseil ci-dessous pour vous, pas pour la table.', 'Vérifiez dans Maisonnée qui joue&nbsp;: l’amorce compte ' + quota() + ' jeton' + (quota() > 1 ? 's' : '') + ' par agent joué.', 'Amorcez la réserve, puis passez au Tableau I.'])
-    + `<div class="encadre"><b>${ACTE.num === 'I' ? 'Lancer la campagne' : 'Lancer l’Acte ' + ACTE.num}</b>${ed(cleJ('prologue') + '.conseil', P.conseil)}</div>${repriseHTML()}
+    + forgeRappel() + `<div class="encadre"><b>${ACTE.num === 'I' ? 'Lancer la campagne' : 'Lancer l’Acte ' + ACTE.num}</b>${ed(cleJ('prologue') + '.conseil', P.conseil)}</div>${repriseHTML()}
     <p>Agents joués&nbsp;: <b>${joues().map(p => esc(p.nom)).join(', ') || 'aucun'}</b>, soit une amorce de <b>${joues().length * quota()}</b>${NB}jeton${joues().length * quota() > 1 ? 's' : ''}.</p>
     <div class="rang">${E.maison.amorce ? '<span class="etiq ok">Réserve amorcée</span>' : `<button class="b plein" data-act="amorce" data-arme="Confirmer l’amorce ?">Amorcer la réserve (${joues().length * quota()})</button>`}
     <button class="b ok" data-act="finTableau" data-cle="prologue">Prologue joué, choisir un Tableau</button></div>`;
@@ -444,6 +466,47 @@ function gestesHTML(t) {
     return `<div class="rang" style="justify-content:space-between;border-bottom:1px solid var(--filet);padding:4px 0"><span>${esc(g.nom)} <span class="petit doux">${esc(fxTexte(g.ops))}</span>${n ? ` <span class="etiq vin">${g.repete ? '×' + n : 'fait'}</span>` : ''}</span>
      <span>${!n || g.repete ? `<button class="b petit" data-act="geste" data-t="${t.id}" data-g="${g.id}">${n && g.repete ? 'Encore' : 'Noter'}</button>` : ''}${n ? ` <button class="b petit ko" data-act="annuler" data-cle="${esc(der)}" data-arme="Annuler le dernier ?">Annuler</button>` : ''}</span></div>`; }).join('')}</div>`;
 }
+function forgeManque() {
+  const F = FX(), m = [];
+  if (!(F.monde || '').trim()) m.push('le nom du monde natal'); if (!(F.devise || '').trim()) m.push('la devise'); if (!F.env) m.push('l’environnement');
+  if ((F.wtraits || []).length < 2) m.push('deux traits du monde'); if (!F.install) m.push('la seconde installation'); if (!F.voc) m.push('la vocation'); if (!F.libre) m.push('le point libre de Domaine');
+  return m;
+}
+function forgeDomaines() { const F = FX(), b = { ...FORGE.base }, v = FORGE.vocs.find(x => x.id === F.voc); if (v) b[v.dom] += 1; if (F.libre && b[F.libre] < 2) b[F.libre] += 1; return b; }
+function forgeOps() {
+  if (forgeManque().length) return null;
+  const F = FX(), v = FORGE.vocs.find(x => x.id === F.voc), D = forgeDomaines();
+  return [...Object.entries(D).map(([k, n]) => ['domFixe', k, n]), ['trait', 'lignee'], ['trait', 'loup'], ['trait', v.trait], ...(F.opt ? [['trait', F.opt]] : []), ['spec', F.voc], ['lieu', F.install, 'nagara'], ['rev', F.install]];
+}
+function decoderForge(c) { try { const m = c.match(/NAGARA1[.:](.+)$/); if (!m) return null; const o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))))); const inst = FORGE.installs.find(i => i.nom === o.i || i.tableau === o.i);
+  const D = o.d || {}, b = { ...FORGE.base }, v = FORGE.vocs.find(x => x.id === o.v); if (v) b[v.dom] += 1; const libre = Object.keys(b).find(k => (D[k] || 0) > b[k]) || null;
+  const opt = o.o ? (o.o.startsWith('Héritage') ? 'heritage' : ({ 'Le sang ancien': 'sangancien', 'Patience de pierre': 'patience', 'Réseau d’anciens vassaux': 'vassaux', "Réseau d'anciens vassaux": 'vassaux' })[o.o] || null) : null;
+  return { monde: o.w || '', devise: o.m || '', env: o.e || null, wtraits: (o.t || []).map(t => t.replace(/'/g, '’')), install: inst ? inst.tableau : null, voc: o.v || null, libre, opt, heritage: o.o && o.o.startsWith('Héritage') ? o.o.replace(/^Héritage : /, '') : '' }; } catch (e) { return null; } }
+function forgeHTML() {
+  if (!FORGE) return '';
+  const F = FX(), sc = forgeScellee(), dis = sc ? 'disabled' : '', ch = (k, v, on, lab, sous) => `<button class="opt ${on ? 'sel' : ''}" ${dis} data-act="fo" data-k="${k}" data-v="${esc(v)}"><b>${esc(lab)}</b>${sous ? `<span class="petit doux">${esc(sous)}</span>` : ''}</button>`;
+  const D = forgeDomaines(), v = FORGE.vocs.find(x => x.id === F.voc), manque = forgeManque();
+  return `${consigne(['Ouvrez la Forge pour la table (lien ou QR ci-dessous) : les joueurs y créent la Maison et téléchargent la fiche PDF.', 'Collez ici le code que la Forge donne à la fin, ou reportez les choix à la main.', 'Scellez : la console applique Domaines, Traits, vocation et fief tenu, et la devise part sur les téléphones.'])}
+   <div class="rang" style="align-items:center"><a class="b" href="${esc(FORGE.url)}" target="_blank" rel="noopener">Ouvrir la Forge</a><div class="qr" data-qr="${esc(FORGE.url)}" data-qrw="90"></div>
+    ${sc ? '' : `<input id="forgeCode" placeholder="Code de la Forge (NAGARA1…)" style="flex:1;min-width:200px;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="forgeImport">Importer</button>`}</div>
+   <div class="forge">
+   <h3>1. Le monde natal</h3>
+   <div class="rang"><label style="flex:1">Nom du monde<br><input data-fo="monde" ${dis} value="${esc(F.monde || '')}" placeholder="${esc(FORGE.noms[0])}" style="width:100%;padding:8px"></label></div>
+   <p class="petit doux">Suggestions : ${FORGE.noms.map(n => `<button class="b petit" ${dis} data-act="fo" data-k="monde" data-v="${esc(n)}">${esc(n)}</button>`).join(' ')}</p>
+   <label>Devise de la Maison<br><input data-fo="devise" ${dis} value="${esc(F.devise || '')}" placeholder="${esc(FORGE.devises[0])}" style="width:100%;padding:8px"></label>
+   <p class="petit doux">Suggestions : ${FORGE.devises.map(n => `<button class="b petit" ${dis} data-act="fo" data-k="devise" data-v="${esc(n)}">${esc(n)}</button>`).join(' ')}</p>
+   <div class="sur">Environnement</div><div class="opts">${FORGE.envs.map(e => ch('env', e.id, F.env === e.id, e.nom, e.desc)).join('')}</div>
+   <div class="sur">Deux traits du monde</div><div class="opts">${FORGE.traitsMonde.map(t => ch('wt', t, (F.wtraits || []).includes(t), t)).join('')}</div>
+   <div class="sur">Seconde installation tenue (le Donjon est acquis)</div><div class="opts">${FORGE.installs.map(i => ch('install', i.tableau, F.install === i.tableau, i.nom, 'Tableau de l’Acte I : ' + ((TAB[i.tableau] || {}).nom || ''))).join('')}</div>
+   <h3>2. La vocation</h3><div class="opts">${FORGE.vocs.map(x => ch('voc', x.id, F.voc === x.id, x.nom + ' · ' + x.equip, 'Domaine fort : ' + (MAI.domaines.find(d => d.id === x.dom) || {}).nom + ' · convoité : ' + x.res)).join('')}</div>
+   <h3>3. Les Domaines</h3><p class="petit">${MAI.domaines.map(d => `${esc(d.nom)}${NB}<b>${D[d.id]}</b>`).join(' · ')}</p>
+   <div class="sur">Point libre (maximum 2 par Domaine)</div><div class="opts">${MAI.domaines.map(d => { const b = { ...FORGE.base }; if (v) b[v.dom] += 1; return b[d.id] < 2 ? ch('libre', d.id, F.libre === d.id, '+1 ' + d.nom) : ''; }).join('')}</div>
+   <h3>4. Les Traits</h3><p class="petit">Acquis : Lignée acculée · Le loup ne meurt pas${v ? ' · ' + esc((MAI.traits.find(x => x.id === v.trait) || {}).nom) : ''}</p>
+   <div class="sur">Trait facultatif</div><div class="opts">${['heritage', ...FORGE.optionnels].map(id => { const t = MAI.traits.find(x => x.id === id); return ch('opt', id, F.opt === id, id === 'heritage' ? 'Héritage du monde natal' + ((F.wtraits || []).length ? ' (' + F.wtraits.join(' ou ') + ')' : '') : t.nom, t.desc); }).join('')}</div>
+   </div>
+   ${sc ? `<div class="encadre"><b>Maison scellée</b>${esc(F.monde)} · «${NB}${esc(F.devise)}${NB}». <button class="b petit ko" data-act="annuler" data-cle="forge" data-arme="Desceller la Maison ?">Desceller</button></div>`
+        : manque.length ? `<p class="spoiler"><b>Il manque</b>${manque.join(', ')}.</p>` : `<button class="b plein" data-act="forgeSceller" data-arme="Sceller la Maison ?">Sceller la Maison</button>`}`;
+}
 function boiteResultat(cle, choixOps, libelles) {
   const f = E.faits[cle];
   if (f) return `<p><span class="etiq ok">Appliqué&nbsp;: ${esc(libelles[f.choix] || f.choix)}</span></p><p class="fx">${esc(fxTexte(choixOps[f.choix]))}</p><div class="rang"><button class="b ko petit" data-act="annuler" data-cle="${esc(cle)}" data-arme="Annuler ce résultat ?">Annuler ce résultat</button></div>`;
@@ -471,7 +534,7 @@ function etapeTableau(t, e) {
     if (!I.dp) return consigne(I.consigne || ['Lisez pour vous le texte ci-dessous.', 'Jouez la scène&nbsp;: la mécanique soutient, le jeu décide.', 'Choisissez l’issue&nbsp;: la console l’applique une seule fois.'])
       + `<div class="encadre meca"><b>${esc(I.titre || 'Phase Intrigue')}</b>${(I.texte || []).map((x, k) => ed(`tableaux.${t.id}.intrigue.${k}`, x)).join('')}</div>
       ${Object.keys(lib).map(k => t.fxTexte && t.fxTexte[k] ? `<p class="fx"><b>${esc(lib[k])}&nbsp;:</b> ${esc(t.fxTexte[k])}</p>` : '').join('')}
-      ${Object.keys(lib).length ? boiteResultat(t.id + ':intrigue', t.fx, lib) : ''}${t.noteFx ? `<p class="petit doux">${esc(t.noteFx)}</p>` : ''}${gestesHTML(t)}`;
+      ${forgeEncadre(t)}${Object.keys(lib).length ? boiteResultat(t.id + ':intrigue', t.fx, lib) : ''}${t.noteFx ? `<p class="petit doux">${esc(t.noteFx)}</p>` : ''}${gestesHTML(t)}`;
     const dom = Object.values(DOMS).find(d => I.dp.startsWith(d.nom)), v = dom ? E.maison.dom[dom.id] : null;
     const horlSeuil = I.horlogeSeuil && HORL[I.horlogeSeuil];
     const prog = horlSeuil ? E.horl[I.horlogeSeuil] : (E.intrigue[t.id] || {}).prog || 0, seuil = horlSeuil ? horlSeuil.seg : (E.intrigue[t.id] || {}).seuil || I.seuil;
@@ -487,7 +550,7 @@ function etapeTableau(t, e) {
       ${I.mineure ? `<p class="fx"><b>Mineure&nbsp;:</b> ${esc(I.mineure)}</p>` : ''}${I.majeure ? `<p class="fx"><b>Majeure ou magistrale&nbsp;:</b> ${esc(I.majeure)}</p>` : ''}${I.echec ? `<p class="fx"><b>Échec&nbsp;:</b> ${esc(I.echec)}</p>` : ''}
       ${boiteResultat(t.id + ':intrigue', t.fx, lib)}
       ${t.noteFx ? `<p class="petit doux">${esc(t.noteFx)}</p>` : ''}
-      ${I.horloge ? `<div class="encadre"><b>Horloge</b>${esc(I.horloge)}</div>` : ''}${gestesHTML(t)}`;
+      ${I.horloge ? `<div class="encadre"><b>Horloge</b>${esc(I.horloge)}</div>` : ''}${forgeEncadre(t)}${gestesHTML(t)}`;
   }
   if (e.id.startsWith('s')) {
     const k = +e.id.slice(1), sc = t.scenes[k];
@@ -646,6 +709,7 @@ function carteHTML(joueurs) {
    <div class="zoomctl"><button data-zoom="1" title="Zoomer" aria-label="Zoomer">+</button><button data-zoom="-1" title="Dézoomer" aria-label="Dézoomer">−</button><button data-zoom="0" title="Vue d’ensemble" aria-label="Vue d’ensemble">⤢</button></div></div>
    <div class="leg">${Object.entries(ETATS).filter(([k]) => !joueurs || k !== 'cache').map(([k, v]) => `<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join('')}</div>`;
 }
+function nomCarte() { return ACTE.num === 'I' && mondeNatal() ? `${mondeNatal()}, le monde natal` : ACTE.carte.nom; }
 function vAtlas() {
   const id = etatLocalVue.sel, t = TAB[id], lp = E.lieuxPerso.find(l => l.id === id);
   let panneau = '<p class="doux">Cliquez un lieu sur la carte.</p>';
@@ -664,7 +728,7 @@ function vAtlas() {
      <p data-ed="lieuPerso.${id}">${esc(txt('lieuPerso.' + id, lp.texte || 'Description à écrire.'))}</p>
      <div class="rang exp"><button class="b petit" data-act="edition">${etatLocalVue.edition ? 'Terminer l’édition' : 'Modifier le texte'}</button><button class="b petit ko" data-act="supprLieu" data-id="${id}" data-arme="Supprimer ce lieu ?">Supprimer le lieu</button></div>`;
   }
-  return `<div class="titre-onglet"><h2>Atlas · ${esc(ACTE.carte.nom)}</h2><p>Les ${ACTE.tableaux.length} Tableaux de l’acte. ${expert() ? 'En Expérimenté, faites glisser un lieu pour le déplacer.' : 'Passez en Expérimenté (Cabinet) pour déplacer les lieux.'}</p></div>
+  return `<div class="titre-onglet"><h2>Atlas · ${esc(nomCarte())}</h2><p>Les ${ACTE.tableaux.length} Tableaux de l’acte. ${expert() ? 'En Expérimenté, faites glisser un lieu pour le déplacer.' : 'Passez en Expérimenté (Cabinet) pour déplacer les lieux.'}</p></div>
   <div class="deux"><div>${carteHTML(false)}<div class="rang exp"><input id="nomLieu" placeholder="Nom d’un nouveau lieu" style="flex:1;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="ajoutLieu">Ajouter un lieu</button><button class="b" data-act="posDefaut" data-arme="Replacer tous les lieux ?">Replacer les lieux d’origine</button></div></div>
   <div class="carte coins">${panneau}</div></div>`;
 }
@@ -837,6 +901,13 @@ const ACTIONS = {
   intermede: d => { etatLocalVue.inter = (d && d.v) || etatLocalVue.inter || (ACTE.num === 'I' ? 'I' : 'II'); ouvrirFen('Intermède', interHTML(etatLocalVue.inter)); $('#fen').dataset.vue = 'inter'; },
   interVoir: d => { etatLocalVue.inter = d.v; $('#fen .corps').innerHTML = interHTML(d.v); },
   geste: d => { const t = TAB[d.t], g = t.gestes.find(x => x.id === d.g); let n = 0; while (E.faits[`${t.id}:g:${g.id}:${n}`]) n++; resultat(`${t.id}:g:${g.id}:${n}`, 'ok', g.ops); },
+  forge: () => { ouvrirFen('Séance zéro · La Forge', forgeHTML()); $('#fen').dataset.vue = 'forge'; },
+  fo: d => { if (forgeScellee()) return; maj(E => { const F = E.forge = E.forge || {}; const v = d.v;
+    if (d.k === 'wt') { F.wtraits = F.wtraits || []; const i = F.wtraits.indexOf(v); if (i >= 0) F.wtraits.splice(i, 1); else if (F.wtraits.length < 2) F.wtraits.push(v); }
+    else if (d.k === 'voc') { F.voc = v; F.libre = null; }
+    else F[d.k] = F[d.k] === v && (d.k === 'opt' || d.k === 'libre') ? null : v; }); },
+  forgeImport: () => { const c = ($('#forgeCode') || {}).value || ''; const o = decoderForge(c.trim()); if (!o) { toast('Code de la Forge illisible.'); return; } maj(E => { E.forge = o; }); toast('Maison importée depuis la Forge.'); },
+  forgeSceller: () => { const ops = forgeOps(); if (!ops) { toast('Il manque des choix : voir la liste en rouge.'); return; } resultat('forge', 'scelle', ops); toast('La Maison est scellée : le Prologue peut commencer.'); },
   interTel: d => maj(E => { E.intermede = E.intermede === d.v ? null : d.v; }),
   interChoix: d => { maj(soumission); const S = INTER[d.n].saynetes.find(x => x.agent === d.a), c = S.choix.find(x => x.id === d.c); resultat('inter-' + d.n + ':' + d.a, d.c, c.ops); },
   pilote: d => maj(E => { E.pilote = { cle: d.cle, etape: 0 }; E.lieux[d.cle] && (E.ambiance = TAB[d.cle].ambiance); }) && (etatLocalVue.onglet = 'tableau', etapeAuto(0), rendre()),
@@ -884,6 +955,7 @@ document.addEventListener('click', ev => {
   else if (a.startsWith('joue:')) maj(E => E.joues[a.slice(5)] = b.dataset.v === 'oui');
 });
 document.addEventListener('change', ev => {
+  if (ev.target.matches('[data-fo]') && !forgeScellee()) { const k = ev.target.dataset.fo, v = ev.target.value; maj(E => { E.forge = E.forge || {}; E.forge[k] = v; }); }
   if (ev.target.id === 'restaurer') { const f = ev.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || !d.maison) throw 0; maj(E2 => { Object.keys(E2).forEach(k => delete E2[k]); Object.assign(E2, fusion(E0(), d)); }); toast('Campagne restaurée.'); } catch (e) { toast('Ce fichier n’est pas une sauvegarde de la console.'); } }); }
   if (ev.target.matches('select[data-act=associer]') && ev.target.value) { const v = ev.target.value, s = ev.target.dataset.src; maj(E => E.images[v] = s); toast('Image associée.'); }
   if (ev.target.matches('select[data-act=pageSel]')) ouvrirLecteur(ev.target.dataset.id, +ev.target.value);
@@ -935,7 +1007,7 @@ function encoderMaj() {
   const M = E.maison;
   const o = { A: E.acte, s: M.statut, d: MAI.domaines.map(d => M.dom[d.id]), r: M.res, i: M.infl, g: M.regence ? 1 : 0, t: Object.keys(M.traits).filter(k => M.traits[k]), a: M.atouts.map(a => [a.nom, a.niv]),
     h: ACTE.horloges.filter(h => !h.secret).map(h => E.horl[h.id]), l: Object.fromEntries(Object.entries(E.lieux).map(([k, v]) => [k, (v.rev ? 1 : 0) + ':' + v.etat])),
-    p: Object.keys(E.vus.pnj), u: E.rel.pui, j: Object.keys(E.joues).filter(k => E.joues[k]), n: E.intermede || 0, q: E.registre.slice(-40).map(r => [r.type, r.id || '', r.sub ?? '', r.src || '', r.titre]) };
+    p: Object.keys(E.vus.pnj), u: E.rel.pui, j: Object.keys(E.joues).filter(k => E.joues[k]), n: E.intermede || 0, f: E.forge ? { monde: E.forge.monde, devise: E.forge.devise, wtraits: E.forge.wtraits, voc: E.forge.voc, install: E.forge.install } : 0, q: E.registre.slice(-40).map(r => [r.type, r.id || '', r.sub ?? '', r.src || '', r.titre]) };
   return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 function decoderMaj(s) {
@@ -947,7 +1019,7 @@ function decoderMaj(s) {
   AA.horloges.filter(h => !h.secret).forEach((h, k) => e.horl[h.id] = o.h[k]);
   Object.entries(o.l).forEach(([k, v]) => { const [r, et] = v.split(':'); if (e.lieux[k]) { e.lieux[k].rev = r === '1'; e.lieux[k].etat = et; } });
   o.p.forEach(id => e.vus.pnj[id] = true); e.rel.pui = o.u; Object.keys(e.joues).forEach(k => e.joues[k] = o.j.includes(k));
-  e.intermede = o.n || null;
+  e.intermede = o.n || null; if (o.f) e.forge = o.f;
   e.registre = o.q.map(([type, id, sub, src, titre]) => ({ k: uid(), type, id, sub: sub === '' ? undefined : sub, src, titre, ts: 0 }));
   return e;
 }
@@ -991,7 +1063,7 @@ function rendreAgents() {
   qrs($('#scene'));
 }
 function accueilHTML() {
-  return `<div class="accueil"><img class="loup" src="img/blason/loup.png" alt=""><div class="sur">Des Cendres au Sang · une tragédie en trois actes</div><h1>Acte ${ACTE.num} · ${esc(ACTE.titre)}</h1><p class="doux"><i>${esc(ACTE.sous)}</i></p>
+  return `<div class="accueil"><img class="loup" src="img/blason/loup.png" alt=""><div class="sur">Des Cendres au Sang · une tragédie en trois actes</div><h1>Acte ${ACTE.num} · ${esc(ACTE.titre)}</h1>${devise() ? `<p class="devise">«${NB}${esc(devise())}${NB}»</p>` : ''}<p class="doux"><i>${esc(ACTE.sous)}</i></p>
    <hr class="filet"><div class="qr" data-qr="${esc(URL_BASE + '#agents')}" data-qrw="170"></div><p class="petit doux">Scannez pour suivre la partie sur votre téléphone.</p></div>`;
 }
 function paras(l) { let premier = true; return l.map(x => { if (x === '◈') return '<p class="sep">◈ ◈ ◈</p>'; const h = premier && /^[A-Za-zÀ-ÖØ-öø-ÿŒœ]/.test(x) ? `<span class="lettrine">${esc(x[0])}</span>${esc(x.slice(1))}` : esc(x); premier = false; return `<p>${h}</p>`; }).join(''); }
@@ -1001,7 +1073,7 @@ function projection(m) {
     case 'tableau': {
       const lire = partieLire(T, m.part || 0).map((x, k) => txt(`tableaux.${T.id}.lire.${k}`, x));
       if (m.sub === 'lire') return `<div class="proj"><img class="grand" src="${esc((T.images && T.images[m.part || 0]) || imgTab(T.id))}" alt=""><div><div class="sur">Tableau ${T.num}</div><h1>${esc(T.nom)}</h1><div class="lire">${paras(lire)}</div></div></div>`;
-      return `<div class="proj seul"><img class="grand" src="${esc(imgTab(T.id))}" alt=""><div style="text-align:center"><div class="sur">Tableau ${T.num} · ${esc(T.public.type)}</div><h1>${esc(T.nom)}</h1></div></div>`;
+      return `<div class="proj seul"><img class="grand" src="${esc(imgTab(T.id))}" alt=""><div style="text-align:center"><div class="sur">Tableau ${T.num} · ${esc(ACTE.num === 'I' && E.lieux[T.id] && E.lieux[T.id].etat === 'nagara' ? 'Tenu par la Maison Nagara' : T.public.type)}</div><h1>${esc(T.nom)}</h1></div></div>`;
     }
     case 'recit': {
       const AA = ACTES[m.acte] || ACTE, R = AA[m.id], parts = R.lire.includes('◈') ? morceaux(R.lire) : [R.lire], k = +m.sub || 0;
@@ -1041,12 +1113,12 @@ function tiroirHTML() {
   if (o === 'maisonnee') c = `<div class="grille">${PJ.filter(p => E.joues[p.id]).map(p => `<div class="carte coins"><div class="rang" style="flex-wrap:nowrap">${p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}<div><h3 style="margin:0">${esc(p.nom)}</h3><p class="doux"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.public)}</p></div></div></div>`).join('')}</div>`;
   if (o === 'registre') { const R = [...E.registre].reverse(); c = R.length ? R.map(r => `<button class="tcarte" style="grid-template-columns:minmax(0,1fr)" data-j="revoir" data-r='${esc(JSON.stringify({ type: r.type, id: r.id, sub: r.sub, src: r.src, legende: r.legende }))}'><b>${esc(r.titre)}</b></button>`).join('') : '<p class="doux">Rien n’a encore été montré.</p>'; }
   if (o === 'revoir') c = `<div>${projection(etatLocalVue.revoir)}</div>`;
-  return `<div class="onglets-j">${tabs.map(([k, n]) => `<button class="b ${o === k ? 'plein' : ''}" data-j="t:${k}">${n}</button>`).join('')}</div>${c}`;
+  return `${devise() ? `<p class="devise">Maison Nagara${mondeNatal() ? ' de ' + esc(mondeNatal()) : ''} · «${NB}${esc(devise())}${NB}»</p>` : ''}<div class="onglets-j">${tabs.map(([k, n]) => `<button class="b ${o === k ? 'plein' : ''}" data-j="t:${k}">${n}</button>`).join('')}</div>${c}`;
 }
 function secretHTML(id, code) {
   const p = PJID[id];
   if (!p || code !== codeSecret(id)) return '<div class="carte"><p>Ce QR ne correspond à aucun dossier.</p></div>';
-  return interTelHTML(id) + `<div class="carte coins"><div class="rang" style="flex-wrap:nowrap">${p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}<div><div class="sur">Dossier personnel · à garder pour vous</div><h2 style="margin:0">${esc(p.nom)}</h2><p class="doux"><i>${esc(p.role)}</i></p></div></div>
+  return (devise() ? `<p class="devise">«${NB}${esc(devise())}${NB}»</p>` : '') + interTelHTML(id) + `<div class="carte coins"><div class="rang" style="flex-wrap:nowrap">${p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}<div><div class="sur">Dossier personnel · à garder pour vous</div><h2 style="margin:0">${esc(p.nom)}</h2><p class="doux"><i>${esc(p.role)}</i></p></div></div>
    <div class="spoiler"><b>Ce que vous seul savez</b><p>${esc(p.secret)}</p></div><h3>Votre fiche</h3>${ficheHTML(p)}<p class="petit doux"><a href="${esc(URL_BASE)}#agents">Revenir à l’écran des Agents</a></p></div>`;
 }
 document.addEventListener('click', ev => {
