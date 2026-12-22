@@ -201,6 +201,7 @@ function titreMontre(m) {
     case 'lieu': return TAB[m.id] ? TAB[m.id].nom : (E.lieuxPerso.find(l => l.id === m.id) || {}).nom || 'Lieu';
     case 'pj': return PJID[m.id].nom;
     case 'maison': return 'La Maison Nagara';
+    case 'forge': return 'La fiche de la Maison';
     case 'horloges': return 'Les horloges';
     default: return m.type;
   }
@@ -482,30 +483,53 @@ function decoderForge(c) { try { const m = c.match(/NAGARA1[.:](.+)$/); if (!m) 
   const D = o.d || {}, b = { ...FORGE.base }, v = FORGE.vocs.find(x => x.id === o.v); if (v) b[v.dom] += 1; const libre = Object.keys(b).find(k => (D[k] || 0) > b[k]) || null;
   const opt = o.o ? (o.o.startsWith('Héritage') ? 'heritage' : ({ 'Le sang ancien': 'sangancien', 'Patience de pierre': 'patience', 'Réseau d’anciens vassaux': 'vassaux', "Réseau d'anciens vassaux": 'vassaux' })[o.o] || null) : null;
   return { monde: o.w || '', devise: o.m || '', env: o.e || null, wtraits: (o.t || []).map(t => t.replace(/'/g, '’')), install: inst ? inst.tableau : null, voc: o.v || null, libre, opt, heritage: o.o && o.o.startsWith('Héritage') ? o.o.replace(/^Héritage : /, '') : '' }; } catch (e) { return null; } }
+const ENV_DESC = { forge: 'un monde-forge au ciel d’ardoise, dont les fonderies ne s’éteignent jamais', mers: 'un archipel sombre d’îles-citadelles posées sur un océan de saumure minérale', steppe: 'une steppe de vents sans fin, où l’on apprend à tenir debout avant de marcher', jardin: 'un monde-jardin de vergers en terrasses, rare clémence dans l’Imperium', toundra: 'une toundra de fer, gel perpétuel et mines profondes', canyons: 'un dédale de cités-canyons creusées à l’abri des tempêtes' };
+function forgeTextes() {
+  const F = FX(), v = FORGE.vocs.find(x => x.id === F.voc), w = mondeNatal() || 'ce monde', e = FORGE.envs.find(x => x.id === F.env), ins = FORGE.installs.find(x => x.tableau === F.install);
+  const tr = (F.wtraits || []).length ? F.wtraits.join(' et ').toLowerCase() : 'ses rudesses propres';
+  return [
+    ['Présentation', (F.intro || '').trim() || `${w} est ${e ? ENV_DESC[e.id] : 'un monde des marges de l’Imperium'}. Berceau de la Maison Nagara, ce monde sans prestige tient sa valeur d’une seule chose : ${v ? v.res : 'sa ressource'}, assez pour qu’on le convoite, trop peu pour qu’on le protège.`],
+    ['Histoire', `Fief de la Maison Nagara depuis des générations, ${w} a grandi à l’écart des grandes querelles. La mort du Comte sur Arrakis et la régence de la Comtesse ouvrent l’heure la plus incertaine de son histoire : celle où une Maison décide de se relever, ou de disparaître.`],
+    ['Culture', `On y respecte la lame, la parole donnée et la patience. ${tr.charAt(0).toUpperCase() + tr.slice(1)} ont façonné un peuple sobre et endurant, fidèle au loup d’argent.`],
+    ['Lieux importants', `La Maison ne tient plus que deux bastions : le Donjon ancestral${ins ? ', et ' + ins.nom.toLowerCase() : ''}. Tout le reste de ${w} est passé aux mains de Maisons rivales, promptes à profiter de la mort du Comte.`]];
+}
+function forgeFiche(proj) {
+  const F = FX(), v = FORGE.vocs.find(x => x.id === F.voc), e = FORGE.envs.find(x => x.id === F.env), ins = FORGE.installs.find(x => x.tableau === F.install), D = forgeDomaines();
+  const traits = ['Lignée acculée', 'Le loup ne meurt pas', ...(v ? [(MAI.traits.find(x => x.id === v.trait) || {}).nom] : []), ...(F.opt ? [F.opt === 'heritage' ? 'Héritage du monde natal' : (MAI.traits.find(x => x.id === F.opt) || {}).nom] : [])];
+  return `<div class="fiche-forge ${proj ? 'proj-fiche' : ''}"><div class="rang" style="flex-wrap:nowrap;align-items:center"><img src="img/blason/ecu.webp" alt="" style="height:90px"><div><div class="sur">Registre du Landsraad · fiche de Maison</div><h2 style="margin:0">Maison Nagara${mondeNatal() ? ' de ' + esc(mondeNatal()) : ''}</h2>${devise() ? `<p class="devise" style="text-align:left;margin:4px 0">«${NB}${esc(devise())}${NB}»</p>` : '<p class="doux">La devise reste à choisir.</p>'}</div></div>
+   <div class="grille" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px">
+    <div><b>Environnement</b><br>${e ? esc(e.nom) : '<span class="doux">à choisir</span>'}<br><b>Traits du monde</b><br>${(F.wtraits || []).length ? esc(F.wtraits.join(' · ')) : '<span class="doux">à choisir</span>'}<br><b>Fiefs tenus</b><br>Le Donjon ancestral${ins ? ' · ' + esc(ins.nom) : ''}</div>
+    <div><b>Vocation</b><br>${v ? `${esc(v.nom)} · ${esc(v.equip)}<br><span class="petit doux">convoité : ${esc(v.res)}</span>` : '<span class="doux">à choisir</span>'}<br><b>Traits de Maison</b><br>${esc(traits.join(' · '))}</div>
+    <div>${MAI.domaines.map(d => `<div class="rang" style="justify-content:space-between;margin:0"><span>${esc(d.nom)}</span><span class="pips">${Array.from({ length: 6 }, (_, k) => `<button tabindex="-1" class="${k < D[d.id] ? 'on' : ''}"></button>`).join('')}</span></div>`).join('')}</div>
+   </div>
+   ${forgeTextes().map(([t, x]) => `<p><b>${t}.</b> ${esc(x)}</p>`).join('')}</div>`;
+}
+const ETAPES_FORGE = ['Le monde', 'La vocation', 'Les Domaines', 'Les Traits', 'Le registre'];
 function forgeHTML() {
   if (!FORGE) return '';
-  const F = FX(), sc = forgeScellee(), dis = sc ? 'disabled' : '', ch = (k, v, on, lab, sous) => `<button class="opt ${on ? 'sel' : ''}" ${dis} data-act="fo" data-k="${k}" data-v="${esc(v)}"><b>${esc(lab)}</b>${sous ? `<span class="petit doux">${esc(sous)}</span>` : ''}</button>`;
+  const F = FX(), sc = forgeScellee(), dis = sc ? 'disabled' : '', n = etatLocalVue.forgeEtape || 0;
+  const ch = (k, v, on, lab, sous) => `<button class="opt ${on ? 'sel' : ''}" ${dis} data-act="fo" data-k="${k}" data-v="${esc(v)}"><b>${esc(lab)}</b>${sous ? `<span class="petit doux">${esc(sous)}</span>` : ''}</button>`;
   const D = forgeDomaines(), v = FORGE.vocs.find(x => x.id === F.voc), manque = forgeManque();
-  return `${consigne(['Ouvrez la Forge pour la table (lien ou QR ci-dessous) : les joueurs y créent la Maison et téléchargent la fiche PDF.', 'Collez ici le code que la Forge donne à la fin, ou reportez les choix à la main.', 'Scellez : la console applique Domaines, Traits, vocation et fief tenu, et la devise part sur les téléphones.'])}
-   <div class="rang" style="align-items:center"><a class="b" href="${esc(FORGE.url)}" target="_blank" rel="noopener">Ouvrir la Forge</a><div class="qr" data-qr="${esc(FORGE.url)}" data-qrw="90"></div>
-    ${sc ? '' : `<input id="forgeCode" placeholder="Code de la Forge (NAGARA1…)" style="flex:1;min-width:200px;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="forgeImport">Importer</button>`}</div>
-   <div class="forge">
-   <h3>1. Le monde natal</h3>
-   <div class="rang"><label style="flex:1">Nom du monde<br><input data-fo="monde" ${dis} value="${esc(F.monde || '')}" placeholder="${esc(FORGE.noms[0])}" style="width:100%;padding:8px"></label></div>
-   <p class="petit doux">Suggestions : ${FORGE.noms.map(n => `<button class="b petit" ${dis} data-act="fo" data-k="monde" data-v="${esc(n)}">${esc(n)}</button>`).join(' ')}</p>
-   <label>Devise de la Maison<br><input data-fo="devise" ${dis} value="${esc(F.devise || '')}" placeholder="${esc(FORGE.devises[0])}" style="width:100%;padding:8px"></label>
-   <p class="petit doux">Suggestions : ${FORGE.devises.map(n => `<button class="b petit" ${dis} data-act="fo" data-k="devise" data-v="${esc(n)}">${esc(n)}</button>`).join(' ')}</p>
+  const montre = E.montre && E.montre.type === 'forge';
+  let corps = '';
+  if (n === 0) corps = `<label>Nom du monde natal<br><input data-fo="monde" ${dis} value="${esc(F.monde || '')}" placeholder="${esc(FORGE.noms[0])}"></label>
+   <p class="petit doux">Suggestions : ${FORGE.noms.map(x => `<button class="b petit" ${dis} data-act="fo" data-k="monde" data-v="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>
+   <label>Devise de la Maison<br><input data-fo="devise" ${dis} value="${esc(F.devise || '')}" placeholder="${esc(FORGE.devises[0])}"></label>
+   <p class="petit doux">Suggestions : ${FORGE.devises.map(x => `<button class="b petit" ${dis} data-act="fo" data-k="devise" data-v="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>
    <div class="sur">Environnement</div><div class="opts">${FORGE.envs.map(e => ch('env', e.id, F.env === e.id, e.nom, e.desc)).join('')}</div>
    <div class="sur">Deux traits du monde</div><div class="opts">${FORGE.traitsMonde.map(t => ch('wt', t, (F.wtraits || []).includes(t), t)).join('')}</div>
-   <div class="sur">Seconde installation tenue (le Donjon est acquis)</div><div class="opts">${FORGE.installs.map(i => ch('install', i.tableau, F.install === i.tableau, i.nom, 'Tableau de l’Acte I : ' + ((TAB[i.tableau] || {}).nom || ''))).join('')}</div>
-   <h3>2. La vocation</h3><div class="opts">${FORGE.vocs.map(x => ch('voc', x.id, F.voc === x.id, x.nom + ' · ' + x.equip, 'Domaine fort : ' + (MAI.domaines.find(d => d.id === x.dom) || {}).nom + ' · convoité : ' + x.res)).join('')}</div>
-   <h3>3. Les Domaines</h3><p class="petit">${MAI.domaines.map(d => `${esc(d.nom)}${NB}<b>${D[d.id]}</b>`).join(' · ')}</p>
-   <div class="sur">Point libre (maximum 2 par Domaine)</div><div class="opts">${MAI.domaines.map(d => { const b = { ...FORGE.base }; if (v) b[v.dom] += 1; return b[d.id] < 2 ? ch('libre', d.id, F.libre === d.id, '+1 ' + d.nom) : ''; }).join('')}</div>
-   <h3>4. Les Traits</h3><p class="petit">Acquis : Lignée acculée · Le loup ne meurt pas${v ? ' · ' + esc((MAI.traits.find(x => x.id === v.trait) || {}).nom) : ''}</p>
-   <div class="sur">Trait facultatif</div><div class="opts">${['heritage', ...FORGE.optionnels].map(id => { const t = MAI.traits.find(x => x.id === id); return ch('opt', id, F.opt === id, id === 'heritage' ? 'Héritage du monde natal' + ((F.wtraits || []).length ? ' (' + F.wtraits.join(' ou ') + ')' : '') : t.nom, t.desc); }).join('')}</div>
-   </div>
-   ${sc ? `<div class="encadre"><b>Maison scellée</b>${esc(F.monde)} · «${NB}${esc(F.devise)}${NB}». <button class="b petit ko" data-act="annuler" data-cle="forge" data-arme="Desceller la Maison ?">Desceller</button></div>`
-        : manque.length ? `<p class="spoiler"><b>Il manque</b>${manque.join(', ')}.</p>` : `<button class="b plein" data-act="forgeSceller" data-arme="Sceller la Maison ?">Sceller la Maison</button>`}`;
+   <div class="sur">Seconde installation tenue (le Donjon ancestral est acquis)</div><div class="opts">${FORGE.installs.map(i => ch('install', i.tableau, F.install === i.tableau, i.nom, 'Tableau de l’Acte I : ' + ((TAB[i.tableau] || {}).nom || '') + ', tenu dès le départ')).join('')}</div>
+   <label>Présentation du monde, en quelques lignes (facultatif)<br><textarea data-fo="intro" ${dis} rows="3">${esc(F.intro || '')}</textarea></label>`;
+  if (n === 1) corps = `<p class="petit doux">La vocation donne le Domaine fort, un Trait, et un avantage sur les Tableaux de l’Acte I qui lui correspondent.</p><div class="opts">${FORGE.vocs.map(x => ch('voc', x.id, F.voc === x.id, x.nom + ' · ' + x.equip, 'Domaine fort : ' + (MAI.domaines.find(d => d.id === x.dom) || {}).nom + ' · convoité : ' + x.res + ' · Acte I : ' + x.tableaux.map(t => (TAB[t] || {}).nom).join(', '))).join('')}</div>`;
+  if (n === 2) corps = `<p>${MAI.domaines.map(d => `${esc(d.nom)}${NB}<b>${D[d.id]}</b>`).join(' · ')}</p><div class="sur">Le point libre (2 au plus par Domaine à l’Acte I)</div><div class="opts">${MAI.domaines.map(d => { const b = { ...FORGE.base }; if (v) b[v.dom] += 1; return b[d.id] < 2 ? ch('libre', d.id, F.libre === d.id, '+1 ' + d.nom, d.sub || '') : ''; }).join('')}</div>`;
+  if (n === 3) corps = `<p>Acquis : <b>Lignée acculée</b> · <b>Le loup ne meurt pas</b>${v ? ' · <b>' + esc((MAI.traits.find(x => x.id === v.trait) || {}).nom) + '</b>' : ''}</p><div class="sur">Un trait facultatif</div><div class="opts">${['heritage', ...FORGE.optionnels].map(id => { const t = MAI.traits.find(x => x.id === id); return ch('opt', id, F.opt === id, id === 'heritage' ? 'Héritage du monde natal' + ((F.wtraits || []).length ? ' (' + F.wtraits.join(' ou ') + ')' : '') : t.nom, t.desc); }).join('')}</div>`;
+  if (n === 4) corps = forgeFiche(false) + (sc ? `<div class="encadre"><b>Maison scellée</b>La console applique la fiche : Domaines, Traits, vocation et fief tenu. La devise est sur l’écran et les téléphones. <button class="b petit ko" data-act="annuler" data-cle="forge" data-arme="Desceller la Maison ?">Desceller</button></div>`
+      : manque.length ? `<p class="spoiler"><b>Il manque</b>${manque.join(', ')}.</p>` : `<div class="rang"><button class="b plein" data-act="forgeSceller" data-arme="Sceller la Maison ?">Sceller la Maison</button></div>`) + `<div class="rang"><button class="b" data-act="forgeImprimer">Imprimer la fiche (PDF)</button></div>`;
+  return `${consigne(['Créez la Maison avec la table, étape par étape : chaque choix s’affiche en direct sur l’écran partagé.', 'Au registre, relisez la fiche à voix haute, puis scellez.', 'Le sceau applique tout à la console ; la devise part sur l’écran et les téléphones.'])}
+   <div class="rang"><button class="b ${montre ? 'ok' : 'plein'}" data-act="forgeMontrer">${montre ? 'La fiche est à l’écran' : 'Montrer la fiche à la table'}</button><span class="petit doux">La projection suit chaque choix.</span></div>
+   <div class="etapes">${ETAPES_FORGE.map((x, k) => `<button class="${k === n ? 'actif' : ''}" data-act="forgeEtape" data-n="${k}">${k + 1}. ${x}</button>`).join('')}</div>
+   <div class="forge">${corps}</div>
+   <div class="rang">${n > 0 ? `<button class="b" data-act="forgeEtape" data-n="${n - 1}">Étape précédente</button>` : ''}${n < 4 ? `<button class="b plein" data-act="forgeEtape" data-n="${n + 1}">Étape suivante</button>` : ''}</div>`;
 }
 function boiteResultat(cle, choixOps, libelles) {
   const f = E.faits[cle];
@@ -631,7 +655,7 @@ function vMaison() {
    <div class="carte coins" style="margin-top:14px"><h3>Atouts de Maison</h3>
     ${M.atouts.length ? M.atouts.map(a => `<div class="rang" style="justify-content:space-between"><span>${esc(a.nom)} <span class="etiq">niv.${NB}${a.niv}</span></span><span><button class="b petit" data-act="atoutNiv" data-id="${a.id}" data-d="1">+</button><button class="b petit" data-act="atoutNiv" data-id="${a.id}" data-d="-1">−</button><button class="b petit ko" data-act="atoutSuppr" data-id="${a.id}" data-arme="Retirer ?">Retirer</button></span></div>`).join('') : '<p class="doux">Aucun atout pour l’instant&nbsp;: ils viennent des Tableaux.</p>'}
     <div class="rang"><input id="nouvelAtout" placeholder="Nouvel atout" style="flex:1;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="atoutAjout">Ajouter</button></div></div>
-   <div class="carte coins" style="margin-top:14px"><h3>Spécialisation de Maison</h3><p class="petit doux">Choisie en séance zéro avec <a href="https://reremigno.github.io/Dune_forge_planetologie/" target="_blank" rel="noopener">La Forge</a>.</p>
+   ${forgeScellee() ? `<div class="carte coins" style="margin-top:14px"><h3>Le monde natal · ${esc(mondeNatal())}</h3><p class="devise" style="text-align:left">«${NB}${esc(devise())}${NB}»</p>${forgeTextes().map(([t, x]) => `<p class="petit"><b>${t}.</b> ${esc(x)}</p>`).join('')}</div>` : ''}<div class="carte coins" style="margin-top:14px"><h3>Spécialisation de Maison</h3><p class="petit doux">Choisie à la séance zéro. <button class="b petit" data-act="forge">Ouvrir la séance zéro</button></p>
     ${MAI.specs.map(s => `<div class="rang" style="justify-content:space-between;align-items:flex-start"><span><b>${esc(s.nom)}</b> · ${esc(s.equip)}<br><span class="petit doux">${esc(s.desc)}</span></span><button class="b petit ${M.spec === s.id ? 'ok' : ''}" data-act="spec" data-v="${s.id}">${M.spec === s.id ? 'Choisie' : 'Choisir'}</button></div>`).join('')}</div>
   </div></div>`;
 }
@@ -906,6 +930,9 @@ const ACTIONS = {
     if (d.k === 'wt') { F.wtraits = F.wtraits || []; const i = F.wtraits.indexOf(v); if (i >= 0) F.wtraits.splice(i, 1); else if (F.wtraits.length < 2) F.wtraits.push(v); }
     else if (d.k === 'voc') { F.voc = v; F.libre = null; }
     else F[d.k] = F[d.k] === v && (d.k === 'opt' || d.k === 'libre') ? null : v; }); },
+  forgeEtape: d => { etatLocalVue.forgeEtape = +d.n; $('#fen .corps').innerHTML = forgeHTML(); },
+  forgeMontrer: () => montrer({ type: 'forge' }),
+  forgeImprimer: () => { const w = document.createElement('div'); w.id = 'impression'; w.innerHTML = forgeFiche(false); document.body.appendChild(w); document.body.classList.add('imprime'); setTimeout(() => { window.print(); document.body.classList.remove('imprime'); w.remove(); }, 100); },
   forgeImport: () => { const c = ($('#forgeCode') || {}).value || ''; const o = decoderForge(c.trim()); if (!o) { toast('Code de la Forge illisible.'); return; } maj(E => { E.forge = o; }); toast('Maison importée depuis la Forge.'); },
   forgeSceller: () => { const ops = forgeOps(); if (!ops) { toast('Il manque des choix : voir la liste en rouge.'); return; } resultat('forge', 'scelle', ops); toast('La Maison est scellée : le Prologue peut commencer.'); },
   interTel: d => maj(E => { E.intermede = E.intermede === d.v ? null : d.v; }),
@@ -1088,6 +1115,7 @@ function projection(m) {
       return `<div class="proj"><img class="grand" src="${esc(imgTab(T.id))}" alt=""><div><div class="sur">${esc(T.public.type)}</div><h1>${esc(T.nom)}</h1><p>${esc(T.public.decor)}</p><p><b>Enjeu&nbsp;:</b> ${esc(T.public.enjeu)}</p><p class="petit doux">${esc(T.public.recompense)}</p></div></div>`;
     }
     case 'pj': { const p = PJID[m.id]; return `<div class="proj ${p.imagePied ? '' : 'seul'}">${p.imagePied ? `<img class="grand" src="${esc(p.imagePied)}" alt="">` : ''}<div class="carte coins">${p.imagePied ? '' : monogramme(p.nom)}<div class="sur">La Maisonnée</div><h1>${esc(p.nom)}</h1><p class="doux"><i>${esc(p.role)}</i></p><p style="font-size:20px">${esc(p.public)}</p></div></div>`; }
+    case 'forge': return `<div class="proj seul"><div class="carte coins">${forgeFiche(true)}</div></div>`;
     case 'maison': return `<div class="proj seul"><div class="carte coins">${maisonJoueurs()}</div></div>`;
     case 'horloges': return `<div class="proj seul"><div class="carte coins"><h1>Ce qui se resserre</h1>${horlogesJoueurs()}</div></div>`;
   }
@@ -1095,7 +1123,7 @@ function projection(m) {
 }
 function maisonJoueurs() {
   const M = E.maison, st = MAI.statuts.find(s => s.id === M.statut) || {};
-  return `<div class="rang" style="flex-wrap:nowrap"><img src="img/blason/ecu.webp" alt="" style="height:100px"><div><div class="sur">Maison ${esc(st.nom)}</div><h1 style="margin:0">Maison Nagara</h1><p class="doux">${M.regence ? 'Régence affermie' : 'La régence n’est pas encore reconnue'}</p></div></div>
+  return (forgeScellee() ? `<details class="monde"><summary>Le monde natal : ${esc(mondeNatal())}</summary>${forgeTextes().map(([t, x]) => `<p class="petit"><b>${t}.</b> ${esc(x)}</p>`).join('')}</details>` : '') + `<div class="rang" style="flex-wrap:nowrap"><img src="img/blason/ecu.webp" alt="" style="height:100px"><div><div class="sur">Maison ${esc(st.nom)}</div><h1 style="margin:0">Maison Nagara</h1><p class="doux">${M.regence ? 'Régence affermie' : 'La régence n’est pas encore reconnue'}</p></div></div>
    <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${MAI.domaines.map(d => `<div><b>${d.nom}</b> <span class="pips">${Array.from({ length: 6 }, (_, k) => `<button tabindex="-1" class="${k < M.dom[d.id] ? 'on' : ''}" style="width:14px;height:14px;margin:2px"></button>`).join('')}</span></div>`).join('')}</div>
    <p><b>Réserve de Mélange&nbsp;:</b> ${M.res} · <b>Influence&nbsp;:</b> ${M.infl}</p>
    <p><b>Traits&nbsp;:</b> ${MAI.traits.filter(t => M.traits[t.id]).map(t => esc(t.nom)).join(', ') || 'aucun'}</p>
