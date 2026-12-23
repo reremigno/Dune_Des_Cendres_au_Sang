@@ -712,7 +712,9 @@
    "secrets": {
     "II": "Dans ton carnet codé dort une ligne, horodatée au soir d’un poison sans nom : une ennemie qu’on n’avait pas vue venir. Toutes tes projections butent dessus. Tu détestes les endroits où les données manquent, et Arrakis en est un.",
     "III": "La chance de la Maison a une signature. Tu l’as calculée trois fois. Tu n’as rien dit : un Mentat ne donne pas un nom qu’il ne peut pas prouver."
-   }
+   },
+   "video": "img/animes/natalia.mp4",
+   "affiche": "img/animes/natalia.webp"
   },
   {
    "id": "zafir",
