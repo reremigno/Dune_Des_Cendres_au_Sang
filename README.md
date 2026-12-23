@@ -5,7 +5,7 @@ Console de meneur pour *Des Cendres au Sang*, campagne Dune en trois actes (Syst
 
 > Ce dépôt contient tous les secrets du scénario. Joueurs, passez votre chemin.
 
-Version 3.3 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L’Eau des Morts*. La campagne commence par la séance zéro, dans la console elle-même : la table crée le monde natal et la Maison en cinq étapes, la fiche s’affiche en direct sur l’écran partagé, et le sceau applique tout (Domaines, Traits, vocation, fief tenu, devise sur l’écran et les téléphones). Après le Prologue, la scène d’introduction *La Hayate* apprend les règles en six leçons, une par agent : la navette familiale est sabotée en vol, et la table finit par décider si les deux héritiers voyageront encore ensemble. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur.
+Version 3.4 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L’Eau des Morts*. La campagne commence par la séance zéro, dans la console elle-même : la table crée le monde natal et la Maison en cinq étapes, la fiche s’affiche en direct sur l’écran partagé, et le sceau applique tout (Domaines, Traits, vocation, fief tenu, devise sur l’écran et les téléphones). Après le Prologue, la scène d’introduction *La Hayate* apprend les règles en six leçons, une par agent : la navette familiale est sabotée en vol, et la table finit par décider si les deux héritiers voyageront encore ensemble. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur.
 
 ## Contenu du dossier
 
@@ -28,6 +28,7 @@ Version 3.3 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L�
 - Sans base partagée, les téléphones ne suivent pas la partie en direct : après chaque Tableau, montrez-leur le **QR de mise à jour** (Cabinet), en plein écran. Il emporte la Maison, la carte, ce qui est à l’écran et les derniers éléments montrés.
 - Le joueur qui tient un agent scanne plutôt le **QR de son agent** (Maisonnée) : son téléphone ouvre une fiche que lui seul voit (vidéo, secrets, atouts, complications, seuils) et reçoit en même temps l’état de la table. À rescanner après chaque Tableau ; l’étiquette « à rescanner » signale un dossier modifié.
 - **Boîte Les Agents de Dune** (Cabinet) : si vous jouez avec, le pilote affiche un encart « Sur la table » qui nomme les cartes et les plans à sortir. Sans la boîte, l’encart disparaît.
+- **Plans interactifs** : dans six Tableaux (Manufactures, Concession, Désert profond, Veine du Sud, Seuil, raid), un plan avec des pions à glisser, le ver qui approche et la tempête. L’œil le projette aux joueurs, qui voient les pions bouger. Ces deux plans sont des dessins originaux.
 - Sur le téléphone, une barre en bas donne l’écran partagé, la fiche personnelle (après lecture du QR de l’agent), la Maison, l’Atlas, les Visages et les règles.
 - Cabinet › **Textes à lire** : version resserrée pour la lecture à voix haute, ou texte intégral.
 

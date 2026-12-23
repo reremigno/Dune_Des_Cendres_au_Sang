@@ -56,7 +56,7 @@ function E0() {
     lieux, pos: {}, lieuxPerso: [],
     rel: { pnj: Object.fromEntries(PNJ_IDS.map(id => [id, PNJ_BASE[id].relation || 0])), pui: Object.fromEntries(PUI.map(p => [p.id, p.relation])) },
     vus: { pnj: {}, pui: {} }, suk: 1, joues: Object.fromEntries(PJ.map(p => [p.id, true])), morts: {},
-    navette: { tenue: 0, chute: 1 }, equipes: {}, dossiers: {}, integral: false,
+    navette: { tenue: 0, chute: 1 }, equipes: {}, dossiers: {}, plans: {}, integral: false,
     pilote: null, faits: {}, intrigue: {}, tableaux: {}, textes: {}, images: {}
   };
 }
@@ -223,7 +223,7 @@ function resultat(cle, choix, ops) {
 function annuler(cle) { maj(E => { const f = E.faits[cle]; if (!f) return; defaire(f.inv); delete E.faits[cle]; }); }
 
 /* ======================================================================== montrer aux joueurs */
-const TECH = ['accueil', 'titre'];
+const TECH = ['accueil', 'titre', 'plan'];
 function titreMontre(m) {
   switch (m.type) {
     case 'tableau': return `${(TAB[m.id] || {}).nom || m.id}${m.sub === 'lire' ? ' · à lire' + (m.part ? ' ' + (+m.part + 1) : '') : ''}`;
@@ -237,6 +237,7 @@ function titreMontre(m) {
     case 'forge': return 'La fiche de la Maison';
     case 'regle': return 'Leçon ' + (+m.id + 1) + ' · ' + NAVD().lecons[m.id].titre;
     case 'navpiste': return 'La Hayate · la descente';
+    case 'plan': return 'Plan · ' + (PLANS.tableaux[m.id] || {}).titre;
     case 'horloges': return 'Les horloges';
     case 'regles': return 'Aide-mémoire des règles';
     default: return m.type;
@@ -407,6 +408,76 @@ function distribution() {
   return `<div class="encadre table"><b>Sur la table · à remettre aux joueurs</b>${carteMaison() ? `<p><span class="carte-m">${esc(carteMaison())}</span><br>L’invention de la Maison. Posez-la au centre&nbsp;: elle y reste toute la campagne.</p>` : ''}
    <table class="tab petit">${joues().filter(p => MAT.agents[p.id]).map(p => `<tr><td>${esc(p.nom)}</td><td>${MAT.agents[p.id].map(c => carteM(c)).join(' ')}</td></tr>`).join('')}</table><p class="petit doux" style="margin-bottom:0">${regleCarte()}</p></div>`;
 }
+/* ---- plans interactifs ---- */
+const PLANS = CAMP.plans, planF = id => PLANS.fonds[PLANS.tableaux[id].fond];
+const planZ = (id, z) => planF(id).zones.find(x => x[0] === z);
+const planEt = id => ({ p: {}, c: {}, v: 0, t: 0, ...((E.plans || {})[id] || {}) });
+const planMaj = (id, fn) => maj(E => { const P = cp(planEt(id)); fn(P); E.plans = E.plans || {}; E.plans[id] = P; });
+// tous les pions d'un plan : agents joués puis pions de la scène ; lieu = lettre de zone ou [x, y]
+function planPions(id) {
+  const T = PLANS.tableaux[id], P = planEt(id);
+  return [...PJ.filter(p => E.joues[p.id] && !E.morts[p.id]).map(p => ({ id: p.id, nom: p.nom.split(' ')[0], img: p.image, lieu: P.p[p.id] || T.agents, cache: !!P.c[p.id] })),
+    ...T.pions.map(([k, nom, sig, z, c]) => ({ id: k, nom, sig, lieu: P.p[k] || z, cache: P.c[k] == null ? !!c : !!P.c[k] }))];
+}
+function planXY(id, L) {
+  const G = {}; L.forEach(q => { if (typeof q.lieu === 'string') (G[q.lieu] = G[q.lieu] || []).push(q); else [q.x, q.y] = q.lieu; });
+  Object.entries(G).forEach(([z, g]) => { const [, , x, y] = planZ(id, z), n = g.length, r = n < 2 ? 0 : n < 3 ? 48 : n < 4 ? 58 : n < 5 ? 78 : n < 7 ? 92 : 104, dep = n === 2 ? Math.PI : -Math.PI / 2; g.forEach((q, k) => { const a = dep + k * 2 * Math.PI / n; q.x = clamp(Math.round(x + r * Math.cos(a) * 1.15), 40, 1560); q.y = clamp(Math.round(y + r * Math.sin(a) * (n > 4 ? 1.12 : 1.25)), 40, 925); }); });
+  return L;
+}
+function planVer(id, L) {
+  const V = PLANS.tableaux[id].ver, P = planEt(id); if (!V) return null;
+  const c = V[3] === 'agents' ? L.filter(q => q.img) : L.filter(q => q.id === V[3]), x = c.length ? c.reduce((s, q) => s + q.x, 0) / c.length : 800, y = c.length ? c.reduce((s, q) => s + q.y, 0) / c.length : 500, t = clamp(P.v, 0, V[2]) / V[2];
+  return { x: Math.round(V[0] + (x - V[0]) * t), y: Math.round(V[1] + (y - V[1]) * t), pas: P.v, n: V[2] };
+}
+const SIGP = {
+  engin: '<path d="M-17 -9H9L16 0V9H-17Z M-13 14H13"/>', aile: '<path d="M0 -14V14M-19 -7Q-8 -12 0 -3Q8 -12 19 -7M-7 12H7"/>', garde: '<path d="M-12 -13H12V1Q12 11 0 16Q-12 11 -12 1Z"/>',
+  groupe: '<circle cx="-9" cy="-3" r="5"/><circle cx="9" cy="-3" r="5"/><path d="M-18 13Q-9 2 0 13Q9 2 18 13"/>', carnet: '<path d="M-12 -14H12V14H-12ZM-6 -6H6M-6 0H6M-6 6H2"/>',
+  trace: '<path d="M-15 -8L0 -15L15 -8V8L0 15L-15 8ZM0 -15V15"/>', faille: '<path d="M4 -17L-7 -3L4 1L-5 17"/>' };
+function planPion(q, mj, sel) {
+  const ini = q.nom.replace(/^(Le|La|L’)\s?/, '').slice(0, 1);
+  return `<g class="pion${q.cache ? ' cache' : ''}${sel === q.id ? ' sel' : ''}" data-pion="${q.id}" transform="translate(${q.x} ${q.y})"${mj ? ` role="button" tabindex="0" aria-label="${esc(q.nom)}"` : ''}><circle class="omb" r="35" cx="4" cy="6"/>${q.img ? `<circle r="35" class="bord ag"/><image href="${esc(q.img)}" x="-31" y="-31" width="62" height="62" clip-path="url(#planRond)" preserveAspectRatio="xMidYMin slice"/>` : `<circle r="33" class="bord"/>${SIGP[q.sig] ? `<g class="sig">${SIGP[q.sig]}</g>` : `<text class="ini" y="11">${esc(ini)}</text>`}`}<text class="nomp" y="55">${esc(q.nom)}</text></g>`;
+}
+function planSVG(id, mj) {
+  const T = PLANS.tableaux[id], F = planF(id), P = planEt(id), tous = planXY(id, planPions(id).filter(q => mj || !q.cache)), v = planVer(id, tous), sel = mj ? etatLocalVue.pion : null, nuit = T.tempete && P.t;
+  return `<div class="plan${mj ? ' mj' : ''}${sel ? ' choisi' : ''}"><svg viewBox="0 0 1600 1000" data-plan="${id}" role="img" aria-label="Plan : ${esc(T.titre)}"><defs><clipPath id="planRond"><circle r="31"/></clipPath></defs>
+   <image href="${F.src}" width="1600" height="1000"/>
+   ${F.liens.map(l => { const a = planZ(id, l[0]), b = planZ(id, l[1]); return `<path class="lien" d="M${a[2]} ${a[3]}L${b[2]} ${b[3]}"/>`; }).join('')}
+   ${F.zones.map(([z, n, x, y]) => `<g class="zone" data-zone="${z}"><circle cx="${x}" cy="${y}" r="118"/><text x="${clamp(x, 130, 1470)}" y="${tous.filter(q => q.lieu === z).length > 4 ? y + 8 : Math.min(y + 146, 980)}">${esc(n)}</text></g>`).join('')}
+   ${v && (mj || v.pas) ? `<g class="ver${v.pas ? '' : ' cache'}" data-pion="_ver" transform="translate(${v.x} ${v.y})"><circle class="onde" r="${40 + 12 * v.pas}"/><circle class="onde b" r="${26 + 9 * v.pas}"/><circle class="gueule" r="${20 + 5 * v.pas}"/>${Array.from({ length: 10 }, (_, k) => `<path class="dent" d="M-4 ${-19 - 5 * v.pas}L0 ${-8 - 3 * v.pas}L4 ${-19 - 5 * v.pas}Z" transform="rotate(${k * 36})"/>`).join('')}</g>` : ''}
+   ${tous.map(q => planPion(q, mj, sel)).join('')}
+   ${nuit ? `<g class="tempete"${mj ? ' opacity=".55"' : ''}><image href="img/plans/tempete.webp" width="1600" height="1000"/>${mj ? '' : '<text x="800" y="520">La tempête</text>'}</g>` : ''}</svg></div>`;
+}
+function planHTML(id, e) {
+  const T = PLANS.tableaux[id]; if (!T || !e) return '';
+  const ouvert = etatLocalVue.planVu == null ? e.id[0] === 's' && /^s\d/.test(e.id) : etatLocalVue.planVu, P = planEt(id), L = planPions(id), q = L.find(x => x.id === etatLocalVue.pion), m = { type: 'plan', id };
+  return `<div class="volet-plan"><button class="b" data-act="planVoir" data-v="${ouvert ? 0 : 1}" aria-expanded="${!!ouvert}">${ouvert ? 'Replier le plan' : 'Ouvrir le plan interactif'}</button>${ouvert ? `
+   <p class="petit doux">${esc(T.aide)} <b>Pour déplacer un pion&nbsp;:</b> glissez-le, ou touchez-le puis touchez sa destination.</p>${planSVG(id, true)}
+   <div class="rang">${oeil(m)}<span class="petit ${estMontre(m) ? '' : 'doux'}">${estMontre(m) ? '<span class="etiq ok">Les joueurs suivent le plan</span>' : 'Montrer le plan aux joueurs'}</span>
+    ${T.ver ? `<span class="sur" style="margin:0 0 0 12px">Le ver</span><button class="b petit" data-act="planVer" data-id="${id}" data-d="-1" aria-label="Le ver recule"${P.v ? '' : ' disabled'}>−</button><span class="petit">${P.v ? P.v + ' sur ' + T.ver[2] : 'absent'}</span><button class="b petit" data-act="planVer" data-id="${id}" data-d="1" aria-label="Le ver approche"${P.v >= T.ver[2] ? ' disabled' : ''}>+</button>` : ''}
+    ${T.tempete ? `<button class="b petit" data-act="planTempete" data-id="${id}">${P.t ? 'Lever la tempête' : 'Lancer la tempête'}</button>` : ''}<button class="b petit ko" data-act="planZero" data-id="${id}" data-arme="Tout replacer ?">Replacer les pions</button></div>
+   <div class="rang petit">${q ? `<b>${esc(q.nom)}</b> choisi. <button class="b petit" data-act="planCache" data-id="${id}" data-q="${q.id}" data-v="${q.cache ? 0 : 1}">${q.cache ? 'Révéler aux joueurs' : 'Cacher aux joueurs'}</button><button class="b petit" data-act="planLache">Annuler</button>` : L.filter(x => x.cache).map(x => `<button class="b petit" data-act="planCache" data-id="${id}" data-q="${x.id}" data-v="0">Révéler&nbsp;: ${esc(x.nom)}</button>`).join('')}</div>` : ''}</div>`;
+}
+// état compact pour le QR : positions dans l'ordre des pions, « . » pour la place d'origine
+const planIds = id => [...PJ.map(p => p.id), ...PLANS.tableaux[id].pions.map(q => q[0])];
+const planCode = id => { const P = planEt(id); return [P.v, P.t ? 1 : 0, planIds(id).map(k => P.c[k] == null ? '-' : P.c[k] ? 1 : 0).join(''), ...planIds(id).map(k => { const l = P.p[k]; return !l ? '' : typeof l === 'string' ? l : l.join('_'); })].join('.'); };
+const planLire = (id, s) => { const a = String(s).split('.'), P = { v: +a[0], t: +a[1], c: {}, p: {} }; planIds(id).forEach((k, i) => { if (a[2][i] !== '-') P.c[k] = +a[2][i]; const l = a[3 + i]; if (l) P.p[k] = /_/.test(l) ? l.split('_').map(Number) : l; }); return P; };
+const planPos = () => Object.fromEntries($$('#scene [data-pion]').map(n => [n.dataset.pion, n.getAttribute('transform')]));
+function planGlisser(av) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const px = t => t.replace(/translate\((\S+) (\S+)\)/, 'translate($1px,$2px)'); $$('#scene [data-pion]').forEach(n => { const a = av[n.dataset.pion], b = n.getAttribute('transform'); if (a && a !== b && n.animate) n.animate([{ transform: px(a) }, { transform: px(b) }], { duration: 900, easing: 'ease-in-out' }); }); }
+// sur téléphone, le plan défile en largeur : on garde sa place d'un rendu à l'autre
+const planDefil = () => $$('.plan').forEach(n => { if (etatLocalVue.planX) n.scrollLeft = etatLocalVue.planX; });
+document.addEventListener('scroll', ev => { const n = ev.target; if (n.classList && n.classList.contains('plan')) etatLocalVue.planX = n.scrollLeft; }, true);
+{ let g = null;
+  const pt = (svg, ev) => { const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [clamp(Math.round(q.x), 36, 1564), clamp(Math.round(q.y), 36, 950)]; };
+  const poser = (id, k, xy) => { const z = planF(id).zones.map(z => [Math.hypot(z[2] - xy[0], z[3] - xy[1]), z[0]]).sort((a, b) => a[0] - b[0])[0]; etatLocalVue.pion = null; planMaj(id, P => { P.p[k] = z[0] < 125 ? z[1] : xy; }); };
+  document.addEventListener('pointerdown', ev => { const s = ev.target.closest && ev.target.closest('.plan.mj svg'); if (!s || ev.button) return; const n = ev.target.closest('[data-pion]'), k = n && n.dataset.pion !== '_ver' ? n.dataset.pion : null; g = { s, n: k ? n : null, k, x: ev.clientX, y: ev.clientY, bouge: false }; if (k) ev.preventDefault(); });
+  document.addEventListener('pointermove', ev => { if (!g || !g.k) return; if (!g.bouge && Math.hypot(ev.clientX - g.x, ev.clientY - g.y) < 7) return; g.bouge = true; const [x, y] = pt(g.s, ev); g.n.setAttribute('transform', `translate(${x} ${y})`); });
+  document.addEventListener('pointerup', ev => { if (!g) return; const q = g; g = null; const id = q.s.dataset.plan, sel = etatLocalVue.pion;
+    if (q.bouge) return poser(id, q.k, pt(q.s, ev));
+    if (Math.hypot(ev.clientX - q.x, ev.clientY - q.y) > 7) return;
+    if (sel && sel !== q.k && !q.k) return poser(id, sel, pt(q.s, ev));
+    if (q.k) { etatLocalVue.pion = sel === q.k ? null : q.k; rendre(); } });
+  document.addEventListener('pointercancel', () => { if (g && g.bouge) rendre(); g = null; });
+  document.addEventListener('keydown', ev => { const n = ev.target.closest && ev.target.closest('.plan.mj [data-pion]'); if (n && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); etatLocalVue.pion = n.dataset.pion; rendre(); } }); }
 function forgeEncadre(t) {
   if (ACTE.num !== 'I' || !forgeScellee()) return '';
   let h = '';
@@ -500,7 +571,7 @@ function vPilote() {
   else if (p.cle === 'prologue') corps = etapeRecit(e, i);
   else if (p.cle === 'cloture') corps = etapeCloture(e, i);
   else corps = etapeTableau(TAB[p.cle], e);
-  return nav + `<div class="carte coins">${montreIci}${corps}${bas}</div>` + (expert() && TAB[p.cle] ? `<details class="volet exp"><summary>Fiche complète du Tableau (micro-gestion)</summary><div>${ficheTableau(TAB[p.cle])}</div></details>` : '');
+  return nav + `<div class="carte coins">${montreIci}${corps}${planHTML(p.cle, e)}${bas}</div>` + (expert() && TAB[p.cle] ? `<details class="volet exp"><summary>Fiche complète du Tableau (micro-gestion)</summary><div>${ficheTableau(TAB[p.cle])}</div></details>` : '');
 }
 function consigne(l) { return `<div class="consigne"><ol>${l.map(x => `<li>${x}</li>`).join('')}</ol></div>`; }
 function lireBloc(titre, paras, cle) { return `<div class="lire"><b>${esc(titre)}</b>${paras.map((x, k) => ed(cle + '.' + k, x)).join('')}</div>`; }
@@ -1196,6 +1267,12 @@ const ACTIONS = {
     ouvrirFen('QR ' + deNom(p.nom), `<div style="text-align:center"><p style="margin-top:0">Pour le seul joueur qui incarne <b>${esc(p.nom)}</b>.</p><div class="qr" data-qr="${esc(u)}" data-qrw="${window.__LOCAL ? 726 : 300}" style="max-width:min(100%,56vh);margin:0 auto"></div><p class="petit doux">${window.__LOCAL ? 'Son téléphone reçoit sa fiche et l’état de la table. À rescanner après chaque Tableau, ou au moins en fin de séance.' : 'Sa fiche suit ensuite la partie en direct.'}</p>${v ? `<button class="b" data-act="qrSecret" data-id="${v.id}">Agent suivant&nbsp;: ${esc(v.nom.split(' ')[0])}</button>` : ''}</div>`);
     if (window.__LOCAL) majDos(p.id, z => { z.scan = persoSig(p.id); });
   },
+  planVoir: d => { etatLocalVue.planVu = d.v === '1'; etatLocalVue.pion = null; rendre(); },
+  planLache: () => { etatLocalVue.pion = null; rendre(); },
+  planVer: d => planMaj(d.id, P => { P.v = clamp(P.v + +d.d, 0, PLANS.tableaux[d.id].ver[2]); }),
+  planTempete: d => planMaj(d.id, P => { P.t = P.t ? 0 : 1; }),
+  planCache: d => { etatLocalVue.pion = null; planMaj(d.id, P => { P.c[d.q] = +d.v; }); },
+  planZero: d => { etatLocalVue.pion = null; maj(E => { delete E.plans[d.id]; }); },
   dosOuvert: d => { etatLocalVue.dos = etatLocalVue.dos === d.id ? null : d.id; },
   dosAjout: d => { const n = $('#dos-' + d.z + '-' + d.id), v = n.value.trim(); if (v) majDos(d.id, z => { z[d.z].push(d.z === 'atouts' ? { nom: v, niv: 0, id: uid() } : v); }); },
   dosSuppr: d => majDos(d.id, z => { z[d.z].splice(+d.k, 1); }),
@@ -1267,7 +1344,7 @@ function qrs(racine) {
   (racine || document).querySelectorAll('[data-qr]:not([data-fait])').forEach(n => { n.dataset.fait = '1'; try { new QRCode(n, { text: n.dataset.qr, width: +n.dataset.qrw || 160, height: +n.dataset.qrw || 160, colorDark: '#000000', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel ? QRCode.CorrectLevel.L : 1 }); } catch (e) { n.textContent = n.dataset.qr; } });
 }
 const ETL = { nagara: 'n', allie: 'a', ennemi: 'e', neutre: 'u', cache: 'c' }, LET = Object.fromEntries(Object.entries(ETL).map(([k, v]) => [v, k]));
-const TMO = ['tableau', 'recit', 'image', 'pnj', 'pui', 'lieu', 'pj', 'maison', 'forge', 'regle', 'navpiste', 'horloges', 'regles'];
+const TMO = ['tableau', 'recit', 'image', 'pnj', 'pui', 'lieu', 'pj', 'maison', 'forge', 'regle', 'navpiste', 'horloges', 'regles', 'plan'];
 const b36 = n => n.toString(36), codeM = m => { const t = TMO.indexOf(m.type); if (t < 0) return '';
   const id = m.type === 'tableau' || (m.type === 'lieu' && TAB[m.id]) ? '~' + b36(TOUS_T.findIndex(x => x.id === m.id)) : m.type === 'pnj' ? '~' + b36(PNJ_IDS.indexOf(m.id)) : (m.id ?? '');
   return [b36(t), id, m.sub ?? '', m.part || '', m.acte || '', m.src || ''].join('*').replace(/\*+$/, ''); };
@@ -1283,6 +1360,7 @@ function encoderMaj(max = QR_MAX) {
     l: TOUS_T.map(t => { const v = E.lieux[t.id], z = base.lieux[t.id]; return v.etat === z.etat && !!v.rev === !!z.rev ? '' : b36(TOUS_T.indexOf(t)) + (v.rev ? ETL[v.etat].toUpperCase() : ETL[v.etat]); }).filter(Boolean).join('.'),
     p: Object.keys(E.vus.pnj).map(id => b36(PNJ_IDS.indexOf(id))).join('.'), j: PJ.map(p => E.joues[p.id] ? 1 : 0).join(''), n: E.intermede || 0,
     q: [], e: E.montre ? codeM(E.montre) : 0, k: E.navette ? [E.navette.tenue || 0, E.navette.chute || 0] : 0 };
+  if (E.montre && E.montre.type === 'plan') o.P = planCode(E.montre.id);
   if (E.intermede) o.z = PJ.map(p => { const f = E.faits['inter-' + E.intermede + ':' + p.id]; return f ? f.choix : ''; }).join('.');
   if (F) o.f = [F.monde || '', F.devise || '', F.voc || '', F.install || '', ...(F.wtraits || [])];
   const R = E.registre.map(r => codeM(r)).filter(Boolean); let s = '3' + enB64(JSON.stringify(o));
@@ -1300,7 +1378,7 @@ function decoderMaj3(s) {
   PJ.forEach((p, k) => e.joues[p.id] = o.j[k] === '1'); e.intermede = o.n || null; if (o.k) e.navette = { tenue: o.k[0], chute: o.k[1] };
   if (o.z && o.n) o.z.split('.').forEach((c, k) => { if (c) e.faits['inter-' + o.n + ':' + PJ[k].id] = { choix: c, ops: [], inv: [], ts: 0 }; });
   if (o.f) e.forge = { monde: o.f[0], devise: o.f[1], voc: o.f[2], install: o.f[3], wtraits: o.f.slice(4) };
-  e._registre = o.q; if (o.e) e.montre = { ...lireM(o.e), ts: Date.now() };
+  e._registre = o.q; if (o.e) e.montre = { ...lireM(o.e), ts: Date.now() }; if (o.P && e.montre && e.montre.type === 'plan') e.plans[e.montre.id] = planLire(e.montre.id, o.P);
   return e;
 }
 function decoderMaj(s) {
@@ -1364,7 +1442,7 @@ function rendreAgents() {
   if (o) { const h = tiroirHTML(), T = $('#tiroir'); if (o === 'fiche' && T._html === h && T.firstChild) return; T._html = h; T.innerHTML = h; brancherCarte(); qrs(T); const v = T.querySelector('video'); if (v) { v.muted = true; const j = v.play(); if (j) j.catch(() => {}); } return; }
   const html = (m ? projection(m) : accueilHTML()) + (E.registre.length ? '<button class="b journal" data-j="t:registre">Revoir ce qui a été montré</button>' : '');
   if ($('#scene')._html === html && $('#scene').firstChild) return; // rien de neuf : une vidéo en cours ne repart pas du début
-  $('#scene')._html = html; $('#scene').innerHTML = html; const vid = $('#scene video'); if (vid) { vid.muted = true; const j = vid.play(); if (j) j.catch(() => {}); }
+  const av = planPos(); $('#scene')._html = html; $('#scene').innerHTML = html; planGlisser(av); planDefil(); const vid = $('#scene video'); if (vid) { vid.muted = true; const j = vid.play(); if (j) j.catch(() => {}); }
   qrs($('#scene'));
 }
 const ANIME = () => matchMedia('(min-width:901px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1401,6 +1479,7 @@ function projection(m) {
       return `<div class="proj seul"><div class="carte coins regle-proj"><div class="sur">${esc(N.sur)} · Leçon ${+m.id + 1} sur ${N.lecons.length}</div><h1>${esc(L.titre)}</h1>
        <div class="rang" style="flex-wrap:nowrap;align-items:center;gap:18px">${a.tous ? '' : visage(a.p)}<div><p class="geste"><b>${a.tous ? 'Toute la table' : esc(a.p.nom)}</b> · ${esc(L.geste)}</p><p><i>${esc(L.fiction)}</i></p></div></div>
        <ol class="regle">${R.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${navPiste(false)}</div></div>`; }
+    case 'plan': return PLANS.tableaux[m.id] ? `<div class="proj seul plan-proj"><h1>${esc(PLANS.tableaux[m.id].titre)}</h1>${planSVG(m.id, false)}</div>` : accueilHTML();
     case 'navpiste': return `<div class="proj seul"><div class="carte coins regle-proj"><div class="sur">${esc(NAVD().sur)}</div><h1>${esc(NAVD().titre)} · la descente</h1>${navPiste(false)}</div></div>`;
     case 'maison': return `<div class="proj seul"><div class="carte coins">${maisonJoueurs()}</div></div>`;
     case 'regles': return `<div class="proj seul large"><div class="carte coins"><h1>Les règles en bref</h1>${reglesHTML()}</div></div>`;
@@ -1465,7 +1544,7 @@ document.addEventListener('click', ev => {
 });
 window.addEventListener('hashchange', () => location.reload());
 
-function apresRendu(o) { if (o === 'atlas') brancherCarte(); }
+function apresRendu(o) { planDefil(); if (o === 'atlas') brancherCarte(); }
 const VUES = { cabinet: vCabinet, tableau: vTableau, maison: vMaison, archives: vArchives, registre: vRegistre, maisonnee: vMaisonnee, atlas: vAtlas, visages: vVisages, puissances: vPuissances };
 window.__DUNE = { get E() { return E; }, maj, rendre, etapes, appliquer, fxTexte, encoderMaj, decoderMaj };
 demarrer();

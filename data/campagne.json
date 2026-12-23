@@ -2074,5 +2074,369 @@
     ]
    ]
   }
+ },
+ "plans": {
+  "fonds": {
+   "fonderie": {
+    "src": "img/plans/fonderie.webp",
+    "zones": [
+     [
+      "a",
+      "Grille des ouvriers",
+      165,
+      830
+     ],
+     [
+      "b",
+      "Cour du minerai",
+      210,
+      220
+     ],
+     [
+      "c",
+      "Le grand creuset",
+      590,
+      300
+     ],
+     [
+      "d",
+      "Chez le maître-fondeur",
+      945,
+      145
+     ],
+     [
+      "e",
+      "Halle de coulée",
+      825,
+      535
+     ],
+     [
+      "f",
+      "Les presses",
+      1185,
+      355
+     ],
+     [
+      "g",
+      "Vestiaires",
+      460,
+      775
+     ],
+     [
+      "h",
+      "Quai du métal",
+      1195,
+      780
+     ],
+     [
+      "i",
+      "Bureaux de Vael",
+      1455,
+      180
+     ]
+    ],
+    "liens": [
+     "ab",
+     "ag",
+     "bc",
+     "ge",
+     "ce",
+     "cd",
+     "de",
+     "ef",
+     "eh",
+     "fi",
+     "hf"
+    ]
+   },
+   "desert": {
+    "src": "img/plans/desert.webp",
+    "zones": [
+     [
+      "a",
+      "Crête du vent",
+      250,
+      170
+     ],
+     [
+      "b",
+      "Éperon du guet",
+      760,
+      140
+     ],
+     [
+      "c",
+      "Cirque du levant",
+      1330,
+      190
+     ],
+     [
+      "d",
+      "Dent creuse",
+      1380,
+      560
+     ],
+     [
+      "e",
+      "Roche aux os",
+      860,
+      800
+     ],
+     [
+      "f",
+      "Porte du sud",
+      1370,
+      825
+     ],
+     [
+      "g",
+      "Grande cuvette",
+      430,
+      540
+     ],
+     [
+      "h",
+      "Passe du milieu",
+      960,
+      450
+     ],
+     [
+      "i",
+      "Dune basse",
+      165,
+      845
+     ]
+    ],
+    "liens": [
+     "ab",
+     "bc",
+     "cd",
+     "df",
+     "ag",
+     "gi",
+     "bh",
+     "gh",
+     "hd",
+     "he",
+     "ef",
+     "ge",
+     "ie"
+    ]
+   }
+  },
+  "tableaux": {
+   "manufactures": {
+    "fond": "fonderie",
+    "titre": "Les Manufactures",
+    "aide": "Demandez à chaque joueur où il va, puis placez son pion. Les scènes se jouent là où sont les agents.",
+    "agents": "a",
+    "pions": [
+     [
+      "dren",
+      "Dren",
+      "personne",
+      "d"
+     ],
+     [
+      "contre",
+      "Contremaîtres",
+      "groupe",
+      "e"
+     ],
+     [
+      "ouvriers",
+      "Ouvriers",
+      "groupe",
+      "g"
+     ],
+     [
+      "vael",
+      "Hommes de Vael",
+      "garde",
+      "i"
+     ],
+     [
+      "carnet",
+      "Le carnet",
+      "carnet",
+      "d",
+      1
+     ]
+    ]
+   },
+   "concession": {
+    "fond": "desert",
+    "titre": "La Concession",
+    "aide": "Pour la panne du carryall : un jet, un pas du ver. Au quatrième, il est sur la moissonneuse.",
+    "agents": "b",
+    "pions": [
+     [
+      "engin",
+      "Moissonneuse",
+      "engin",
+      "g"
+     ],
+     [
+      "dett",
+      "Dett",
+      "personne",
+      "g"
+     ],
+     [
+      "carry",
+      "Carryall",
+      "aile",
+      "b"
+     ],
+     [
+      "traces",
+      "Récolte non déclarée",
+      "trace",
+      "f",
+      1
+     ]
+    ],
+    "ver": [
+     40,
+     960,
+     4,
+     "engin"
+    ]
+   },
+   "desert": {
+    "fond": "desert",
+    "titre": "Le Désert profond",
+    "aide": "La roche abrite, le sable expose. Révélez l’épave au matin, une fois la tempête levée.",
+    "agents": "a",
+    "pions": [
+     [
+      "epave",
+      "L’épave",
+      "aile",
+      "f",
+      1
+     ]
+    ],
+    "ver": [
+     40,
+     700,
+     5,
+     "agents"
+    ],
+    "tempete": 1
+   },
+   "veine": {
+    "fond": "desert",
+    "titre": "La Veine du Sud",
+    "aide": "Pour le signe du ver : un jet, un pas. Ne commentez pas, laissez les joueurs compter.",
+    "agents": "h",
+    "pions": [
+     [
+      "engin",
+      "Crawler",
+      "engin",
+      "h"
+     ],
+     [
+      "leto",
+      "Leto",
+      "personne",
+      "e"
+     ],
+     [
+      "gurney",
+      "Gurney",
+      "personne",
+      "e"
+     ],
+     [
+      "carry",
+      "Carryall",
+      "aile",
+      "c"
+     ]
+    ],
+    "ver": [
+     40,
+     620,
+     4,
+     "engin"
+    ]
+   },
+   "seuil": {
+    "fond": "desert",
+    "titre": "Le Seuil",
+    "aide": "La marche va de la Porte du sud à la Crête du vent. Lancez la tempête avant l’arrivée ; révélez les guides, puis la faille.",
+    "agents": "f",
+    "pions": [
+     [
+      "comte",
+      "Le Comte",
+      "personne",
+      "f"
+     ],
+     [
+      "orni",
+      "Ornithoptère",
+      "aile",
+      "e"
+     ],
+     [
+      "guides",
+      "Guides",
+      "groupe",
+      "b",
+      1
+     ],
+     [
+      "faille",
+      "La faille",
+      "faille",
+      "a",
+      1
+     ]
+    ],
+    "ver": [
+     40,
+     900,
+     5,
+     "agents"
+    ],
+    "tempete": 1
+   },
+   "raid": {
+    "fond": "desert",
+    "titre": "Le raid",
+    "aide": "Chaque joueur choisit son poste avant l’aube. Le convoi traverse la Passe du milieu.",
+    "agents": "a",
+    "pions": [
+     [
+      "convoi",
+      "Le convoi",
+      "engin",
+      "h"
+     ],
+     [
+      "gardes",
+      "Gardes",
+      "garde",
+      "h"
+     ],
+     [
+      "bakka",
+      "Guides de Bakka",
+      "groupe",
+      "a"
+     ],
+     [
+      "vunt",
+      "Vunt",
+      "personne",
+      "c",
+      1
+     ]
+    ]
+   }
+  }
  }
 }

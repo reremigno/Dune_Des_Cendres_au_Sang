@@ -423,3 +423,15 @@ body.porte #barre,body.porte main{display:none}
 /* matériel de la boîte */
 .carte-m{display:inline-block;border:1px solid var(--or);border-radius:4px;background:var(--papier2);padding:1px 8px;margin:2px 0;font-weight:600;font-size:.92em}
 .encadre.table p{margin:8px 0}
+
+/* plans interactifs */
+.volet-plan{margin:16px 0}.plan{border:1px solid var(--or);background:#1b1a19;margin:10px 0;overflow-x:auto}.plan svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.plan .lien{stroke:#f4ead4;stroke-width:3;stroke-dasharray:4 12;stroke-linecap:round;opacity:.45}.plan .zone circle{fill:#f4ead4;fill-opacity:.05;stroke:#f4ead4;stroke-width:2;stroke-opacity:.45}
+.plan .zone text,.plan .nomp{font-family:Cinzel,serif;font-weight:600;font-size:23px;text-anchor:middle;fill:#fff6e2;paint-order:stroke;stroke:#14110e;stroke-width:6px;stroke-linejoin:round}.plan .nomp{font-family:Barlow,sans-serif;font-size:21px}
+.plan .pion .omb{fill:#000;opacity:.4}.plan .bord{fill:#2a2521;stroke:#e6d3a8;stroke-width:3}.plan .bord.ag{fill:#5b1220;stroke:#d9b060;stroke-width:4}.plan .sig{fill:none;stroke:#f4ead4;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.plan .ini{font-family:Cinzel,serif;font-weight:700;font-size:32px;text-anchor:middle;fill:#f4ead4}
+.plan.mj .pion{cursor:grab;touch-action:none}.plan.mj .pion:focus-visible .bord,.plan .pion.sel .bord{stroke:#fff;stroke-width:7}.plan .cache{opacity:.5}.plan .cache .bord{stroke-dasharray:7 6}.plan.choisi svg{cursor:crosshair}.plan.choisi .zone circle{fill-opacity:.2;stroke-opacity:1}
+.plan .ver .onde{fill:none;stroke:#3b2413;stroke-width:5;opacity:.55}.plan .ver .onde.b{stroke:#f2d9a6;stroke-width:3;opacity:.8}.plan .gueule{fill:#2a0f0a;stroke:#a5532a;stroke-width:6}.plan .dent{fill:#f3e4c4}
+.plan .tempete{pointer-events:none}.plan .tempete text{font-family:Cinzel,serif;font-weight:700;font-size:92px;text-anchor:middle;fill:#fff1d6;paint-order:stroke;stroke:#3a1f0d;stroke-width:12px}
+.plan-proj h1{text-align:center;margin:0 0 8px}.plan-proj .plan{width:min(100%,calc(80vh*1.6));margin:0 auto}
+@media(max-width:700px){.plan svg{min-width:660px}}
+.proj.seul.plan-proj{display:block;max-width:none;width:100%}.plan-proj .plan{width:min(100%,calc((100vh - 190px)*1.6))}
