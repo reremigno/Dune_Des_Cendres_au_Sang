@@ -1313,9 +1313,14 @@ function rendreAgents() {
   $('#menuJ').innerHTML = `<button class="b" data-j="menu">${o ? '✕ Revenir à l’écran partagé' : '☰ Menu'}</button>`;
   $('#scene').hidden = !!o; $('#tiroir').hidden = !o;
   if (o) { $('#tiroir').innerHTML = tiroirHTML(); brancherCarte(); qrs($('#tiroir')); return; }
-  $('#scene').innerHTML = (m ? projection(m) : accueilHTML()) + (E.registre.length ? '<button class="b journal" data-j="t:registre">Revoir ce qui a été montré</button>' : '');
+  const html = (m ? projection(m) : accueilHTML()) + (E.registre.length ? '<button class="b journal" data-j="t:registre">Revoir ce qui a été montré</button>' : '');
+  if ($('#scene')._html === html && $('#scene').firstChild) return; // rien de neuf : une vidéo en cours ne repart pas du début
+  $('#scene')._html = html; $('#scene').innerHTML = html; const vid = $('#scene video'); if (vid) { vid.muted = true; const j = vid.play(); if (j) j.catch(() => {}); }
   qrs($('#scene'));
 }
+const ANIME = () => matchMedia('(min-width:901px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function grandPj(p) { const img = `<img class="grand" src="${esc(p.imagePied)}" alt="">`; return p.video && ANIME() ? `<div class="anime"><video class="grand" src="${esc(p.video)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.nom)}"></video></div>` : img; }
+document.addEventListener('error', ev => { const v = ev.target; if (v.tagName === 'VIDEO' && v.closest('.anime')) { const p = PJ.find(x => x.video === v.getAttribute('src')); if (p) v.closest('.anime').outerHTML = `<img class="grand" src="${esc(p.imagePied)}" alt="">`; } }, true);
 function accueilHTML() {
   return `<div class="accueil"><img class="loup" src="img/blason/loup.png" alt=""><div class="sur">Des Cendres au Sang · une tragédie en trois actes</div><h1>Acte ${ACTE.num} · ${esc(ACTE.titre)}</h1>${devise() ? `<p class="devise">«${NB}${esc(devise())}${NB}»</p>` : ''}<p class="doux"><i>${esc(ACTE.sous)}</i></p>
    <hr class="filet"><div class="qr" data-qr="${esc(lienAgents())}" data-qrw="170"></div><p class="petit doux grand-ecran">Scannez pour suivre la partie sur votre téléphone.</p><p class="doux petit-ecran">${window.__LOCAL ? 'Votre téléphone est prêt. Scannez le QR de mise à jour quand le MJ le montre&nbsp;: Maison, carte et Registre suivront.' : 'Votre téléphone suit la partie. Ce que le MJ montre apparaîtra ici.'}</p><button class="b" data-monde>Découvrir l’univers de Dune</button></div>`;
@@ -1341,7 +1346,7 @@ function projection(m) {
       if (!T) { const l = E.lieuxPerso.find(x => x.id === m.id) || { nom: 'Lieu' }; return `<div class="proj seul"><div class="carte coins"><h1>${esc(l.nom)}</h1><p style="font-size:20px">${esc(txt('lieuPerso.' + m.id, l.texte || ''))}</p></div></div>`; }
       return `<div class="proj"><img class="grand" src="${esc(imgTab(T.id))}" alt=""><div><div class="sur">${esc(T.public.type)}</div><h1>${esc(T.nom)}</h1><p>${esc(T.public.decor)}</p><p><b>Enjeu&nbsp;:</b> ${esc(T.public.enjeu)}</p><p class="petit doux">${esc(T.public.recompense)}</p></div></div>`;
     }
-    case 'pj': { const p = PJID[m.id]; return `<div class="proj ${p.imagePied ? '' : 'seul'}">${p.imagePied ? `<img class="grand" src="${esc(p.imagePied)}" alt="">` : ''}<div class="carte coins">${p.imagePied ? '' : monogramme(p.nom)}<div class="sur">La Maisonnée</div><h1>${esc(p.nom)}</h1><p class="doux"><i>${esc(p.role)}</i></p><p style="font-size:20px">${esc(p.public)}</p></div></div>`; }
+    case 'pj': { const p = PJID[m.id]; return `<div class="proj ${p.imagePied ? '' : 'seul'}">${p.imagePied ? grandPj(p) : ''}<div class="carte coins">${p.imagePied ? '' : monogramme(p.nom)}<div class="sur">La Maisonnée</div><h1>${esc(p.nom)}</h1><p class="doux"><i>${esc(p.role)}</i></p><p style="font-size:20px">${esc(p.public)}</p></div></div>`; }
     case 'forge': return `<div class="proj seul"><div class="carte coins">${forgeFiche(true)}</div></div>`;
     case 'regle': { const N = NAVD(), L = N.lecons[m.id], a = navAgent(L), R = E.systeme === 'officiel' && L.regleOff ? L.regleOff : L.regle;
       return `<div class="proj seul"><div class="carte coins regle-proj"><div class="sur">${esc(N.sur)} · Leçon ${+m.id + 1} sur ${N.lecons.length}</div><h1>${esc(L.titre)}</h1>
