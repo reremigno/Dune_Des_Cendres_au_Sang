@@ -141,6 +141,22 @@ function toast(t) { const n = $('#toast'); n.textContent = t; n.classList.add('o
 function appliquerTheme() { choisirActe(); document.documentElement.dataset.theme = E.theme === 'sombre' ? 'sombre' : 'clair'; document.body.classList.toggle('expert', E.guidage === 'experimente'); }
 const expert = () => E.guidage === 'experimente';
 const txt = (cle, def) => (E.textes && E.textes[cle] != null) ? E.textes[cle] : def;
+/* Textes modifiés : clés « @racine/chemin » appliquées aux données elles-mêmes, pour que tous les écrans les reprennent. */
+const ORIG = {};
+function lieuTexte(k) {
+  const a = k.slice(1).split('/'), r = a.shift(), c = a.pop();
+  let o = r === 'nav' ? ACTES.I.navette : r === 'tab' ? TAB[a.shift()] : r === 'pj' ? PJID[a.shift()] : r === 'pnj' ? ((x, id) => x === 'C' ? CAMP.pnj[id] : ((ACTES[x] || {}).pnj || {})[id])(a.shift(), a.shift()) : null;
+  for (const x of a) o = o && o[x];
+  return o && typeof o[c] === 'string' ? [o, c] : null;
+}
+function appliquerTextes() {
+  if (etatLocalVue.grand) setTimeout(() => { const g = document.querySelector('.grand'); if (etatLocalVue.grand && !(g && g.offsetWidth)) grandir(null); }, 60);
+  const T = E.textes || {};
+  Object.keys(ORIG).forEach(k => { if (T[k] == null) { const l = lieuTexte(k); if (l) l[0][l[1]] = ORIG[k]; delete ORIG[k]; } });
+  Object.keys(T).forEach(k => { if (k[0] !== '@') return; const l = lieuTexte(k); if (!l) return; if (!(k in ORIG)) ORIG[k] = l[0][l[1]]; l[0][l[1]] = T[k]; });
+}
+const e2 = (cle, v) => `<span data-ed="@${esc(cle)}">${esc(v)}</span>`;
+const pnjCle = id => 'pnj/' + (ACTE.pnj && ACTE.pnj[id] ? ACTE.num : 'C') + '/' + id + '/';
 function ed(cle, def, tag = 'p', cls = '') { return `<${tag} class="${cls}" data-ed="${esc(cle)}">${esc(fr(txt(cle, def)))}</${tag}>`; }
 const imgTab = id => (E.images && E.images[id]) || (TAB[id] ? TAB[id].image : '');
 const nomPJ = id => PJID[id] ? PJID[id].nom.split(' ')[0] : id;
@@ -303,6 +319,7 @@ document.addEventListener('click', ev => { const b = ev.target.closest('[data-po
   if (!b.dataset.sur) { b.dataset.sur = '1'; b.textContent = 'Confirmer : je suis le meneur'; return; }
   ROLE = 'mj'; try { localStorage.setItem('dune-role', 'mj'); } catch (e) {} rendre(); });
 function rendre() {
+  appliquerTextes();
   if (AGENTS) { rendreAgents(); return; }
   if (porte()) return;
   { const d = $('#fen'); if (d && d.open && d.dataset.vue === 'inter') d.querySelector('.corps').innerHTML = interHTML(etatLocalVue.inter); if (d && d.open && d.dataset.vue === 'forge' && !d.contains(document.activeElement && document.activeElement.matches('input') ? document.activeElement : null)) { d.querySelector('.corps').innerHTML = forgeHTML(); qrs(d); } }
@@ -317,8 +334,11 @@ function rendre() {
   const el = $('#v-' + etatLocalVue.onglet);
   const actif = document.activeElement;
   if (actif && actif.isContentEditable && el.contains(actif)) return; // ne jamais reconstruire un texte en cours d'édition
-  el.innerHTML = f();
-  if (etatLocalVue.edition) el.querySelectorAll('[data-ed]').forEach(n => n.contentEditable = 'true');
+  const cleVue = etatLocalVue.onglet + ':' + JSON.stringify(E.pilote || 0);
+  const ouverts = new Set([...el.querySelectorAll('details[open] > summary')].map(n => n.textContent.slice(0, 40))), memeVue = etatLocalVue.vueRendue === cleVue;
+  el.innerHTML = f(); etatLocalVue.vueRendue = cleVue;
+  if (memeVue && ouverts.size) el.querySelectorAll('details > summary').forEach(n => { if (ouverts.has(n.textContent.slice(0, 40))) n.parentNode.open = true; });
+  crayons(el);
   qrs(el); apresRendu(etatLocalVue.onglet);
 }
 document.addEventListener('click', ev => {
@@ -329,12 +349,29 @@ document.addEventListener('click', ev => {
   const f = ev.target.closest('[data-fermer]'); if (f) { f.closest('dialog').close(); return; }
   const a = ev.target.closest('[data-act]'); if (a && !a.dataset.pret) { ACTIONS[a.dataset.act]?.(a.dataset, a, ev); }
 });
-document.addEventListener('focusout', ev => {
-  const n = ev.target.closest && ev.target.closest('[data-ed]');
+const CRAYON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></svg>';
+function crayons(el) {
+  if (AGENTS || !expert()) return;
+  el.querySelectorAll('[data-ed]').forEach(n => { const m = E.textes && E.textes[n.dataset.ed] != null, b = document.createElement('button'); b.className = 'crayon' + (m ? ' modifie' : ''); b.dataset.crayon = ''; b.title = m ? 'Texte modifié · le reprendre' : 'Modifier ce texte'; b.setAttribute('aria-label', b.title); b.innerHTML = CRAYON; n.append(' ', b); });
+}
+function editer(n) {
+  const b = n.querySelector('[data-crayon]'); if (b) b.remove();
+  n.textContent = n.textContent.trim(); n._av = n.textContent; n.contentEditable = 'true'; n.classList.add('en-edition');
+  const o = document.createElement('div'); o.className = 'outils-ed'; o.innerHTML = `<button class="b petit plein" data-edf="ok">Enregistrer</button><button class="b petit" data-edf="non">Annuler</button>${E.textes && E.textes[n.dataset.ed] != null ? '<button class="b petit" data-edf="orig">Rétablir le texte d’origine</button>' : ''}`;
+  n.after(o); n._outils = o; n.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(n); r.collapse(false); const g = getSelection(); g.removeAllRanges(); g.addRange(r);
+}
+function finirEdition(n, mode) {
   if (!n || !n.isContentEditable) return;
-  const v = n.innerText.replace(/\s+/g, ' ').trim();
-  maj(E => { E.textes[n.dataset.ed] = v; });
-});
+  const v = n.innerText.replace(/[ \t\r\n]+/g, ' ').trim(), k = n.dataset.ed; n.contentEditable = 'false'; if (n._outils) n._outils.remove();
+  if (mode === 'orig') { maj(E => { delete E.textes[k]; }); toast('Texte d’origine rétabli.'); }
+  else if (mode === 'non' || v === n._av || !v) rendre();
+  else { maj(E => { E.textes = E.textes || {}; E.textes[k] = fr(v); }); toast('Texte enregistré.'); }
+}
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-crayon]'); if (b) { ev.preventDefault(); ev.stopPropagation(); editer(b.closest('[data-ed]')); } }, true);
+document.addEventListener('pointerdown', ev => { const b = ev.target.closest && ev.target.closest('[data-edf]'); if (b) { ev.preventDefault(); finirEdition(b.closest('.outils-ed').previousElementSibling, b.dataset.edf); } });
+document.addEventListener('focusout', ev => { const n = ev.target.closest && ev.target.closest('[data-ed]'); if (n && n.isContentEditable) finirEdition(n, 'ok'); });
+document.addEventListener('keydown', ev => { const n = ev.target.isContentEditable && ev.target.closest('[data-ed]'); if (!n) return; if (ev.key === 'Escape') { ev.preventDefault(); finirEdition(n, 'non'); } if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); finirEdition(n, 'ok'); } });
+document.addEventListener('paste', ev => { if (!ev.target.closest || !ev.target.closest('.en-edition')) return; ev.preventDefault(); document.execCommand('insertText', false, ev.clipboardData.getData('text/plain')); });
 function ouvrirFen(titre, html, apres) { const d = $('#fen'); d.dataset.vue = ''; d.querySelector('h3').textContent = titre; d.querySelector('.corps').innerHTML = html; if (!d.open) d.showModal(); qrs(d); apres && apres(d); }
 
 /* ======================================================================== CABINET */
@@ -353,7 +390,7 @@ function vCabinet() {
     ${E.boite ? `<details><summary><b>Préparer le matériel</b></summary><p class="petit"><b>À remettre au début.</b> ${PJ.filter(p => MAT.agents[p.id]).map(p => esc(p.nom.split(' ')[0]) + '&nbsp;: ' + MAT.agents[p.id].map(c => esc(MAT.cartes[c][0])).join(', ')).join(' · ')}.</p>
      ${['I', 'II', 'III'].filter(a => ACTES[a]).map(a => { const L = [...(a === 'I' ? [['navette', 'La Hayate']] : []), ...ACTES[a].tableaux.map(t => [t.id, t.nom])].filter(([i]) => MAT.gestes[i]); return `<p class="petit"><b>Acte ${a}.</b> ${L.map(([i, n]) => esc(n) + '&nbsp;: ' + [...new Set(MAT.gestes[i].flatMap(g => g[0]))].map(c => esc(MAT.cartes[c][0])).join(', ')).join(' · ')}.</p>`; }).join('')}</details>` : ''}</div>
    <div class="carte coins"><div class="sur">Guidage</div>${seg('guidage', E.guidage, [['debutant', 'Débutant'], ['experimente', 'Expérimenté']])}
-    <p class="petit doux">${expert() ? 'Expérimenté : liste complète des Tableaux, micro-gestion, édition des textes, des lieux et des images.' : 'Débutant : le pilote fait tout, étape par étape. Les boutons de modification sont cachés.'}</p></div>
+    <p class="petit doux">${expert() ? 'Expérimenté : liste complète des Tableaux, micro-gestion, lieux et images à modifier. Un crayon suit chaque texte modifiable.' : 'Débutant : le pilote fait tout, étape par étape. Les boutons de modification sont cachés.'}</p></div>
    <div class="carte coins"><div class="sur">Thème</div>${seg('theme', E.theme, [['clair', 'Clair'], ['sombre', 'Sombre']])}
     <p class="petit doux">Le thème clair reprend la mise en page des livres. Le sombre est plus immersif. L’écran des Agents suit le même thème.</p></div>
    <div class="carte coins"><div class="sur">Textes à lire</div>${seg('textesLus', E.integral ? 'integral' : 'court', [['court', 'Resserrés'], ['integral', 'Intégraux']])}
@@ -439,7 +476,7 @@ function planPion(q, mj, sel) {
 }
 function planSVG(id, mj) {
   const T = PLANS.tableaux[id], F = planF(id), P = planEt(id), tous = planXY(id, planPions(id).filter(q => mj || !q.cache)), v = planVer(id, tous), sel = mj ? etatLocalVue.pion : null, nuit = T.tempete && P.t;
-  return `<div class="plan${mj ? ' mj' : ''}${sel ? ' choisi' : ''}"><svg viewBox="0 0 1600 1000" data-plan="${id}" role="img" aria-label="Plan : ${esc(T.titre)}"><defs><clipPath id="planRond"><circle r="31"/></clipPath></defs>
+  return `<div class="plan${mj ? ' mj' : ''}${sel ? ' choisi' : ''}${etatLocalVue.grand === 'plan' ? ' grand' : ''}"><div class="zoomctl">${btnGrand('plan')}</div><svg viewBox="0 0 1600 1000" data-plan="${id}" role="img" aria-label="Plan : ${esc(T.titre)}"><defs><clipPath id="planRond"><circle r="31"/></clipPath></defs>
    <image href="${F.src}" width="1600" height="1000"/>
    ${F.liens.map(l => { const a = planZ(id, l[0]), b = planZ(id, l[1]); return `<path class="lien" d="M${a[2]} ${a[3]}L${b[2]} ${b[3]}"/>`; }).join('')}
    ${F.zones.map(([z, n, x, y]) => `<g class="zone" data-zone="${z}"><circle cx="${x}" cy="${y}" r="118"/><text x="${clamp(x, 130, 1470)}" y="${tous.filter(q => q.lieu === z).length > 4 ? y + 8 : Math.min(y + 146, 980)}">${esc(n)}</text></g>`).join('')}
@@ -663,7 +700,7 @@ function etapeNavette(e) {
   if (e.id === 'ouv') {
     const lignes = N.lecons.map((L, k) => { const a = navAgent(L); return `<tr><td>${k + 1}. ${esc(L.titre)}</td><td>${esc(L.geste)}</td><td>${a.tous ? 'Toute la table' : a.id ? esc(a.p.nom) : '<span class="doux">aucun agent joué</span>'}</td></tr>`; }).join('');
     return consigne(['Vérifiez dans Maisonnée qui joue&nbsp;: la console confie chaque leçon au bon agent.', 'L’image du spatioport est projetée. Lancez l’ambiance.', 'Passez à l’embarquement&nbsp;: le texte est projeté.'])
-      + `<div class="pilote"><img class="illus" src="${esc(N.images[0])}" alt=""><div>${N.ouverture.map(x => `<p>${esc(x)}</p>`).join('')}
+      + `<div class="pilote"><img class="illus" src="${esc(N.images[0])}" alt=""><div>${N.ouverture.map((x, kx) => `<p>${e2('nav/ouverture/' + kx, x)}</p>`).join('')}
        <p><b>Ambiance&nbsp;:</b> « ${esc(N.ambiance)} » <span class="doux">(Tabletop Audio)</span> <button class="b petit" data-act="ambiance" data-v="${esc(N.ambiance)}">Noter cette ambiance</button></p></div></div>
        ${surTable('navette')}<h3>Qui fait quoi</h3><table class="tab"><tr><th>Leçon</th><th>Geste</th><th>Agent</th></tr>${lignes}</table>
        <div class="rang"><span class="petit doux">Compteurs de la scène</span><button class="b petit ko" data-act="navZero" data-arme="Remettre la scène à zéro ?">Remettre à zéro</button></div>`;
@@ -683,8 +720,8 @@ function etapeNavette(e) {
     return consigne([esc(L.mj), 'La règle est projetée&nbsp;: lisez-la avec le joueur, puis faites lancer.', L.piste ? 'Reportez les succès sur le compteur&nbsp;; avancez La chute à chaque tour.' : 'Cliquez l’issue&nbsp;: la console l’applique une seule fois.'])
       + `<div class="pilote"><div>
         <div class="rang" style="align-items:center;flex-wrap:nowrap">${a.tous ? '' : visage(a.p)}<div><div class="sur">Leçon ${k + 1} sur ${N.lecons.length} · ${esc(L.titre)}</div><h3 style="margin:2px 0">${esc(L.geste)}</h3><p class="petit">${a.tous ? 'Toute la table&nbsp;: un agent différent aide à chaque tour' : esc(a.p.nom)}</p></div></div>
-        <p><i>${esc(L.fiction)}</i></p>
-        <div class="encadre meca"><b>Le jet</b><p>${esc(L.jet)}</p>
+        <p><i>${e2(`nav/lecons/${k}/fiction`, L.fiction)}</i></p>
+        <div class="encadre meca"><b>Le jet</b><p>${e2(`nav/lecons/${k}/jet`, L.jet)}</p>
          ${a.tous ? `<table class="tab petit">${joues().map(q => `<tr><td>${esc(q.nom.split(' ')[0])}</td><td class="n">${COMPN[L.comp]} ${q.competences[L.comp][0]} + ${PRINN[L.princ[0]]} ${q.principes[L.princ[0]][0]} = <b>${q.competences[L.comp][0] + q.principes[L.princ[0]][0]}</b></td></tr>`).join('')}</table>` : navSeuils(a, L, prs)}
          ${L.diff != null ? `<p class="petit">Difficulté&nbsp;: <b>${L.diff}</b>${L.trait ? ` (${L.diff - 1} avec le Trait ${esc(L.trait)})` : ''}</p>` : ''}</div>
         <div class="encadre"><b>La règle projetée${off && L.regleOff ? ' · Agents de Dune' : ''}</b><ol>${R.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
@@ -698,19 +735,19 @@ function etapeNavette(e) {
     const s = E.navette || {}, t = s.tenue || 0, c = s.chute || 0, P = N.pose;
     const verdict = t >= N.piste.tenue.seg ? 'La navette est tenue&nbsp;: elle se pose sur l’éperon.' : c >= N.piste.chute.seg ? 'La chute est pleine&nbsp;: la Hayate s’écrase dans les éboulis.' : 'Ni l’un ni l’autre n’est plein&nbsp;: faites encore lancer le pilote, La chute avance à chaque tour.';
     return consigne(['Le compteur et l’horloge sont projetés&nbsp;: la table voit la course.', 'Faites lancer le pilote jusqu’à ce que l’un des deux soit plein.', 'Notez l’issue&nbsp;: la console l’applique une seule fois.'])
-      + `<div class="deux"><div class="carte coins">${navPiste(true)}<p style="margin-top:12px"><b>${verdict}</b></p></div><div><p>${esc(P.texte)}</p>
+      + `<div class="deux"><div class="carte coins">${navPiste(true)}<p style="margin-top:12px"><b>${verdict}</b></p></div><div><p>${e2('nav/pose/texte', P.texte)}</p>
        ${Object.keys(P.lib).map(c => `<p class="fx"><b>${esc(P.lib[c])}&nbsp;:</b> ${esc(P.fx[c])}</p>`).join('')}${boiteResultat('navette:pose', P.ops, P.lib)}</div></div>`;
   }
   if (e.id === 'choix') {
     const C = N.choix, lib = Object.fromEntries(C.opts.map(o => [o.id, o.nom]));
     return consigne(['Ce n’est pas un jet&nbsp;: c’est la première décision de la Maison.', 'Laissez la table débattre, puis notez ce qu’elle décide.', 'Annuler demande deux clics.'])
-      + `<p><i>${esc(C.intro)}</i></p><div class="spoiler"><b>Pour le MJ</b>${esc(C.conseil)}</div>
+      + `<p><i>${e2('nav/choix/intro', C.intro)}</i></p><div class="spoiler"><b>Pour le MJ</b>${e2('nav/choix/conseil', C.conseil)}</div>
        <div class="grille">${C.opts.map(o => `<div class="carte"><h4>${esc(o.nom)}</h4><p class="petit">${esc(o.texte)}</p><p class="fx">${esc(fxTexte(C.ops[o.id]))}</p></div>`).join('')}</div>${boiteResultat('navette:choix', C.ops, lib)}
        <details class="spoiler"><summary>Ce que les agents peuvent apprendre</summary>${N.indices.map(x => `<p>${esc(x)}</p>`).join('')}</details>
        <details class="spoiler"><summary>Ce qui s’est vraiment passé · MJ seul</summary><p>${esc(N.verite)}</p></details>`;
   }
   return consigne(['Rendez la main à la table&nbsp;: les règles sont posées.', 'Ouvrez le premier Conseil au Donjon, ou laissez les joueurs choisir leur cible sur l’Atlas.', 'Le pilote vous suit de Tableau en Tableau.'])
-    + `<div class="encadre"><b>La Maison est rentrée</b>${esc(N.liberte)}${E.maison.separes ? ' Les héritiers voyagent désormais séparément.' : ''}</div>${equipesHTML()}
+    + `<div class="encadre"><b>La Maison est rentrée</b>${e2('nav/liberte', N.liberte)}${E.maison.separes ? ' Les héritiers voyagent désormais séparément.' : ''}</div>${equipesHTML()}
      <div class="rang"><button class="b plein" data-act="enchainer" data-cle="navette" data-v="donjon">Scène jouée, ouvrir le Tableau I</button><button class="b ok" data-act="finTableau" data-cle="navette">Scène jouée, choisir un Tableau</button></div>`;
 }
 
@@ -855,12 +892,12 @@ function etapeTableau(t, e) {
   if (e.id === 'choix') {
     const v = (E.choix || {})[t.id];
     return consigne(['Ce n’est pas un combat&nbsp;: c’est un choix. Laissez la table trancher.', 'Notez la voie retenue&nbsp;: elle écrit la suite de la campagne.', 'Annuler le choix demande deux clics.'])
-      + `${t.choixIntro ? `<p><i>${esc(t.choixIntro)}</i></p>` : ''}<div class="grille">${t.choixOpts.map(o => `<div class="carte ${v === o.id ? 'coins' : ''}"><h4>${esc(o.nom)}</h4><p class="petit">${esc(o.texte)}</p><p class="fx">${esc(fxTexte(o.ops))}</p>${v === o.id ? '<span class="etiq vin">voie choisie</span>' : v ? '' : `<button class="b" data-act="choisir" data-id="${t.id}" data-v="${o.id}">Noter ce choix</button>`}</div>`).join('')}</div>
+      + `${t.choixIntro ? `<p><i>${esc(t.choixIntro)}</i></p>` : ''}<div class="grille">${t.choixOpts.map((o, ko) => `<div class="carte ${v === o.id ? 'coins' : ''}"><h4>${esc(o.nom)}</h4><p class="petit">${e2(`tab/${t.id}/choixOpts/${ko}/texte`, o.texte)}</p><p class="fx">${esc(fxTexte(o.ops))}</p>${v === o.id ? '<span class="etiq vin">voie choisie</span>' : v ? '' : `<button class="b" data-act="choisir" data-id="${t.id}" data-v="${o.id}">Noter ce choix</button>`}</div>`).join('')}</div>
       ${v ? `<div class="rang"><button class="b ko petit" data-act="annulerChoix" data-id="${t.id}" data-arme="Annuler ce choix ?">Annuler le choix</button></div>` : ''}`;
   }
   if (e.id === 'compli') return consigne(['Gardez ces complications sous la main&nbsp;: un 20, la hâte ou la brutalité les déclenchent.', 'Les couches de secret sont pour vous seul&nbsp;: ne précipitez pas la Couche 2.', 'Passez à la Récolte quand le Tableau est joué.'])
     + t.complications.map((c, k) => `<div class="encadre"><b>⚡ ${esc(c.titre)}</b>${ed(`tableaux.${t.id}.compli.${k}`, c.texte)}</div>`).join('')
-    + `<div class="spoiler"><b>Secrets en couches · réservé au MJ</b>${t.couches.map((c, k) => `<p><b>Couche ${k}&nbsp;:</b> ${esc(txt(`tableaux.${t.id}.couches.${k}`, c))}</p>`).join('')}</div>
+    + `<div class="spoiler"><b>Secrets en couches · réservé au MJ</b>${t.couches.map((c, k) => `<p><b>Couche ${k}&nbsp;:</b> ${e2(`tab/${t.id}/couches/${k}`, c)}</p>`).join('')}</div>
     ${t.choix ? `<div class="spoiler"><b>Choix de la table</b><p>${esc(t.choix)}</p></div>` : ''}`;
   if (e.id === 'recolte') {
     const faits = Object.entries(E.faits).filter(([k]) => k.startsWith(t.id + ':'));
@@ -874,7 +911,7 @@ function etapeTableau(t, e) {
 }
 function jetBox(t, i) {
   const j = t.jets[i], pnjs = pnjDuJet(t, j), duel = /[Dd]uel/.test(j.titre + j.texte);
-  return `<div class="encadre meca"><b>Jet suggéré</b><p><b>${esc(j.titre)}</b>&nbsp;: ${esc(j.texte)}</p>
+  return `<div class="encadre meca"><b>Jet suggéré</b><p><b>${esc(j.titre)}</b>&nbsp;: ${e2(`tab/${t.id}/jets/${i}/texte`, j.texte)}</p>
    ${pnjs.map(id => { const r = E.rel.pnj[id] || 0; return r ? `<p class="petit">Relation avec ${esc(PNJ[id].nom)}&nbsp;: <b>${signe(r)}</b> au seuil.</p>` : ''; }).join('')}
    <p class="petit">${noteSysteme(duel)}</p></div>${boiteResultat(`${t.id}:jet${i}`, { r: j.r || [], e: j.e || [] }, { r: 'Réussite', e: 'Échec' })}`;
 }
@@ -885,12 +922,12 @@ function miniPnj(id) {
    <div class="rang">${jauge('pnj', id, r)}${oeil({ type: 'pnj', id })}</div></details>`;
 }
 function ficheTableau(t) {
-  return `<p class="sur">${esc(t.type)}</p><p>${esc(t.public.decor)}</p>
-  <div class="encadre"><b>Branches</b>${esc(t.branche)}</div>
+  return `<p class="sur">${esc(t.type)}</p><p>${e2(`tab/${t.id}/public/decor`, t.public.decor)}</p>
+  <div class="encadre"><b>Branches</b>${e2(`tab/${t.id}/branche`, t.branche)}</div>
   ${t.noteMJ ? `<p class="petit doux">${esc(t.noteMJ)}</p>` : ''}
   <h4>Issues prévues par l’Atlas</h4>${t.issuesAtlas.map(([k, n, d]) => `<p class="fx"><b>${esc(n)}&nbsp;:</b> ${esc(d)}</p>`).join('')}
   ${t.suite ? `<div class="spoiler"><b>Pour la suite</b>${esc(t.suite)}</div>` : ''}
-  <div class="rang"><button class="b" data-act="edition">${etatLocalVue.edition ? 'Terminer l’édition des textes' : 'Modifier les textes'}</button>${oeil({ type: 'lieu', id: t.id })}<span class="petit doux">montrer la fiche publique du lieu</span></div>`;
+  <div class="rang">${oeil({ type: 'lieu', id: t.id })}<span class="petit doux">montrer la fiche publique du lieu</span></div>`;
 }
 
 /* ======================================================================== LA MAISON */
@@ -1001,7 +1038,7 @@ function vMaisonnee() {
   <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">${PJ.map(p => {
     const mort = E.morts[p.id];
     return `<div class="carte coins"><div class="rang" style="align-items:flex-start;flex-wrap:nowrap">${p.video ? `<button class="vivant" data-vivant aria-label="Animer le portrait ${esc(deNom(p.nom))}"><video src="${esc(p.video)}" poster="${esc(p.affiche || p.imagePied)}" muted loop playsinline preload="none" tabindex="-1"></video><span class="invite" aria-hidden="true"><i class="souris">Survolez pour animer</i><i class="doigt">Touchez pour animer</i><i class="stop">Touchez pour arrêter</i></span></button>` : p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}
-     <div style="flex:1;min-width:0"><h3 style="margin:0">${esc(p.nom)}</h3><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.public)}</p>
+     <div style="flex:1;min-width:0"><h3 style="margin:0">${esc(p.nom)}</h3><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${e2('pj/' + p.id + '/public', p.public)}</p>
      <div class="rang">${seg('joue:' + p.id, E.joues[p.id] ? 'oui' : 'non', [['oui', 'Joué'], ['non', 'Non joué']])}${oeil({ type: 'pj', id: p.id })}</div>${mort ? '<span class="etiq ko">mort</span>' : ''}</div></div>
      <details><summary><b>Fiche</b> <span class="petit doux">${esc(p.traits)} · Ambition&nbsp;: ${esc(p.ambition)}</span></summary>${ficheHTML(p)}</details>
      ${E.boite && MAT.agents[p.id] ? `<p class="petit" style="margin:8px 0"><b>Sur la table&nbsp;:</b> ${MAT.agents[p.id].map(c => carteM(c)).join(' ')}</p>` : ''}
@@ -1015,15 +1052,25 @@ function vMaisonnee() {
 /* ======================================================================== ATLAS */
 function posLieu(id, l) { const p = E.pos[id]; return p ? p : { x: l.x, y: l.y }; }
 function lieuxTous() { return [...ACTE.tableaux.map(t => ({ id: t.id, nom: t.nom, x: t.x, y: t.y, perso: false })), ...E.lieuxPerso.filter(l => (l.acte || 'I') === ACTE.num).map(l => ({ ...l, perso: true }))]; }
+const btnGrand = q => { const on = etatLocalVue.grand === q; return `<button data-grand="${q}" title="${on ? 'Quitter le plein écran' : 'Plein écran'}" aria-label="${on ? 'Quitter le plein écran' : 'Plein écran'}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="${on ? 'M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6' : 'M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6'}"/></svg></button>`; };
+function grandir(q) {
+  etatLocalVue.grand = q; if (q === 'carte' || !q) etatLocalVue.zoom = {};
+  document.body.classList.toggle('plein-ecran', !!q);
+  try { if (q && !document.fullscreenElement && document.documentElement.requestFullscreen) { const r = document.documentElement.requestFullscreen(); if (r) r.catch(() => {}); } else if (!q && document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  if (AGENTS) $('#scene')._html = null; rendre();
+}
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-grand]'); if (b) grandir(etatLocalVue.grand === b.dataset.grand ? null : b.dataset.grand); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && etatLocalVue.grand) grandir(null); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && etatLocalVue.grand) grandir(null); });
 function carteHTML(joueurs) {
   const Z = zoomEtat();
-  return `<div class="carto ${Z.z > 1 ? 'zoome' : ''}" id="carto"><div class="zoom" style="transform:translate(${Z.x}px,${Z.y}px) scale(${Z.z});--z:${Z.z}"><div class="scene"><img src="${esc(ACTE.carte.image)}" alt="${esc(ACTE.carte.nom)}" draggable="false"></div><div class="marques">
+  return `<div class="carto ${Z.z > 1 ? 'zoome' : ''} ${etatLocalVue.grand === 'carte' ? 'grand' : ''}" id="carto"><div class="zoom" style="transform:translate(${Z.x}px,${Z.y}px) scale(${Z.z});--z:${Z.z}"><div class="scene"><img src="${esc(ACTE.carte.image)}" alt="${esc(ACTE.carte.nom)}" draggable="false"></div><div class="marques">
    ${lieuxTous().filter(l => !joueurs || (l.perso ? l.rev : E.lieux[l.id].rev)).map(l => {
      const st = l.perso ? { etat: l.etat || 'neutre', rev: l.rev } : E.lieux[l.id], p = posLieu(l.id, l);
      const coul = ETATS[st.rev || l.perso ? st.etat : 'cache'] || ETATS.neutre;
      return `<button class="mk ${(joueurs ? etatLocalVue.selJ : etatLocalVue.sel) === l.id ? 'sel' : ''} ${!st.rev ? 'cachee' : ''}" data-lieu="${l.id}" data-x="${p.x}" data-y="${p.y}" style="left:${p.x}%;top:${p.y}%;--c:${coul[1]}"><i style="background:${coul[1]}"></i><span>${esc(l.nom)}</span></button>`;
    }).join('')}</div></div><div class="balayage"></div>
-   <div class="zoomctl"><button data-zoom="1" title="Zoomer" aria-label="Zoomer">+</button><button data-zoom="-1" title="Dézoomer" aria-label="Dézoomer">−</button><button data-zoom="0" title="Vue d’ensemble" aria-label="Vue d’ensemble">⤢</button></div></div>
+   <div class="zoomctl"><button data-zoom="1" title="Zoomer" aria-label="Zoomer">+</button><button data-zoom="-1" title="Dézoomer" aria-label="Dézoomer">−</button><button data-zoom="0" class="un" title="Vue d’ensemble" aria-label="Vue d’ensemble">1:1</button>${btnGrand('carte')}</div></div>
    <div class="leg">${Object.entries(ETATS).filter(([k]) => !joueurs || k !== 'cache').map(([k, v]) => `<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join('')}</div>`;
 }
 function nomCarte() { return ACTE.num === 'I' && mondeNatal() ? `${mondeNatal()}, le monde natal` : ACTE.carte.nom; }
@@ -1036,14 +1083,14 @@ function vAtlas() {
      <div class="rang">${oeil({ type: 'lieu', id })}<span class="petit doux">montrer la fiche publique</span></div>
      <div class="rang"><span class="sur" style="margin:0">État</span>${seg('etatLieu:' + id, st.etat, Object.entries(ETATS).filter(([k]) => k !== 'cache').map(([k, v]) => [k, v[0]]))}</div>
      <div class="rang"><button class="b petit" data-act="${st.rev ? 'cacher' : 'reveler'}" data-id="${id}">${st.rev ? 'Cacher aux joueurs' : 'Révéler aux joueurs'}</button><button class="b petit" data-act="pilote" data-cle="${id}">Ouvrir dans le pilote</button></div>
-     <p>${esc(t.public.decor)}</p><p class="petit"><b>Enjeu pour les joueurs&nbsp;:</b> ${esc(t.public.enjeu)}</p>
+     <p>${e2(`tab/${t.id}/public/decor`, t.public.decor)}</p><p class="petit"><b>Enjeu pour les joueurs&nbsp;:</b> ${e2(`tab/${t.id}/public/enjeu`, t.public.enjeu)}</p>
      <div class="spoiler"><b>Couches de secret</b>${t.couches.map((c, k) => `<p class="petit"><b>${k}&nbsp;:</b> ${esc(c)}</p>`).join('')}</div>`;
   } else if (lp) {
     panneau = `<h3>${esc(lp.nom)}</h3><div class="rang">${oeil({ type: 'lieu', id })}</div>
      <div class="rang"><span class="sur" style="margin:0">État</span>${seg('etatPerso:' + id, lp.etat || 'neutre', Object.entries(ETATS).filter(([k]) => k !== 'cache').map(([k, v]) => [k, v[0]]))}</div>
      <div class="rang"><button class="b petit" data-act="revPerso" data-id="${id}">${lp.rev ? 'Cacher aux joueurs' : 'Révéler aux joueurs'}</button></div>
      <p data-ed="lieuPerso.${id}">${esc(txt('lieuPerso.' + id, lp.texte || 'Description à écrire.'))}</p>
-     <div class="rang exp"><button class="b petit" data-act="edition">${etatLocalVue.edition ? 'Terminer l’édition' : 'Modifier le texte'}</button><button class="b petit ko" data-act="supprLieu" data-id="${id}" data-arme="Supprimer ce lieu ?">Supprimer le lieu</button></div>`;
+     <div class="rang exp"><button class="b petit ko" data-act="supprLieu" data-id="${id}" data-arme="Supprimer ce lieu ?">Supprimer le lieu</button></div>`;
   }
   return `<div class="titre-onglet"><h2>Atlas · ${esc(nomCarte())}</h2><p>Les ${ACTE.tableaux.length} Tableaux de l’acte. ${expert() ? 'En Expérimenté, faites glisser un lieu pour le déplacer.' : 'Passez en Expérimenté (Cabinet) pour déplacer les lieux.'}</p></div>
   <div class="deux"><div>${carteHTML(false)}<div class="rang exp"><input id="nomLieu" placeholder="Nom d’un nouveau lieu" style="flex:1;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b" data-act="ajoutLieu">Ajouter un lieu</button><button class="b" data-act="posDefaut" data-arme="Replacer tous les lieux ?">Replacer les lieux d’origine</button></div></div>
@@ -1115,16 +1162,17 @@ function vVisages() {
   const groupes = [['Maisonnée', mai], ...ACTE.tableaux.map(t => [`Tableau ${t.num} · ${t.nom}`, t.pnj.filter(id => !mai.includes(id))])].filter(g => g[1].length);
   return `<div class="titre-onglet"><h2>Visages</h2><p>Les personnages de l’acte. La jauge de relation, de −2 à +2, s’ajoute au seuil des jets d’interaction avec eux (ou s’en retranche).</p></div>
   <h3 style="margin-top:20px">Agents</h3><div class="grille">${PJ.map(p => `<div class="carte coins pnj"><div class="rang" style="flex-wrap:nowrap;align-items:flex-start">${visage(p)}<div style="flex:1"><h3>${esc(p.nom)}</h3><div class="role">${esc(p.role)}</div>
-   <div class="rang">${oeil({ type: 'pj', id: p.id })}<span class="etiq ${E.joues[p.id] ? 'ok' : ''}">${E.joues[p.id] ? 'joué' : 'tenu par le MJ'}</span></div></div></div><p class="petit">${esc(p.public)}</p></div>`).join('')}</div>
+   <div class="rang">${oeil({ type: 'pj', id: p.id })}<span class="etiq ${E.joues[p.id] ? 'ok' : ''}">${E.joues[p.id] ? 'joué' : 'tenu par le MJ'}</span></div></div></div><p class="petit">${e2('pj/' + p.id + '/public', p.public)}</p></div>`).join('')}</div>
   ${groupes.map(([g, ids]) => `<h3 style="margin-top:20px">${esc(g)}</h3><div class="grille">${ids.map(id => cartePnj(PNJ[id])).join('')}</div>`).join('')}`;
 }
 function cartePnj(p) {
   const r = E.rel.pnj[p.id] || 0;
-  return `<div class="carte coins pnj"><div class="rang" style="flex-wrap:nowrap;align-items:flex-start">${visage(p)}<div style="flex:1"><h3>${esc(p.nom)}</h3><div class="role">${esc(p.role)}</div>
+  return `<div class="carte coins pnj"><div class="rang" style="flex-wrap:nowrap;align-items:flex-start">${visage(p)}<div style="flex:1"><h3>${esc(p.nom)}</h3><div class="role">${e2(pnjCle(p.id) + 'role', p.role)}</div>
    <div class="rang">${jauge('pnj', p.id, r)}${oeil({ type: 'pnj', id: p.id })}</div><p class="petit">Seuil d’interaction&nbsp;: <b>${signe(r) || '±0'}</b>${E.vus.pnj[p.id] ? ' · <span class="etiq ok">connu des joueurs</span>' : ''}</p></div></div>
-   ${p.presence ? `<p class="petit"><b>Présence&nbsp;:</b> ${esc(p.presence)}</p>` : ''}
-   ${p.profil ? `<p class="petit"><b>Profil&nbsp;:</b> ${esc(p.profil)}</p>` : ''}${p.talent ? `<p class="petit"><b>Talent&nbsp;:</b> ${esc(p.talent)}</p>` : ''}
-   ${p.voix ? `<p class="petit"><b>Voix&nbsp;:</b> ${esc(p.voix)}</p>` : ''}${p.citation ? `<p><i>${esc(p.citation)}</i></p>` : ''}
+   ${p.public && expert() ? `<p class="petit"><b>Ce que voient les joueurs&nbsp;:</b> ${e2(pnjCle(p.id) + 'public', p.public)}</p>` : ''}
+   ${p.presence ? `<p class="petit"><b>Présence&nbsp;:</b> ${e2(pnjCle(p.id) + 'presence', p.presence)}</p>` : ''}
+   ${p.profil ? `<p class="petit"><b>Profil&nbsp;:</b> ${e2(pnjCle(p.id) + 'profil', p.profil)}</p>` : ''}${p.talent ? `<p class="petit"><b>Talent&nbsp;:</b> ${e2(pnjCle(p.id) + 'talent', p.talent)}</p>` : ''}
+   ${p.voix ? `<p class="petit"><b>Voix&nbsp;:</b> ${e2(pnjCle(p.id) + 'voix', p.voix)}</p>` : ''}${p.citation ? `<p><i>${e2(pnjCle(p.id) + 'citation', p.citation)}</i></p>` : ''}
    ${p.principes && p.principes.length ? `<details><summary class="petit">Principes</summary><div class="princ">${p.principes.map(([n, v, m]) => `<b>${esc(n)}</b><span>${v}</span><i>${esc(m)}</i>`).join('')}</div></details>` : ''}
    ${commentaireKrell(p.id) ? `<div class="bulle petit"><b>Krell&nbsp;:</b> ${esc(commentaireKrell(p.id))}</div>` : ''}</div>`;
 }
@@ -1435,7 +1483,7 @@ try { if (maFiche) localStorage.setItem('dune-fiche', maFiche.join('-')); else {
 if (maFiche && (!PJID[maFiche[0]] || maFiche[1] !== codeSecret(maFiche[0]))) maFiche = secretHash ? maFiche : null;
 if (secretHash) etatLocalVue.tiroir = 'fiche';
 function ongletsJ() { return [['ecran', 'Écran'], ...(maFiche ? [['fiche', 'Ma fiche']] : []), ['maison', 'Maison'], ['atlas', 'Atlas'], ['visages', 'Visages'], ['regles', 'Règles']]; }
-function rendreAgents() {
+function rendreAgents() { appliquerTextes();
   const m = E.montre;
   if (m && m.ts !== etatLocalVue.dernierMontre) { etatLocalVue.dernierMontre = m.ts; if (etatLocalVue.tiroir && etatLocalVue.tiroir !== 'fiche') etatLocalVue.tiroir = null; }
   const o = etatLocalVue.tiroir;
