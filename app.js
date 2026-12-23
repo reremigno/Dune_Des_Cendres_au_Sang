@@ -92,6 +92,66 @@ const etatLocalVue = { onglet: 'tableau', sel: null, edition: false, lecteur: nu
 try { const o = localStorage.getItem('dune-onglet'); if (o) etatLocalVue.onglet = o; } catch (e) {}
 
 function poserMaj() { E = fusion(E0(), LOCAL_MAJ); if (PERSO && maFiche && PERSO.id === maFiche[0]) E.dossiers[PERSO.id] = PERSO.d; choisirActe(); if (E._registre) { E.registre = E._registre.map(c => { const m = lireM(c); let titre = ''; try { titre = titreMontre(m); } catch (e) {} return { ...m, k: uid(), titre, ts: 0 }; }).filter(r => r.titre); delete E._registre; } return E; }
+/* ---- direct : la console envoie, les téléphones suivent. Les clés sont dans E.direct (MJ) et dans les QR (joueurs). */
+const DIRECT_OK = () => !!(window.__LOCAL && window.RELAIS && window.RELAIS.possible());
+const enDirect = () => DIRECT_OK() && !!(E.direct && E.direct.on);
+let EMET = null, ENVOYE = {}, SUIVI = null, bilanDirect = { total: 0, prets: 0, ajour: 0 }, tDirect = 0;
+function lireCle(n) { try { return JSON.parse(localStorage.getItem(n) || 'null'); } catch (e) { return null; } }
+function poserCle(n, v) { try { localStorage.setItem(n, JSON.stringify(v)); } catch (e) {} }
+// ce que les téléphones reçoivent : jamais les secrets, les notes du MJ ni les conditions cachées
+const TEXTE_JOUEUR = k => /^(tableaux\.[^.]+\.(lire|integral)\.|[a-z]+-I+\.(lire|integral)\.)/.test(k) || /^@(pj\/[^/]+\/public|pnj\/[^/]+\/[^/]+\/public|tab\/[^/]+\/public\/[a-z]+|nav\/lecons\/\d+\/fiction)$/.test(k) || (/^@pnj\/[^/]+\/[^/]+\/role$/.test(k) && !(PNJ[k.split('/')[2]] || {}).rolePublic) || (k.startsWith('lieuPerso.') && E.lieuxPerso.some(l => l.rev && k === 'lieuPerso.' + l.id));
+function etatJoueurs() {
+  const o = { suk: 1 }, F = E.faits || {}, choix = (src, ok) => Object.fromEntries(Object.entries(src || {}).filter(([k]) => ok(k)));
+  ['ts', 'acte', 'theme', 'systeme', 'boite', 'integral', 'maison', 'montre', 'joues', 'morts', 'navette', 'equipes', 'images', 'forge', 'pos', 'vus', 'intermede'].forEach(k => { if (E[k] !== undefined) o[k] = E[k]; });
+  delete o.ts; o.registre = E.registre.slice(-60);
+  o.horl = choix(E.horl, id => Object.values(ACTES).some(A => A.horloges.some(h => h.id === id && !h.secret)));
+  o.lieux = {}; Object.entries(E.lieux).forEach(([k, l]) => { if (l.rev) o.lieux[k] = { etat: l.etat, rev: true }; });
+  o.lieuxPerso = E.lieuxPerso.filter(l => l.rev); o.pos = choix(E.pos, k => (E.lieux[k] || {}).rev || o.lieuxPerso.some(l => l.id === k));
+  o.faits = {}; Object.keys(F).filter(k => k === 'forge' || k.startsWith('inter-')).forEach(k => o.faits[k] = { choix: F[k].choix, ops: [], inv: [], ts: 0 });
+  o.textes = choix(E.textes, TEXTE_JOUEUR); if (E.montre && E.montre.type === 'plan') o.plan = [E.montre.id, planCode(E.montre.id)];
+  return o;
+}
+const dosJoueur = id => { const d = dossier(id); return { bonus: d.bonus, atouts: d.atouts.map(a => [a.nom, a.niv]), secrets: d.secrets, compl: d.compl }; };
+function direct() {
+  if (AGENTS || !lu) return;
+  if (!enDirect()) { if (EMET) { EMET.fermer(); EMET = null; ENVOYE = {}; } return; }
+  if (!EMET) { ENVOYE = {}; EMET = window.RELAIS.emettre(b => { bilanDirect = b; peindreDirect(); }); }
+  clearTimeout(tDirect); tDirect = setTimeout(() => {
+    if (!EMET || !enDirect()) return;
+    const pousser = (k, o) => { const s = JSON.stringify(o); if (ENVOYE[k] === s) return; ENVOYE[k] = s; EMET.envoyer(k, { n: Date.now(), o }).catch(() => { delete ENVOYE[k]; }); };
+    pousser(E.direct.t, etatJoueurs()); PJ.forEach(p => { if (E.direct.a[p.id]) pousser(E.direct.a[p.id], dosJoueur(p.id)); });
+  }, 350);
+}
+const directMot = () => { const b = bilanDirect; return !b.prets ? ['Connexion aux relais…', 'non'] : b.ajour ? [`En direct · ${b.prets} relais sur ${b.total}`, 'oui'] : ['Envoi en cours…', 'non']; };
+function peindreDirect() { const [m, c] = directMot(); $$('.etat-direct').forEach(n => { n.textContent = m; n.dataset.direct = c; }); const t = $('#temoin'); if (t) { t.hidden = !enDirect(); t.dataset.direct = c; t.title = m; t.setAttribute('aria-label', m); } }
+const clesDirect = () => ({ t: window.RELAIS.cle(), a: Object.fromEntries(PJ.map(p => [p.id, window.RELAIS.cle()])) });
+function suivreDirect() {
+  const m = location.hash.match(/^#agents-d\.([A-Za-z0-9_-]{22})$/), q = location.hash.match(/^#secret-([a-z]+)-([a-z0-9]+)\.(?:.*\.)?d([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{22})$/), av = lireCle('dune-direct') || {};
+  let neuf = false;
+  if (m) { SUIVI = { ...av, t: m[1] }; neuf = m[1] !== av.t; history.replaceState(null, '', location.pathname + location.search + '#agents'); }
+  else if (q && q[2] === codeSecret(q[1])) { SUIVI = { t: q[3], a: q[4], id: q[1] }; neuf = q[3] !== av.t || q[4] !== av.a; }
+  else { let mj = false; try { mj = !!JSON.parse(localStorage.getItem('cendres-au-sang-base') || '{}')['partie/etat']; } catch (e) {} if (av.t && !(mj && /^#agents$/.test(location.hash))) SUIVI = av; }
+  if (!SUIVI) return false;
+  if (m || q) poserCle('dune-direct', SUIVI);
+  if (neuf) try { localStorage.removeItem('dune-direct-etat'); if (q) localStorage.removeItem('dune-direct-dos'); } catch (e) {}
+  return true;
+}
+function appliquerDirect() {
+  const s = lireCle('dune-direct-etat'), d = lireCle('dune-direct-dos');
+  if (s) { const o = cp(s.o), pl = o.plan; delete o.plan; E = chargerEtat(o); choisirActe(); if (pl) { E.plans = E.plans || {}; E.plans[pl[0]] = planLire(pl[0], pl[1]); } SUIVI.n = s.n; }
+  else if (LOCAL_MAJ) E = poserMaj();
+  if (d && maFiche && d.id === maFiche[0]) E.dossiers[d.id] = { ...d.o, atouts: d.o.atouts.map(([nom, niv]) => ({ nom, niv, id: uid() })), recu: d.n };
+  else if (PERSO && maFiche && PERSO.id === maFiche[0]) E.dossiers[PERSO.id] = PERSO.d;
+}
+function ecouterDirect() {
+  appliquerDirect(); lu = true; appliquerTheme(); rendre();
+  window.RELAIS.suivre([SUIVI.t, SUIVI.a].filter(Boolean), (k, m) => {
+    if (!m || !m.n || !m.o) return; const cleS = k === SUIVI.t ? 'dune-direct-etat' : 'dune-direct-dos', av = lireCle(cleS);
+    if (av && av.n >= m.n) return;
+    poserCle(cleS, k === SUIVI.t ? m : { ...m, id: SUIVI.id }); appliquerDirect(); appliquerTheme(); rendre();
+  }, b => { SUIVI.prets = b.prets; peindreSuivi(); });
+}
+function peindreSuivi() { if (!SUIVI) return; let n = $('#suiviJ'); if (!n) { const r = $('#barreJ .reserve'); if (!r) return; n = document.createElement('span'); n.id = 'suiviJ'; r.appendChild(n); } n.className = SUIVI.prets ? 'oui' : 'non'; n.textContent = SUIVI.prets ? 'en direct' : 'connexion…'; }
 async function demarrer() {
   appliquerTheme();
   if (AGENTS) document.body.classList.add('agents');
@@ -101,10 +161,11 @@ async function demarrer() {
   if (m) { try { LOCAL_MAJ = decoderMaj(m[1]); localStorage.setItem('dune-maj', m[1]); toast('État de la partie mis à jour'); } catch (e) {} }
   else {
     // QR personnel : dossier du joueur et état de la table, d'un seul scan ; l'adresse est ensuite nettoyée pour qu'un rechargement ne ramène pas un état périmé
-    const q = location.hash.match(/^#secret-([a-z]+)-([a-z0-9]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
-    if (q && q[2] === codeSecret(q[1])) try { decoderMaj(q[3]); const d = persoLire(q[4]); localStorage.setItem('dune-maj', q[3]); localStorage.setItem('dune-perso', JSON.stringify({ id: q[1], d })); history.replaceState(null, '', location.pathname + location.search + '#secret-' + q[1] + '-' + q[2]); toast('Votre dossier est à jour'); } catch (e) { toast('Ce QR est illisible, rescannez-le.'); }
+    const q = location.hash.match(/^#secret-([a-z]+)-([a-z0-9]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+?)(\.d[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{22})?$/);
+    if (q && q[2] === codeSecret(q[1])) try { decoderMaj(q[3]); const d = persoLire(q[4]); localStorage.setItem('dune-maj', q[3]); localStorage.setItem('dune-perso', JSON.stringify({ id: q[1], d })); history.replaceState(null, '', location.pathname + location.search + '#secret-' + q[1] + '-' + q[2] + (q[5] || '')); toast('Votre dossier est à jour'); } catch (e) { toast('Ce QR est illisible, rescannez-le.'); }
     try { const s = localStorage.getItem('dune-maj'); if (s) LOCAL_MAJ = decoderMaj(s); PERSO = JSON.parse(localStorage.getItem('dune-perso') || 'null'); } catch (e) {}
   }
+  if (AGENTS && DIRECT_OK() && suivreDirect()) { ecouterDirect(); return; }
   try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
   if (!db) { lu = true; const s = lireSecours(); if (s) E = chargerEtat(s); else if (AGENTS && LOCAL_MAJ) E = poserMaj(); rendre(); return; }
   const delai = setTimeout(() => { if (!lu) toast('La base partagée tarde à répondre…'); }, 10000);
@@ -118,11 +179,11 @@ async function demarrer() {
       lu = true;
       if (AGENTS && LOCAL_MAJ) E = poserMaj();
     }
-    appliquerTheme(); rendre();
+    appliquerTheme(); rendre(); direct();
   }, err => { clearTimeout(delai); lu = true; toast('Base partagée indisponible : la partie reste dans ce navigateur.'); db = null; const s = lireSecours(); if (s) E = chargerEtat(s); rendre(); });
 }
 function lireSecours() { try { return JSON.parse(localStorage.getItem('dune-etat-secours') || 'null'); } catch (e) { return null; } }
-function sauver() {
+function sauver() { direct();
   if (enVol) { encore = true; return; }
   enVol = true; E.ts = Date.now();
   const d = cp(E);
@@ -378,7 +439,13 @@ function ouvrirFen(titre, html, apres) { const d = $('#fen'); d.dataset.vue = ''
 function seg(act, val, opts) { return `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${val === v}">${l}</button>`).join('')}</div>`; }
 const LIEN_CLAUDE = 'https://claude.ai/artifact/FyucGzzLzLpYj18duLxkxJ';
 const adresse = () => E.adresse && /^https?:\/\//.test(E.adresse) ? E.adresse.split('#')[0] : window.__LOCAL || /^(file|http):/.test(URL_BASE) ? URL_BASE : LIEN_CLAUDE;
+function directHTML() {
+  if (enDirect()) return `<div class="encadre meca"><b>Téléphones en direct</b><p style="margin:4px 0"><span class="etat-direct" data-direct="${directMot()[1]}">${directMot()[0]}</span></p>Chaque joueur scanne une seule fois le QR de son agent (Maisonnée)&nbsp;: la Maison, la carte, l’écran partagé et son dossier suivent. Les joueurs sans agent scannent le QR ci-contre. Gardez cette console ouverte pendant la partie.
+   <details><summary class="petit">Réglages et secours</summary><p class="petit">Les données partent chiffrées par des relais publics gratuits&nbsp;; la clé n’est que dans les QR. Si le réseau du lieu les bloque, passez l’ordinateur en partage de connexion, ou montrez le QR de mise à jour.</p><div class="rang"><button class="b petit" data-act="qrMaj">QR de mise à jour</button><button class="b petit" data-act="directNon">Couper le direct</button><button class="b petit ko" data-act="directCles" data-arme="Tous devront rescanner. Changer ?">Changer les clés</button></div></details></div>`;
+  return (DIRECT_OK() ? `<div class="encadre"><b>Téléphones en direct</b>Un seul scan par joueur, puis les téléphones suivent la partie. Rien à installer, aucun compte.<div class="rang"><button class="b plein" data-act="directOui">Ouvrir le direct</button></div><p class="petit doux" style="margin-bottom:0">La partie est chiffrée, puis envoyée par des relais publics gratuits (Eclipse, HiveMQ, EMQX).</p></div>` : '') + `<div class="encadre meca"><b>Sans le direct</b>Les téléphones ne suivent pas la partie en direct. Après chaque Tableau, montrez-leur le <b>QR de mise à jour</b> : il emporte l’état de la Maison, de la carte et du Registre.<div class="rang"><button class="b" data-act="qrMaj">QR de mise à jour</button></div><p class="petit" style="margin-bottom:0">Les joueurs qui tiennent un agent scannent plutôt le <b>QR de leur agent</b>, dans la Maisonnée&nbsp;: il contient la même chose, plus leur dossier.</p></div>`;
+}
 function lienAgents() { return adresse() + '#agents'; }
+function lienJoueurs() { const t = SUIVI ? SUIVI.t : enDirect() ? E.direct.t : ''; return lienAgents() + (t ? '-d.' + t : ''); }
 function vCabinet() {
   const m = E.montre;
   return `<div class="titre-onglet"><h2>Cabinet</h2><p>Les réglages de la console, l’écran des Agents, la banque d’images et la sauvegarde de la campagne.</p></div>
@@ -403,9 +470,9 @@ function vCabinet() {
     <p class="petit doux">Adresse publique de la console (à remplir seulement si vous hébergez la console ailleurs)&nbsp;:</p>
     <input id="adresse" value="${esc(E.adresse)}" placeholder="https://claude.ai/…" style="width:100%;padding:8px;border:1px solid var(--filet);background:var(--papier2)">
     <div class="rang"><button class="b petit" data-act="adresse">Enregistrer l’adresse</button></div>
-    ${window.__LOCAL ? `<div class="encadre meca"><b>Édition autonome</b>Sans base partagée, les téléphones ne suivent pas la partie en direct. Après chaque Tableau, montrez-leur le <b>QR de mise à jour</b> : il emporte l’état de la Maison, de la carte et du Registre.<div class="rang"><button class="b" data-act="qrMaj">QR de mise à jour</button></div><p class="petit" style="margin-bottom:0">Les joueurs qui tiennent un agent scannent plutôt le <b>QR de leur agent</b>, dans la Maisonnée&nbsp;: il contient la même chose, plus leur dossier.</p></div>` : ''}
+    ${window.__LOCAL ? directHTML() : ''}
    </div>
-   <div style="text-align:center"><div class="sur">QR des téléphones</div><div class="qr" data-qr="${esc(lienAgents())}" data-qrw="200"></div><p class="petit doux">Les joueurs consultent, ils n’écrivent rien.</p></div>
+   <div style="text-align:center"><div class="sur">QR des téléphones</div><div class="qr" data-qr="${esc(lienJoueurs())}" data-qrw="200"></div><p class="petit doux">Les joueurs consultent, ils n’écrivent rien.</p></div>
   </div></div>
   <details class="volet" ${m ? 'open' : ''}><summary>Pendant la partie</summary><div>
    <p><b>À l’écran&nbsp;:</b> ${m ? esc(titreMontre(m)) : '<span class="doux">rien, l’écran des Agents affiche l’accueil.</span>'}</p>
@@ -1008,7 +1075,7 @@ const NIVA = ['Une couleur de récit, sans bonus.', '1 jeton\u00a0: +1 succès, 
 const persoSig = id => { const d = dossier(id); return JSON.stringify([d.bonus, d.atouts.map(a => [a.nom, a.niv]), d.secrets, d.compl, E.acte]); };
 const persoCode = id => { const d = dossier(id); return enB64(JSON.stringify({ b: d.bonus, a: d.atouts.map(a => [a.nom, a.niv]), s: d.secrets, c: d.compl, t: Math.round(Date.now() / 60000) })); };
 const persoLire = s => { const o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); return { bonus: o.b, atouts: o.a.map(([nom, niv]) => ({ nom, niv, id: uid() })), secrets: o.s, compl: o.c, recu: o.t * 60000 }; };
-const persoUrl = id => { const u = adresse() + '#secret-' + id + '-' + codeSecret(id); if (!window.__LOCAL) return u; const c = persoCode(id); return u + '.' + encoderMaj(Math.max(300, QR_MAX - c.length)) + '.' + c; };
+const persoUrl = id => { const u = adresse() + '#secret-' + id + '-' + codeSecret(id); if (!window.__LOCAL) return u; const c = persoCode(id), D = enDirect() ? '.d' + E.direct.t + '.' + E.direct.a[id] : ''; return u + '.' + encoderMaj(Math.max(300, (D ? 900 : QR_MAX) - c.length)) + '.' + c + D; };
 function dossierMJ(p) {
   const d = dossier(p.id), lig = (t, a) => `<div class="rang" style="justify-content:space-between;flex-wrap:nowrap"><span style="min-width:0">${t}</span><span style="white-space:nowrap;flex:none">${a}</span></div>`, pm = (act, x) => `<button class="b petit" data-act="${act}" data-id="${p.id}" ${x} data-d="-1" aria-label="Baisser d’un niveau">−</button><button class="b petit" data-act="${act}" data-id="${p.id}" ${x} data-d="1" aria-label="Monter d’un niveau">+</button>`,
     x = (z, k) => `<button class="b petit ko" data-act="dosSuppr" data-id="${p.id}" data-z="${z}" data-k="${k}" data-arme="Retirer ?" aria-label="Retirer">✕</button>`, champ = (z, ph) => `<div class="rang" style="flex-wrap:nowrap"><input id="dos-${z}-${p.id}" maxlength="${z === 'secrets' ? 220 : 90}" placeholder="${ph}" style="flex:1;min-width:0;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b petit" data-act="dosAjout" data-id="${p.id}" data-z="${z}">Ajouter</button></div>`;
@@ -1034,7 +1101,7 @@ document.addEventListener('pointerout', ev => { const n = ev.pointerType === 'mo
 let doigt = false; document.addEventListener('pointerdown', ev => { doigt = ev.pointerType !== 'mouse'; });
 document.addEventListener('click', ev => { const n = ev.target.closest('[data-vivant]'); if (!n || (!doigt && ev.detail)) return; const on = n.classList.contains('joue'); $$('[data-vivant].joue').forEach(x => vivre(x, false)); if (!on) { n.classList.add('force'); vivre(n, true); } });
 function vMaisonnee() {
-  return `<div class="titre-onglet"><h2>Maisonnée</h2><p>Les six pré-tirés. Chaque joueur scanne le QR de son agent&nbsp;: son téléphone ouvre une fiche que lui seul voit, avec sa vidéo, ses secrets et ses atouts. ${window.__LOCAL ? 'Remontrez-lui ce QR en fin de séance, et dès que l’étiquette passe à «&nbsp;à rescanner&nbsp;»&nbsp;: il met aussi à jour la Maison, la carte et le Registre.' : 'Elle se met à jour toute seule pendant la partie.'}</p></div>
+  return `<div class="titre-onglet"><h2>Maisonnée</h2><p>Les six pré-tirés. Chaque joueur scanne le QR de son agent&nbsp;: son téléphone ouvre une fiche que lui seul voit, avec sa vidéo, ses secrets et ses atouts. ${enDirect() ? 'Un seul scan suffit&nbsp;: le direct est ouvert.' : window.__LOCAL ? 'Remontrez-lui ce QR en fin de séance, et dès que l’étiquette passe à «&nbsp;à rescanner&nbsp;»&nbsp;: il met aussi à jour la Maison, la carte et le Registre.' : 'Elle se met à jour toute seule pendant la partie.'}</p></div>
   <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">${PJ.map(p => {
     const mort = E.morts[p.id];
     return `<div class="carte coins"><div class="rang" style="align-items:flex-start;flex-wrap:nowrap">${p.video ? `<button class="vivant" data-vivant aria-label="Animer le portrait ${esc(deNom(p.nom))}"><video src="${esc(p.video)}" poster="${esc(p.affiche || p.imagePied)}" muted loop playsinline preload="none" tabindex="-1"></video><span class="invite" aria-hidden="true"><i class="souris">Survolez pour animer</i><i class="doigt">Touchez pour animer</i><i class="stop">Touchez pour arrêter</i></span></button>` : p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}
@@ -1043,7 +1110,7 @@ function vMaisonnee() {
      <details><summary><b>Fiche</b> <span class="petit doux">${esc(p.traits)} · Ambition&nbsp;: ${esc(p.ambition)}</span></summary>${ficheHTML(p)}</details>
      ${E.boite && MAT.agents[p.id] ? `<p class="petit" style="margin:8px 0"><b>Sur la table&nbsp;:</b> ${MAT.agents[p.id].map(c => carteM(c)).join(' ')}</p>` : ''}
      ${dossierMJ(p)}
-     <div class="rang"><button class="b" data-act="qrSecret" data-id="${p.id}">QR ${esc(deNom(p.nom.split(' ')[0]))}</button>${window.__LOCAL ? (dossier(p.id).scan === persoSig(p.id) ? '<span class="etiq ok">à jour</span>' : dossier(p.id).scan ? '<span class="etiq vin">à rescanner</span>' : '<span class="petit doux">jamais montré</span>') : '<span class="petit doux">à montrer à son seul joueur</span>'}</div>
+     <div class="rang"><button class="b" data-act="qrSecret" data-id="${p.id}">QR ${esc(deNom(p.nom.split(' ')[0]))}</button>${enDirect() ? (dossier(p.id).cle === E.direct.a[p.id] ? '<span class="etiq ok">QR montré · suit en direct</span>' : '<span class="etiq vin">à scanner une fois</span>') : window.__LOCAL ? (dossier(p.id).scan === persoSig(p.id) ? '<span class="etiq ok">à jour</span>' : dossier(p.id).scan ? '<span class="etiq vin">à rescanner</span>' : '<span class="petit doux">jamais montré</span>') : '<span class="petit doux">à montrer à son seul joueur</span>'}</div>
      <div class="rang exp">${mort ? `<button class="b petit" data-act="ressusciter" data-id="${p.id}" data-arme="Annuler la mort ?">Annuler la mort</button>` : `<button class="b petit ko" data-act="mort" data-id="${p.id}" data-arme="Confirmer la mort ?">Mort de l’agent</button>`}</div></div>`;
   }).join('')}</div>
   <h3 style="margin-top:28px">Autour des agents</h3><p class="petit doux">La jauge de relation, de −2 à +2, s’ajoute au seuil des jets d’interaction avec ces personnages (ou s’en retranche).</p>
@@ -1255,11 +1322,14 @@ const ACTIONS = {
   systeme: d => maj(E => E.systeme = d.v), guidage: d => maj(E => E.guidage = d.v), boite: d => maj(E => E.boite = d.v === 'oui'), theme: d => maj(E => E.theme = d.v),
   liberer: () => liberer(),
   adresse: () => { const v = $('#adresse').value.trim(); if (v && !/^https:\/\//.test(v)) { toast('L’adresse doit commencer par https://'); return; } maj(E => E.adresse = v); },
-  copierLien: async () => { try { await navigator.clipboard.writeText(lienAgents()); toast('Adresse copiée'); } catch (e) { toast(lienAgents()); } },
+  copierLien: async () => { try { await navigator.clipboard.writeText(lienJoueurs()); toast('Adresse copiée'); } catch (e) { toast(lienJoueurs()); } },
+  directOui: () => { maj(E => { E.direct = { ...(E.direct && E.direct.t ? E.direct : clesDirect()), on: 1 }; }); toast('Direct ouvert : montrez à chaque joueur le QR de son agent.'); },
+  directNon: () => { maj(E => { E.direct.on = 0; }); peindreDirect(); toast('Direct coupé. Les QR déjà scannés resserviront.'); },
+  directCles: () => { const v = E.direct, em = EMET; EMET = null; ENVOYE = {}; if (em) Promise.all([v.t, ...Object.values(v.a)].map(k => em.effacer(k))).finally(() => setTimeout(() => em.fermer(), 1500)); maj(E => { E.direct = { ...clesDirect(), on: 1 }; }); toast('Nouvelles clés : chaque joueur rescanne son QR.'); },
   qrMaj: () => { const u = adresse() + '#agents-maj-' + encoderMaj(); ouvrirFen('Mise à jour des téléphones', `<div style="text-align:center"><div class="qr" data-qr="${esc(u)}" data-qrw="726" style="max-width:min(100%,70vh);margin:0 auto"></div><p class="petit doux">Chaque joueur scanne ce QR&nbsp;: son téléphone enregistre l’état de la Maison, de la carte et du Registre.</p></div>`); },
   ambiance: d => maj(E => E.ambiance = d.v),
   sauvegarder: () => sauvegarder(),
-  zero: () => { maj(E2 => { const t = E2.theme; Object.keys(E2).forEach(k => delete E2[k]); Object.assign(E2, E0(), { theme: t }); }); toast('La campagne repart de zéro.'); },
+  zero: () => { maj(E2 => { const t = E2.theme, dr = E2.direct; Object.keys(E2).forEach(k => delete E2[k]); Object.assign(E2, E0(), { theme: t }, dr ? { direct: dr } : {}); }); toast('La campagne repart de zéro.'); },
   acte: d => { passerActe(d.v); etatLocalVue.onglet = 'tableau'; rendre(); },
   choisir: d => { const o = TAB[d.id].choixOpts.find(x => x.id === d.v); maj(E => { if ((E.choix || {})[d.id]) return; E.choix = E.choix || {}; E.choix[d.id] = d.v; E.faits[d.id + ':choix'] = { choix: d.v, ops: o.ops, inv: appliquer(o.ops), ts: Date.now() }; }); },
   annulerChoix: d => maj(E => { const f = E.faits[d.id + ':choix']; if (f) { defaire(f.inv); delete E.faits[d.id + ':choix']; } delete E.choix[d.id]; }),
@@ -1316,8 +1386,8 @@ const ACTIONS = {
   qrSecret: d => {
     const p = PJID[d.id], L = joues(), k = L.findIndex(x => x.id === p.id), v = L.length > 1 && k >= 0 ? L[(k + 1) % L.length] : null, u = persoUrl(p.id);
     if (u.length > QR_MAX + 500) return toast('Dossier trop long pour un QR : retirez un ancien secret ou un ancien atout.');
-    ouvrirFen('QR ' + deNom(p.nom), `<div style="text-align:center"><p style="margin-top:0">Pour le seul joueur qui incarne <b>${esc(p.nom)}</b>.</p><div class="qr" data-qr="${esc(u)}" data-qrw="${window.__LOCAL ? 726 : 300}" style="max-width:min(100%,56vh);margin:0 auto"></div><p class="petit doux">${window.__LOCAL ? 'Son téléphone reçoit sa fiche et l’état de la table. À rescanner après chaque Tableau, ou au moins en fin de séance.' : 'Sa fiche suit ensuite la partie en direct.'}</p>${v ? `<button class="b" data-act="qrSecret" data-id="${v.id}">Agent suivant&nbsp;: ${esc(v.nom.split(' ')[0])}</button>` : ''}</div>`);
-    if (window.__LOCAL) majDos(p.id, z => { z.scan = persoSig(p.id); });
+    ouvrirFen('QR ' + deNom(p.nom), `<div style="text-align:center"><p style="margin-top:0">Pour le seul joueur qui incarne <b>${esc(p.nom)}</b>.</p><div class="qr" data-qr="${esc(u)}" data-qrw="${window.__LOCAL ? 726 : 300}" style="max-width:min(100%,56vh);margin:0 auto"></div><p class="petit doux">${enDirect() ? 'À scanner une seule fois&nbsp;: sa fiche, ses secrets et la table suivront ensuite en direct.' : window.__LOCAL ? 'Son téléphone reçoit sa fiche et l’état de la table. À rescanner après chaque Tableau, ou au moins en fin de séance.' : 'Sa fiche suit ensuite la partie en direct.'}</p>${v ? `<button class="b" data-act="qrSecret" data-id="${v.id}">Agent suivant&nbsp;: ${esc(v.nom.split(' ')[0])}</button>` : ''}</div>`);
+    if (window.__LOCAL) majDos(p.id, z => { z.scan = persoSig(p.id); if (enDirect()) z.cle = E.direct.a[p.id]; });
   },
   planVoir: d => { etatLocalVue.planVu = d.v === '1'; etatLocalVue.pion = null; rendre(); },
   planLache: () => { etatLocalVue.pion = null; rendre(); },
@@ -1348,7 +1418,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('change', ev => {
   if (ev.target.matches('[data-fo]') && !forgeScellee()) { const k = ev.target.dataset.fo, v = ev.target.value; maj(E => { E.forge = E.forge || {}; E.forge[k] = v; }); }
-  if (ev.target.id === 'restaurer') { const f = ev.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || !d.maison) throw 0; maj(E2 => { Object.keys(E2).forEach(k => delete E2[k]); Object.assign(E2, chargerEtat(d)); }); toast('Campagne restaurée.'); } catch (e) { toast('Ce fichier n’est pas une sauvegarde de la console.'); } }); }
+  if (ev.target.id === 'restaurer') { const f = ev.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || !d.maison) throw 0; maj(E2 => { const dr = E2.direct; Object.keys(E2).forEach(k => delete E2[k]); Object.assign(E2, chargerEtat(d)); if (!E2.direct && dr) E2.direct = dr; }); toast('Campagne restaurée.'); } catch (e) { toast('Ce fichier n’est pas une sauvegarde de la console.'); } }); }
   if (ev.target.matches('select[data-act=associer]') && ev.target.value) { const v = ev.target.value, s = ev.target.dataset.src; maj(E => E.images[v] = s); toast('Image associée.'); }
   if (ev.target.matches('select[data-act=pageSel]')) ouvrirLecteur(ev.target.dataset.id, +ev.target.value);
 });
@@ -1489,7 +1559,7 @@ function rendreAgents() { appliquerTextes();
   let bar = $('#barreJ'); if (!bar) { bar = document.createElement('div'); bar.id = 'barreJ'; $('#ecran').appendChild(bar); }
   const bouton = ([k, n]) => `<button data-j="${k === 'ecran' ? 'ecran' : 't:' + k}" aria-current="${(o || 'ecran') === k || (k === 'ecran' && (o === 'registre' || o === 'revoir'))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${n}</span>${k === 'fiche' && E.intermede && !E.faits['inter-' + E.intermede + ':' + maFiche[0]] ? '<em aria-label="à lire"></em>' : ''}</button>`;
   bar.innerHTML = `<div class="reserve"><span>Mélange <b>${E.maison.res}</b></span><span>Menace <b>${E.maison.menace}</b></span><span>Influence <b>${E.maison.infl}</b></span></div><nav aria-label="Pages des joueurs">${ongletsJ().map(bouton).join('')}</nav>`;
-  $('#menuJ').innerHTML = `<button class="b" data-j="menu">${o ? '✕ Revenir à l’écran partagé' : '☰ Menu'}</button>`;
+  peindreSuivi(); $('#menuJ').innerHTML = `<button class="b" data-j="menu">${o ? '✕ Revenir à l’écran partagé' : '☰ Menu'}</button>`;
   $('#scene').hidden = !!o; $('#tiroir').hidden = !o;
   if (o) { const h = tiroirHTML(), T = $('#tiroir'); if (o === 'fiche' && T._html === h && T.firstChild) return; T._html = h; T.innerHTML = h; brancherCarte(); qrs(T); const v = T.querySelector('video'); if (v) { v.muted = true; const j = v.play(); if (j) j.catch(() => {}); } return; }
   const html = (m ? projection(m) : accueilHTML()) + (E.registre.length ? '<button class="b journal" data-j="t:registre">Revoir ce qui a été montré</button>' : '');
@@ -1502,7 +1572,7 @@ function grandPj(p) { const img = `<img class="grand" src="${esc(p.imagePied)}" 
 document.addEventListener('error', ev => { const v = ev.target; if (v.tagName === 'VIDEO' && v.closest('.anime')) { const p = PJ.find(x => x.video === v.getAttribute('src')); if (p) v.closest('.anime').outerHTML = `<img class="grand" src="${esc(p.imagePied)}" alt="">`; } }, true);
 function accueilHTML() {
   return `<div class="accueil"><img class="loup" src="img/blason/loup.png" alt=""><div class="sur">Des Cendres au Sang · une tragédie en trois actes</div><h1>Acte ${ACTE.num} · ${esc(ACTE.titre)}</h1>${devise() ? `<p class="devise">«${NB}${esc(devise())}${NB}»</p>` : ''}<p class="doux"><i>${esc(ACTE.sous)}</i></p>
-   <hr class="filet"><div class="qr" data-qr="${esc(lienAgents())}" data-qrw="170"></div><p class="petit doux grand-ecran">Scannez pour suivre la partie sur votre téléphone.</p><p class="doux petit-ecran">${window.__LOCAL ? 'Votre téléphone est prêt. Scannez le QR de mise à jour quand le MJ le montre&nbsp;: Maison, carte et Registre suivront.' : 'Votre téléphone suit la partie. Ce que le MJ montre apparaîtra ici.'}</p><button class="b" data-monde>Découvrir l’univers de Dune</button></div>`;
+   <hr class="filet"><div class="qr" data-qr="${esc(lienJoueurs())}" data-qrw="170"></div><p class="petit doux grand-ecran">Scannez pour suivre la partie sur votre téléphone.</p><p class="doux petit-ecran">${SUIVI ? 'Votre téléphone suit la partie. Ce que le MJ montre apparaîtra ici.' : window.__LOCAL ? 'Votre téléphone est prêt. Scannez le QR de mise à jour quand le MJ le montre&nbsp;: Maison, carte et Registre suivront.' : 'Votre téléphone suit la partie. Ce que le MJ montre apparaîtra ici.'}</p><button class="b" data-monde>Découvrir l’univers de Dune</button></div>`;
 }
 function paras(l) { let premier = true; return l.map(x => { if (x === '◈') return '<p class="sep">◈ ◈ ◈</p>'; const h = premier && /^[A-Za-zÀ-ÖØ-öø-ÿŒœ]/.test(x) ? `<span class="lettrine">${esc(x[0])}</span>${esc(x.slice(1))}` : esc(x); premier = false; return `<p>${h}</p>`; }).join(''); }
 function projection(m) {
@@ -1574,7 +1644,7 @@ function secretHTML(id, code) {
   return interTelHTML(id) + `<div class="carte coins fiche-perso">
    ${p.video && bouge ? `<div class="anime perso"><video class="grand" src="${esc(p.video)}" poster="${esc(p.affiche || p.imagePied || p.image)}" autoplay muted loop playsinline aria-label="${esc(p.nom)}"></video></div>` : p.imagePied ? `<img class="pied" src="${esc(p.imagePied)}" alt="">` : ''}
    <div class="sur">Dossier personnel · pour vous seul</div><h2 style="margin:0">${esc(p.nom)}</h2><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.traits)} · Ambition&nbsp;: ${esc(p.ambition)}</p>
-   ${window.__LOCAL ? `<p class="petit doux">${d.recu ? 'Reçu le ' + new Date(d.recu).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '. ' : ''}Rescannez votre QR auprès du MJ pour recevoir la suite.</p>` : ''}
+   ${window.__LOCAL ? `<p class="petit doux">${d.recu ? 'Reçu le ' + new Date(d.recu).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '. ' : ''}${SUIVI ? 'La suite arrivera toute seule.' : 'Rescannez votre QR auprès du MJ pour recevoir la suite.'}</p>` : ''}
    <h3>Ce que vous seul savez</h3>${secretsDe(p).reverse().map(s => `<div class="spoiler"><b>${esc(s.titre)}</b><p>${esc(s.t)}</p></div>`).join('')}
    <h3>Vos atouts</h3>${atoutsDe(p).map(a => `<div class="atout-j"><b>${esc(a.nom)}</b>${sys === 'melange' ? `<span class="etiq">niveau ${a.niv}</span><p class="petit doux">${NIVA[a.niv]}</p>` : ''}</div>`).join('')}
    ${E.boite && MAT.agents[id] ? `<h3>Vos cartes</h3><p>${MAT.agents[id].map(c => carteM(c)).join(' ')}</p><p class="petit doux">Le MJ vous les remet au début de la campagne. ${regleCarte()}</p>` : ''}
@@ -1596,7 +1666,7 @@ document.addEventListener('click', ev => {
 });
 window.addEventListener('hashchange', () => location.reload());
 
-function apresRendu(o) { planDefil(); $$('[data-vivant]:hover').forEach(n => { if (matchMedia('(hover:hover)').matches) vivre(n, true); }); if (o === 'atlas') brancherCarte(); }
+function apresRendu(o) { peindreDirect(); planDefil(); $$('[data-vivant]:hover').forEach(n => { if (matchMedia('(hover:hover)').matches) vivre(n, true); }); if (o === 'atlas') brancherCarte(); }
 const VUES = { cabinet: vCabinet, tableau: vTableau, maison: vMaison, archives: vArchives, registre: vRegistre, maisonnee: vMaisonnee, atlas: vAtlas, visages: vVisages, puissances: vPuissances };
 window.__DUNE = { get E() { return E; }, maj, rendre, etapes, appliquer, fxTexte, encoderMaj, decoderMaj };
 demarrer();

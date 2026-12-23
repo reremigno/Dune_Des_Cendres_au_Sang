@@ -5,7 +5,7 @@ Console de meneur pour *Des Cendres au Sang*, campagne Dune en trois actes (Syst
 
 > Ce dépôt contient tous les secrets du scénario. Joueurs, passez votre chemin.
 
-Version 3.10 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L’Eau des Morts*. La campagne commence par la séance zéro, dans la console elle-même : la table crée le monde natal et la Maison en cinq étapes, la fiche s’affiche en direct sur l’écran partagé, et le sceau applique tout (Domaines, Traits, vocation, fief tenu, devise sur l’écran et les téléphones). Après le Prologue, la scène d’introduction *La Hayate* apprend les règles en six leçons, une par agent : la navette familiale est sabotée en vol, et la table finit par décider si les deux héritiers voyageront encore ensemble. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur.
+Version 3.11 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L’Eau des Morts*. La campagne commence par la séance zéro, dans la console elle-même : la table crée le monde natal et la Maison en cinq étapes, la fiche s’affiche en direct sur l’écran partagé, et le sceau applique tout (Domaines, Traits, vocation, fief tenu, devise sur l’écran et les téléphones). Après le Prologue, la scène d’introduction *La Hayate* apprend les règles en six leçons, une par agent : la navette familiale est sabotée en vol, et la table finit par décider si les deux héritiers voyageront encore ensemble. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur.
 
 ## Contenu du dossier
 
@@ -25,8 +25,9 @@ Version 3.10 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L
 
 - Ouvrez `index.html` et choisissez « Je mène la partie » : ce navigateur s’en souvient. Un joueur qui ouvre la même adresse choisit « Je suis joueur » et ne voit que l’écran des Agents. Le Cabinet règle le système de règles, le guidage (Débutant ou Expérimenté) et le thème.
 - **Ouvrir l’écran des Agents** ouvre l’écran des joueurs : faites glisser la fenêtre sur le vidéoprojecteur. Les deux fenêtres restent synchronisées dans le même navigateur.
-- Sans base partagée, les téléphones ne suivent pas la partie en direct : après chaque Tableau, montrez-leur le **QR de mise à jour** (Cabinet), en plein écran. Il emporte la Maison, la carte, ce qui est à l’écran et les derniers éléments montrés.
-- Le joueur qui tient un agent scanne plutôt le **QR de son agent** (Maisonnée) : son téléphone ouvre une fiche que lui seul voit (vidéo, secrets, atouts, complications, seuils) et reçoit en même temps l’état de la table. À rescanner après chaque Tableau ; l’étiquette « à rescanner » signale un dossier modifié.
+- **Téléphones en direct** (Cabinet › Ouvrir le direct) : chaque joueur scanne une seule fois le **QR de son agent** (Maisonnée). Son téléphone ouvre une fiche que lui seul voit (vidéo, secrets, atouts, complications, seuils), puis suit la partie : Maison, carte, écran partagé et dossier. Rien à installer, aucun compte.
+- Le direct passe par trois relais publics gratuits (protocole MQTT : Eclipse, HiveMQ, EMQX), prévus pour des essais et sans garantie. Tout part chiffré (AES 256) et la clé n’est que dans les QR : ne les diffusez pas hors de la table. Chaque agent a sa propre clé. La console du MJ doit rester ouverte.
+- **Sans réseau, ou sans le direct** : le **QR de mise à jour** (Cabinet) emporte la Maison, la carte et les derniers éléments montrés ; le QR de l’agent est alors à rescanner après chaque Tableau.
 - **Boîte Les Agents de Dune** (Cabinet) : si vous jouez avec, le pilote affiche un encart « Sur la table » qui nomme les cartes et les plans à sortir. Sans la boîte, l’encart disparaît.
 - **Plans interactifs** : dans six Tableaux (Manufactures, Concession, Désert profond, Veine du Sud, Seuil, raid), un plan avec des pions à glisser, le ver qui approche et la tempête. L’œil le projette aux joueurs, qui voient les pions bouger. Ces deux plans sont des dessins originaux.
 - **Modifier un texte** (mode Expérimenté) : un crayon suit chaque texte modifiable. Entrée enregistre, Échap annule, et l’on peut rétablir le texte d’origine.
