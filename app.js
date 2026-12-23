@@ -991,12 +991,17 @@ function ficheHTML(p, joueur) {
    ${joueur ? '' : `<p class="petit"><b>Atout&nbsp;:</b> ${esc(p.atout)}${sys === 'melange' ? ` <span class="etiq">niveau ${nivBase(p)}</span>` : ''}</p>`}
    <p class="petit doux">${sys === 'melange' ? 'Mélange&nbsp;: pas d’achat de dés&nbsp;; tout coût se lit « 1 jeton », toute dépense donne 1 Menace.' : 'Officiel&nbsp;: Impulsion du groupe, Détermination, Menace de départ du MJ.'}</p></div>`;
 }
+const vivre = (n, oui) => { const v = n && n.querySelector('video'); if (!v) return; if (oui) { if (matchMedia('(prefers-reduced-motion: reduce)').matches && !n.matches('.force')) return; v.muted = true; const j = v.play(); if (j) j.catch(() => {}); n.classList.add('joue'); } else { v.pause(); n.classList.remove('joue', 'force'); } };
+document.addEventListener('pointerover', ev => { const n = ev.pointerType === 'mouse' && ev.target.closest && ev.target.closest('[data-vivant]'); if (n && !n.contains(ev.relatedTarget)) vivre(n, true); });
+document.addEventListener('pointerout', ev => { const n = ev.pointerType === 'mouse' && ev.target.closest && ev.target.closest('[data-vivant]'); if (n && !n.contains(ev.relatedTarget)) vivre(n, false); });
+let doigt = false; document.addEventListener('pointerdown', ev => { doigt = ev.pointerType !== 'mouse'; });
+document.addEventListener('click', ev => { const n = ev.target.closest('[data-vivant]'); if (!n || (!doigt && ev.detail)) return; const on = n.classList.contains('joue'); $$('[data-vivant].joue').forEach(x => vivre(x, false)); if (!on) { n.classList.add('force'); vivre(n, true); } });
 function vMaisonnee() {
   return `<div class="titre-onglet"><h2>Maisonnée</h2><p>Les six pré-tirés. Chaque joueur scanne le QR de son agent&nbsp;: son téléphone ouvre une fiche que lui seul voit, avec sa vidéo, ses secrets et ses atouts. ${window.__LOCAL ? 'Remontrez-lui ce QR en fin de séance, et dès que l’étiquette passe à «&nbsp;à rescanner&nbsp;»&nbsp;: il met aussi à jour la Maison, la carte et le Registre.' : 'Elle se met à jour toute seule pendant la partie.'}</p></div>
   <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">${PJ.map(p => {
     const mort = E.morts[p.id];
-    return `<div class="carte coins"><div class="rang" style="align-items:flex-start;flex-wrap:nowrap">${p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}
-     <div style="flex:1"><h3 style="margin:0">${esc(p.nom)}</h3><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.public)}</p>
+    return `<div class="carte coins"><div class="rang" style="align-items:flex-start;flex-wrap:nowrap">${p.video ? `<button class="vivant" data-vivant aria-label="Animer le portrait ${esc(deNom(p.nom))}"><video src="${esc(p.video)}" poster="${esc(p.affiche || p.imagePied)}" muted loop playsinline preload="none" tabindex="-1"></video></button>` : p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}
+     <div style="flex:1;min-width:0"><h3 style="margin:0">${esc(p.nom)}</h3><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.public)}</p>
      <div class="rang">${seg('joue:' + p.id, E.joues[p.id] ? 'oui' : 'non', [['oui', 'Joué'], ['non', 'Non joué']])}${oeil({ type: 'pj', id: p.id })}</div>${mort ? '<span class="etiq ko">mort</span>' : ''}</div></div>
      <details><summary><b>Fiche</b> <span class="petit doux">${esc(p.traits)} · Ambition&nbsp;: ${esc(p.ambition)}</span></summary>${ficheHTML(p)}</details>
      ${E.boite && MAT.agents[p.id] ? `<p class="petit" style="margin:8px 0"><b>Sur la table&nbsp;:</b> ${MAT.agents[p.id].map(c => carteM(c)).join(' ')}</p>` : ''}
@@ -1544,7 +1549,7 @@ document.addEventListener('click', ev => {
 });
 window.addEventListener('hashchange', () => location.reload());
 
-function apresRendu(o) { planDefil(); if (o === 'atlas') brancherCarte(); }
+function apresRendu(o) { planDefil(); $$('[data-vivant]:hover').forEach(n => { if (matchMedia('(hover:hover)').matches) vivre(n, true); }); if (o === 'atlas') brancherCarte(); }
 const VUES = { cabinet: vCabinet, tableau: vTableau, maison: vMaison, archives: vArchives, registre: vRegistre, maisonnee: vMaisonnee, atlas: vAtlas, visages: vVisages, puissances: vPuissances };
 window.__DUNE = { get E() { return E; }, maj, rendre, etapes, appliquer, fxTexte, encoderMaj, decoderMaj };
 demarrer();
