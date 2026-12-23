@@ -440,3 +440,7 @@ body.porte #barre,body.porte main{display:none}
 .vivant{flex:none;width:clamp(128px,38%,190px);padding:0;border:1px solid var(--or);background:#15171a;cursor:pointer;overflow:hidden;line-height:0}.vivant video{display:block;width:100%;aspect-ratio:640/1024;object-fit:cover;pointer-events:none;transition:transform .9s ease,filter .5s;filter:saturate(.8) brightness(.92)}.vivant.joue video{transform:scale(1.03);filter:none}.vivant:focus-visible{outline:3px solid var(--vin,#5b1220);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.vivant video{transition:none}.vivant.joue video{transform:none}}
 .vivant{margin-right:8px}
+
+.vivant .invite{display:block;line-height:1.25;padding:7px 4px;background:var(--papier2);border-top:1px solid var(--or);color:var(--vin,#5b1220);font:600 13px/1.25 Barlow,sans-serif;text-align:center}.vivant .invite i{font-style:normal}.vivant .doigt,.vivant .stop{display:none}
+@media (hover:none){.vivant .souris{display:none}.vivant .doigt{display:inline}.vivant.joue .doigt{display:none}.vivant.joue .stop{display:inline}}
+@media (hover:hover){.vivant.joue .souris{visibility:hidden}}

@@ -873,7 +873,8 @@
     "II": "Tu es le seul à entendre la toux de la Comtesse sous le vent, et le seul à savoir la compter. Parmi ceux que tu aimes, tu connais déjà le nom de la patiente que tu ne sauveras pas.",
     "III": "Tu as tenu la main de la Comtesse jusqu’au bout. Tu l’avais su avant tout le monde, et tu ne te pardonnes pas de l’avoir su si bien."
    },
-   "video": "img/animes/akira.mp4"
+   "video": "img/animes/akira.mp4",
+   "affiche": "img/animes/akira.webp"
   }
  ],
  "pnj": {

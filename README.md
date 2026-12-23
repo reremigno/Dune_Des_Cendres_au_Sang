@@ -5,7 +5,7 @@ Console de meneur pour *Des Cendres au Sang*, campagne Dune en trois actes (Syst
 
 > Ce dépôt contient tous les secrets du scénario. Joueurs, passez votre chemin.
 
-Version 3.7 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L’Eau des Morts*. La campagne commence par la séance zéro, dans la console elle-même : la table crée le monde natal et la Maison en cinq étapes, la fiche s’affiche en direct sur l’écran partagé, et le sceau applique tout (Domaines, Traits, vocation, fief tenu, devise sur l’écran et les téléphones). Après le Prologue, la scène d’introduction *La Hayate* apprend les règles en six leçons, une par agent : la navette familiale est sabotée en vol, et la table finit par décider si les deux héritiers voyageront encore ensemble. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur.
+Version 3.8 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L’Eau des Morts*. La campagne commence par la séance zéro, dans la console elle-même : la table crée le monde natal et la Maison en cinq étapes, la fiche s’affiche en direct sur l’écran partagé, et le sceau applique tout (Domaines, Traits, vocation, fief tenu, devise sur l’écran et les téléphones). Après le Prologue, la scène d’introduction *La Hayate* apprend les règles en six leçons, une par agent : la navette familiale est sabotée en vol, et la table finit par décider si les deux héritiers voyageront encore ensemble. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur.
 
 ## Contenu du dossier
 
