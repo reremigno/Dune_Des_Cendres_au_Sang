@@ -55,7 +55,7 @@ function E0() {
     horl: Object.fromEntries(Object.keys(HORL).map(k => [k, 0])),
     lieux, pos: {}, lieuxPerso: [],
     rel: { pnj: Object.fromEntries(PNJ_IDS.map(id => [id, PNJ_BASE[id].relation || 0])), pui: Object.fromEntries(PUI.map(p => [p.id, p.relation])) },
-    vus: { pnj: {}, pui: {} }, joues: Object.fromEntries(PJ.map(p => [p.id, p.id !== 'akira'])), morts: {},
+    vus: { pnj: {}, pui: {} }, suk: 1, joues: Object.fromEntries(PJ.map(p => [p.id, true])), morts: {},
     navette: { tenue: 0, chute: 1 }, equipes: {}, integral: false,
     pilote: null, faits: {}, intrigue: {}, tableaux: {}, textes: {}, images: {}
   };
@@ -70,6 +70,8 @@ function fusion(base, d) {
 // parties enregistrées avant la version 3 : trois Tableaux de l'Acte III partageaient l'identifiant d'un Tableau antérieur
 function chargerEtat(d) {
   const e = fusion(E0(), d);
+  // le médecin Suk rejoint les parties qui n'ont pas encore amorcé leur réserve ; ensuite, le choix du meneur prime
+  if (d && !d.suk) { if (!(d.maison || {}).amorce) e.joues.akira = true; } e.suk = 1;
   if (d && d.lieux && !d.lieux.spatioport3) {
     const base = E0();
     if (d.acte !== 'III') { ['spatioport', 'carthag', 'banquet'].forEach(k => { if (!Object.keys(d.faits || {}).some(f => f.startsWith(k + ':')) && d.lieux[k] && d.lieux[k].etat === base.lieux[k + '3'].etat) e.lieux[k] = base.lieux[k]; }); }
@@ -997,6 +999,8 @@ function vVisages() {
   const mai = ACTE.maisonnee || ['comtesse', 'hoshi'];
   const groupes = [['Maisonnée', mai], ...ACTE.tableaux.map(t => [`Tableau ${t.num} · ${t.nom}`, t.pnj.filter(id => !mai.includes(id))])].filter(g => g[1].length);
   return `<div class="titre-onglet"><h2>Visages</h2><p>Les personnages de l’acte. La jauge de relation, de −2 à +2, s’ajoute au seuil des jets d’interaction avec eux (ou s’en retranche).</p></div>
+  <h3 style="margin-top:20px">Agents</h3><div class="grille">${PJ.map(p => `<div class="carte coins pnj"><div class="rang" style="flex-wrap:nowrap;align-items:flex-start">${visage(p)}<div style="flex:1"><h3>${esc(p.nom)}</h3><div class="role">${esc(p.role)}</div>
+   <div class="rang">${oeil({ type: 'pj', id: p.id })}<span class="etiq ${E.joues[p.id] ? 'ok' : ''}">${E.joues[p.id] ? 'joué' : 'tenu par le MJ'}</span></div></div></div><p class="petit">${esc(p.public)}</p></div>`).join('')}</div>
   ${groupes.map(([g, ids]) => `<h3 style="margin-top:20px">${esc(g)}</h3><div class="grille">${ids.map(id => cartePnj(PNJ[id])).join('')}</div>`).join('')}`;
 }
 function cartePnj(p) {
@@ -1371,7 +1375,7 @@ function tiroirHTML() {
   if (o === 'maison') c = `<div class="carte coins">${maisonJoueurs()}</div><div class="carte coins" style="margin-top:14px"><h3>Horloges</h3>${horlogesJoueurs()}</div>`;
   if (o === 'atlas') { const s = etatLocalVue.selJ && TAB[etatLocalVue.selJ]; c = carteHTML(true) + (s ? `<div class="carte coins" style="margin-top:12px"><h3>${esc(s.nom)}</h3><p class="sur">${esc(s.public.type)} · ${esc(ETATS[E.lieux[s.id].etat][0])}</p><p>${esc(s.public.decor)}</p><p><b>Enjeu&nbsp;:</b> ${esc(s.public.enjeu)}</p></div>` : '') + `<div class="lieux-j">${lieuxTous().filter(l => !l.perso && E.lieux[l.id].rev).map(l => `<button class="${etatLocalVue.selJ === l.id ? 'on' : ''}" data-j="l:${l.id}"><i style="background:${(ETATS[E.lieux[l.id].etat] || ETATS.neutre)[1]}"></i>${esc(l.nom)}</button>`).join('')}</div>`; }
   if (o === 'visages') { const ids = Object.keys(E.vus.pnj), rangee = (img, nom, sous, t) => `<div class="carte coins"><div class="rang" style="flex-wrap:nowrap;align-items:flex-start">${img}<div><h3 style="margin:0">${esc(nom)}</h3>${sous ? `<p class="doux" style="margin:2px 0"><i>${esc(sous)}</i></p>` : ''}${t ? `<p class="petit" style="margin:4px 0 0">${esc(t)}</p>` : ''}</div></div></div>`;
-    c = `<h2>La Maisonnée</h2><div class="grille">${PJ.filter(p => E.joues[p.id]).map(p => rangee(visage(p), p.nom, p.role, p.public)).join('')}</div>
+    c = `<h2>La Maisonnée</h2><div class="grille">${PJ.filter(p => E.joues[p.id] || p.id === 'akira').map(p => rangee(visage(p), p.nom, p.role, p.public)).join('')}</div>
      <h2>Ceux que vous avez rencontrés</h2>${ids.length ? `<div class="grille">${ids.map(id => PNJ[id]).filter(Boolean).map(p => rangee(visage(p), p.nom, p.rolePublic || p.role, p.public)).join('')}</div>` : '<p class="doux">Personne, pour l’instant.</p>'}
      <h2>Les Puissances</h2><div class="grille">${PUI.filter(p => !p.actes || p.actes.includes(ACTE.num)).map(p => rangee(emblem(p.id), p.nom, ACTE.num !== 'I' && p.sousApres || p.sous)).join('')}</div>`; }
   if (o === 'registre') { const R = [...E.registre].reverse(); c = R.length ? R.map(r => `<button class="tcarte" style="grid-template-columns:minmax(0,1fr)" data-j="revoir" data-r='${esc(JSON.stringify({ type: r.type, id: r.id, sub: r.sub, part: r.part, src: r.src, legende: r.legende }))}'><b>${esc(r.titre)}</b></button>`).join('') : '<p class="doux">Rien n’a encore été montré.</p>'; }
