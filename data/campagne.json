@@ -1712,5 +1712,19 @@
     "Botte, déclarée avant le jet, difficulté 3 : elle compte double. Ratée, l’adversaire marque 1."
    ]
   }
- ]
+ ],
+ "note": {
+  "titre": "Note d’intention",
+  "signe": "Aurélien Cador",
+  "texte": [
+   "J’aime profondément l’univers de Dune : le livre de Herbert, les films de Villeneuve, et même le vieux film des années 1980. Le jeu de rôle <i>Aventures dans l’Imperium</i> est magnifique.",
+   "Mais comment faire jouer des personnages aussi puissants sans qu’ils roulent sur le scénario ? Je pensais trouver la réponse dans la boîte des <i>Agents de Dune</i>. Le scénario y est malheureusement assez pauvre.",
+   "J’ai donc voulu mettre ce très beau matériel de jeu au service d’une histoire plus ambitieuse, qui permette de suivre la trame de Herbert tout en gardant sa liberté.",
+   "Je vous propose un monde ouvert."
+  ],
+  "ia": {
+   "titre": "L’usage de l’IA",
+   "texte": "J’ai utilisé l’intelligence artificielle pour créer la console, relire et mettre en page les scénarios, tester les règles et réaliser les illustrations."
+  }
+ }
 }

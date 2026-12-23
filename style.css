@@ -385,3 +385,16 @@ body.porte #barre,body.porte main{display:none}
 #fen .qr canvas,#fen .qr img{width:100%!important;height:auto!important;image-rendering:pixelated}
 @media (min-width:901px){.proj .lire,.proj.recit .lire{font-size:clamp(17px,min(1.55vw,2.35vh),24px)}}
 .seg{flex-wrap:wrap;max-width:100%}
+
+/* note d'intention */
+#note{max-width:min(600px,94vw)}
+#note .corps{padding:22px clamp(18px,5vw,38px) 26px;font-family:"EB Garamond",Georgia,serif;font-size:20px;line-height:1.5}
+#note .corps p{margin:0 0 14px}
+#note .corps p:first-child::first-letter{font-family:Cinzel,serif;font-weight:700;font-size:3.1em;line-height:.8;float:left;padding:6px 8px 0 0;color:var(--lie,#5c1720)}
+#note .signe{text-align:right;font-style:italic}
+#note .corps .b{width:100%;min-height:48px;font-size:18px}
+.lien-note{display:block;margin:14px auto 0;padding:10px 14px;min-height:44px;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:600px){#note .corps{font-size:18px;line-height:1.42;max-height:80vh;padding-top:18px}#note .corps p{margin-bottom:11px}}
+#note .ia{border-top:1px solid var(--filet);margin:4px 0 6px;padding-top:12px;font-size:.88em}
+#note .ia h4{margin:0 0 4px;font-size:1.05em;color:var(--vin)}
+#note .ia p:first-child::first-letter{all:unset}

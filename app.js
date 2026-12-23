@@ -271,12 +271,17 @@ function ongletsBords() { const n = $('#onglets'); if (!n) return; n.classList.t
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'onglets') ongletsBords(); }, true);
 window.addEventListener('resize', ongletsBords);
 // l'adresse nue ne livre plus les secrets : chacun dit d'abord qui il est
+function ouvrirNote() { const d = $('#note'), N = CAMP.note; if (!d || d.open) return; d.querySelector('h3').textContent = N.titre;
+  d.querySelector('.corps').innerHTML = N.texte.map(x => `<p>${x}</p>`).join('') + `<p class="signe">${esc(N.signe)}</p><div class="ia"><h4>${esc(N.ia.titre)}</h4><p>${esc(N.ia.texte)}</p></div><button class="b plein" data-fermer>Entrer dans la campagne</button>`;
+  try { localStorage.setItem('dune-note', '1'); } catch (e) {} d.showModal(); d.querySelector('.corps').scrollTop = 0; }
+document.addEventListener('click', ev => { if (ev.target.closest('[data-note]')) ouvrirNote(); });
+{ let vue = null; try { vue = localStorage.getItem('dune-note'); } catch (e) {} if (!vue && !/^#agents-maj-/.test(location.hash)) setTimeout(ouvrirNote, 0); }
 let ROLE = null; try { ROLE = localStorage.getItem('dune-role'); } catch (e) {}
 function porte() {
   if (ROLE === 'mj') { document.body.classList.remove('porte'); const p = $('#porte'); if (p) p.remove(); return false; }
   document.body.classList.add('porte');
   if (!$('#porte')) { const d = document.createElement('div'); d.id = 'porte'; document.body.appendChild(d);
-    d.innerHTML = `<div class="carte coins"><img src="img/blason/loup.png" alt=""><div class="sur">Une tragédie en trois actes</div><h1>Des Cendres au Sang</h1><p>Vous venez jouer, ou mener la partie&nbsp;?</p><button class="b plein" data-porte="joueur">Je suis joueur</button><button class="b" data-porte="mj">Je mène la partie</button><p class="petit doux">La console du meneur contient tous les secrets de la campagne. La lire avant de jouer gâche l’histoire.</p></div>`; }
+    d.innerHTML = `<div class="carte coins"><img src="img/blason/loup.png" alt=""><div class="sur">Une tragédie en trois actes</div><h1>Des Cendres au Sang</h1><p>Vous venez jouer, ou mener la partie&nbsp;?</p><button class="b plein" data-porte="joueur">Je suis joueur</button><button class="b" data-porte="mj">Je mène la partie</button><p class="petit doux">La console du meneur contient tous les secrets de la campagne. La lire avant de jouer gâche l’histoire.</p><button class="lien-note" data-note>Lire la note d’intention</button></div>`; }
   return true;
 }
 document.addEventListener('click', ev => { const b = ev.target.closest('[data-porte]'); if (!b) return;
@@ -1365,7 +1370,7 @@ function tiroirHTML() {
      <h2>Les Puissances</h2><div class="grille">${PUI.filter(p => !p.actes || p.actes.includes(ACTE.num)).map(p => rangee(emblem(p.id), p.nom, ACTE.num !== 'I' && p.sousApres || p.sous)).join('')}</div>`; }
   if (o === 'registre') { const R = [...E.registre].reverse(); c = R.length ? R.map(r => `<button class="tcarte" style="grid-template-columns:minmax(0,1fr)" data-j="revoir" data-r='${esc(JSON.stringify({ type: r.type, id: r.id, sub: r.sub, part: r.part, src: r.src, legende: r.legende }))}'><b>${esc(r.titre)}</b></button>`).join('') : '<p class="doux">Rien n’a encore été montré.</p>'; }
   if (o === 'revoir') c = `<div>${projection(etatLocalVue.revoir)}</div>`;
-  return `${devise() && o === 'maison' ? `<p class="devise">Maison Nagara${mondeNatal() ? ' de ' + esc(mondeNatal()) : ''} · «${NB}${esc(devise())}${NB}»</p>` : ''}<div class="onglets-j">${tabs.map(([k, n]) => `<button class="b ${o === k ? 'plein' : ''}" data-j="t:${k}">${n}</button>`).join('')}</div>${c}`;
+  return `${devise() && o === 'maison' ? `<p class="devise">Maison Nagara${mondeNatal() ? ' de ' + esc(mondeNatal()) : ''} · «${NB}${esc(devise())}${NB}»</p>` : ''}<div class="onglets-j">${tabs.map(([k, n]) => `<button class="b ${o === k ? 'plein' : ''}" data-j="t:${k}">${n}</button>`).join('')}</div>${c}<button class="lien-note" data-note>Note d’intention</button>`;
 }
 function secretHTML(id, code) {
   const p = PJID[id];
