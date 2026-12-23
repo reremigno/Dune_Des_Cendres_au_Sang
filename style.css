@@ -398,3 +398,15 @@ body.porte #barre,body.porte main{display:none}
 #note .ia{border-top:1px solid var(--filet);margin:4px 0 6px;padding-top:12px;font-size:.88em}
 #note .ia h4{margin:0 0 4px;font-size:1.05em;color:var(--vin)}
 #note .ia p:first-child::first-letter{all:unset}
+/* présentation de l'univers */
+#note.monde{max-width:min(680px,94vw)}
+#note.monde h4{margin:20px 0 6px;color:var(--vin);font-size:1.12em}
+#note.monde .corps p:not(:first-child)::first-letter{all:unset}
+.frise{list-style:none;margin:8px 0 20px;padding:0 0 0 20px;border-left:2px solid var(--or)}
+.frise li{position:relative;padding:0 0 14px}.frise li:last-child{padding-bottom:0}
+.frise li::before{content:"";position:absolute;left:-27px;top:.45em;width:12px;height:12px;background:var(--papier);border:2px solid var(--or);transform:rotate(45deg);box-sizing:border-box}
+.frise b{font-family:var(--titre);font-size:.92em;color:var(--vin)}.frise span{display:block;line-height:1.35}
+.frise .ici{background:var(--papier2);margin:0 0 14px -8px;padding:8px 12px 10px 8px;border:1px solid var(--vin)}
+.frise .ici::before{left:-21px;top:.9em;background:var(--vin);border-color:var(--vin)}
+.frise em{font-style:normal;font-size:.78em;background:var(--vin);color:var(--surVin);padding:2px 8px;margin-left:10px}
+.liens-note{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}.liens-note .lien-note{margin:14px 0 0}

@@ -271,11 +271,17 @@ function ongletsBords() { const n = $('#onglets'); if (!n) return; n.classList.t
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'onglets') ongletsBords(); }, true);
 window.addEventListener('resize', ongletsBords);
 // l'adresse nue ne livre plus les secrets : chacun dit d'abord qui il est
-function ouvrirNote() { const d = $('#note'), N = CAMP.note; if (!d || d.open) return; d.querySelector('h3').textContent = N.titre;
+function ouvrirNote() { const d = $('#note'), N = CAMP.note; if (!d || d.open) return; d.className = ''; d.querySelector('h3').textContent = N.titre;
   d.querySelector('.corps').innerHTML = N.texte.map(x => `<p>${x}</p>`).join('') + `<p class="signe">${esc(N.signe)}</p><div class="ia"><h4>${esc(N.ia.titre)}</h4><p>${esc(N.ia.texte)}</p></div><button class="b plein" data-fermer>Entrer dans la campagne</button>`;
   try { localStorage.setItem('dune-note', '1'); } catch (e) {} d.showModal(); d.querySelector('.corps').scrollTop = 0; }
-document.addEventListener('click', ev => { if (ev.target.closest('[data-note]')) ouvrirNote(); });
-{ let vue = null; try { vue = localStorage.getItem('dune-note'); } catch (e) {} if (!vue && !/^#agents-maj-/.test(location.hash)) setTimeout(ouvrirNote, 0); }
+function ouvrirMonde() { const d = $('#note'), M = CAMP.monde; if (!d || d.open) return; d.className = 'monde'; d.querySelector('h3').textContent = M.titre;
+  d.querySelector('.corps').innerHTML = `<p>${esc(M.intro)}</p>` + M.sections.map(([t, l]) => `<h4>${esc(t)}</h4>${l.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')
+    + `<h4>Où l’on se trouve</h4><ol class="frise">${M.chrono.map(([a, x, acte]) => [a, x, acte === ACTE.num]).map(([a, x, ici]) => `<li${ici ? ' class="ici"' : ''}><b>${esc(a)}</b>${ici ? '<em>Vous êtes ici</em>' : ''}<span>${esc(x)}</span></li>`).join('')}</ol><button class="b plein" data-fermer>${AGENTS ? 'Rejoindre la partie' : 'Fermer'}</button>`;
+  if (AGENTS) try { localStorage.setItem('dune-monde', '1'); } catch (e) {} d.showModal(); d.querySelector('.corps').scrollTop = 0; }
+document.addEventListener('click', ev => { if (ev.target.closest('[data-note]')) ouvrirNote(); if (ev.target.closest('[data-monde]')) ouvrirMonde(); });
+{ let vue = null, role = null; try { vue = localStorage.getItem(AGENTS ? 'dune-monde' : 'dune-note'); role = localStorage.getItem('dune-role'); } catch (e) {}
+  // l'écran projeté depuis l'ordinateur du meneur ne s'ouvre jamais sur une note
+  if (!vue && !(AGENTS && role === 'mj') && !/^#agents-maj-/.test(location.hash)) setTimeout(AGENTS ? ouvrirMonde : ouvrirNote, 0); }
 let ROLE = null; try { ROLE = localStorage.getItem('dune-role'); } catch (e) {}
 function porte() {
   if (ROLE === 'mj') { document.body.classList.remove('porte'); const p = $('#porte'); if (p) p.remove(); return false; }
@@ -344,7 +350,7 @@ function vCabinet() {
   <div class="carte coins" style="margin-top:16px"><div class="deux">
    <div><h3>Écran des Agents</h3>
     <p>Ouvrez cette adresse sur l’ordinateur relié au vidéoprojecteur. Les joueurs y voient ce que vous leur montrez, et rien d’autre.</p>
-    <div class="rang"><a class="b plein" href="${esc(lienAgents())}" target="_blank" rel="noopener">Ouvrir l’écran des Agents</a><button class="b" data-act="copierLien">Copier l’adresse</button></div>
+    <div class="rang"><a class="b plein" href="${esc(lienAgents())}" target="_blank" rel="noopener">Ouvrir l’écran des Agents</a><button class="b" data-act="copierLien">Copier l’adresse</button><button class="b" data-monde>Lire la présentation des joueurs</button></div>
     <p class="petit doux">Adresse publique de la console (à remplir seulement si vous hébergez la console ailleurs)&nbsp;:</p>
     <input id="adresse" value="${esc(E.adresse)}" placeholder="https://claude.ai/…" style="width:100%;padding:8px;border:1px solid var(--filet);background:var(--papier2)">
     <div class="rang"><button class="b petit" data-act="adresse">Enregistrer l’adresse</button></div>
@@ -1308,7 +1314,7 @@ function rendreAgents() {
 }
 function accueilHTML() {
   return `<div class="accueil"><img class="loup" src="img/blason/loup.png" alt=""><div class="sur">Des Cendres au Sang · une tragédie en trois actes</div><h1>Acte ${ACTE.num} · ${esc(ACTE.titre)}</h1>${devise() ? `<p class="devise">«${NB}${esc(devise())}${NB}»</p>` : ''}<p class="doux"><i>${esc(ACTE.sous)}</i></p>
-   <hr class="filet"><div class="qr" data-qr="${esc(lienAgents())}" data-qrw="170"></div><p class="petit doux grand-ecran">Scannez pour suivre la partie sur votre téléphone.</p><p class="doux petit-ecran">${window.__LOCAL ? 'Votre téléphone est prêt. Scannez le QR de mise à jour quand le MJ le montre&nbsp;: Maison, carte et Registre suivront.' : 'Votre téléphone suit la partie. Ce que le MJ montre apparaîtra ici.'}</p></div>`;
+   <hr class="filet"><div class="qr" data-qr="${esc(lienAgents())}" data-qrw="170"></div><p class="petit doux grand-ecran">Scannez pour suivre la partie sur votre téléphone.</p><p class="doux petit-ecran">${window.__LOCAL ? 'Votre téléphone est prêt. Scannez le QR de mise à jour quand le MJ le montre&nbsp;: Maison, carte et Registre suivront.' : 'Votre téléphone suit la partie. Ce que le MJ montre apparaîtra ici.'}</p><button class="b" data-monde>Découvrir l’univers de Dune</button></div>`;
 }
 function paras(l) { let premier = true; return l.map(x => { if (x === '◈') return '<p class="sep">◈ ◈ ◈</p>'; const h = premier && /^[A-Za-zÀ-ÖØ-öø-ÿŒœ]/.test(x) ? `<span class="lettrine">${esc(x[0])}</span>${esc(x.slice(1))}` : esc(x); premier = false; return `<p>${h}</p>`; }).join(''); }
 function projection(m) {
@@ -1370,7 +1376,7 @@ function tiroirHTML() {
      <h2>Les Puissances</h2><div class="grille">${PUI.filter(p => !p.actes || p.actes.includes(ACTE.num)).map(p => rangee(emblem(p.id), p.nom, ACTE.num !== 'I' && p.sousApres || p.sous)).join('')}</div>`; }
   if (o === 'registre') { const R = [...E.registre].reverse(); c = R.length ? R.map(r => `<button class="tcarte" style="grid-template-columns:minmax(0,1fr)" data-j="revoir" data-r='${esc(JSON.stringify({ type: r.type, id: r.id, sub: r.sub, part: r.part, src: r.src, legende: r.legende }))}'><b>${esc(r.titre)}</b></button>`).join('') : '<p class="doux">Rien n’a encore été montré.</p>'; }
   if (o === 'revoir') c = `<div>${projection(etatLocalVue.revoir)}</div>`;
-  return `${devise() && o === 'maison' ? `<p class="devise">Maison Nagara${mondeNatal() ? ' de ' + esc(mondeNatal()) : ''} · «${NB}${esc(devise())}${NB}»</p>` : ''}<div class="onglets-j">${tabs.map(([k, n]) => `<button class="b ${o === k ? 'plein' : ''}" data-j="t:${k}">${n}</button>`).join('')}</div>${c}<button class="lien-note" data-note>Note d’intention</button>`;
+  return `${devise() && o === 'maison' ? `<p class="devise">Maison Nagara${mondeNatal() ? ' de ' + esc(mondeNatal()) : ''} · «${NB}${esc(devise())}${NB}»</p>` : ''}<div class="onglets-j">${tabs.map(([k, n]) => `<button class="b ${o === k ? 'plein' : ''}" data-j="t:${k}">${n}</button>`).join('')}</div>${c}<div class="liens-note"><button class="lien-note" data-monde>L’univers de Dune</button><button class="lien-note" data-note>Note d’intention</button></div>`;
 }
 function secretHTML(id, code) {
   const p = PJID[id];

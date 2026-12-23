@@ -1726,5 +1726,76 @@
    "titre": "L’usage de l’IA",
    "texte": "J’ai utilisé l’intelligence artificielle pour créer la console, relire et mettre en page les scénarios, tester les règles et réaliser les illustrations."
   }
+ },
+ "monde": {
+  "titre": "Bienvenue dans l’Imperium",
+  "intro": "Pas besoin d’avoir lu Frank Herbert pour jouer. Voici ce que sait n’importe quel serviteur d’une Maison noble. Le reste, vous l’apprendrez en jouant.",
+  "sections": [
+   [
+    "Un empire sans ordinateurs",
+    [
+     "L’action se passe dans un avenir très lointain. L’humanité s’est répandue sur d’innombrables mondes, et les gouverne comme au Moyen Âge : des seigneurs, des fiefs, des serments.",
+     "Autrefois, elle s’est révoltée contre ses machines pensantes et les a détruites. Cette guerre sainte, le Jihad butlérien, a laissé un interdit : nul ne construira une machine qui imite l’esprit humain. On dresse donc des hommes et des femmes à la remplacer. Les Mentats calculent. Les Sœurs du Bene Gesserit lisent les corps et les mensonges. Les médecins de l’école Suk sont conditionnés à ne jamais nuire à leur patient."
+    ]
+   ],
+   [
+    "Ceux qui tiennent l’univers",
+    [
+     "L’Empereur Padishah, Shaddam IV, de la Maison Corrino, règne depuis Kaitain. Ses soldats, les Sardaukar, font peur à tout le monde. Face à lui, les Maisons nobles siègent au Landsraad : aucune ne peut lui tenir tête seule, mais unies, elles le pourraient.",
+     "La Guilde spatiale transporte tout le monde et n’appartient à personne : sans ses navigateurs, on ne quitte pas son monde. Le CHOM, enfin, est la compagnie où chacun a ses parts et ses dettes."
+    ]
+   ],
+   [
+    "L’épice",
+    [
+     "Le Mélange, qu’on appelle l’épice, prolonge la vie et aiguise l’esprit. Les navigateurs de la Guilde en ont besoin pour trouver leur route entre les étoiles. On ne le récolte que sur une seule planète : Arrakis, aussi nommée Dune. Un désert sans pluie, des vers de sable longs de plusieurs centaines de mètres, et un peuple que l’on connaît mal, les Fremen. La Maison Harkonnen exploite ce monde, et le pressure."
+    ]
+   ],
+   [
+    "Comment on s’y bat",
+    [
+     "Un bouclier corporel arrête tout ce qui va vite. Seule une lame lente le traverse : on a donc rangé les fusils et rappris l’escrime. Tirer au laser sur un bouclier peut tuer le tireur avec sa cible. Restent le poison, l’otage, le mariage, et la rétribution dans les formes, qu’on appelle le kanly."
+    ]
+   ],
+   [
+    "Vous, la Maison Nagara",
+    [
+     "Une Maison mineure, un loup blanc sur champ noir et indigo, et un monde natal que votre table va inventer. Vous incarnez l’héritière, son frère et ceux qui les servent : la Mentat, la Sœur, le maître d’armes, le médecin.",
+     "Vous n’êtes pas les héros du roman. Vous vivez dans le même univers, une vingtaine d’années plus tôt, et vous n’avez pas la taille des puissants que vous allez croiser. À vous de voir jusqu’où cela vous mène."
+    ]
+   ]
+  ],
+  "chrono": [
+   [
+    "201 à 108 avant la Guilde",
+    "Le Jihad butlérien détruit les machines pensantes."
+   ],
+   [
+    "An 0",
+    "La Guilde spatiale est fondée. Le calendrier part de là : on compte les années « après la Guilde »."
+   ],
+   [
+    "10111",
+    "Les Harkonnen reçoivent l’exploitation d’Arrakis."
+   ],
+   [
+    "10156",
+    "Shaddam IV monte sur le trône."
+   ],
+   [
+    "Vers 10171",
+    "Votre campagne commence, sur le monde natal des Nagara.",
+    "I"
+   ],
+   [
+    "10175",
+    "Naissance de Paul Atréides, le futur héros du roman."
+   ],
+   [
+    "10191",
+    "Première page de Dune, le roman de Herbert. Votre histoire l’aura rejoint.",
+    "III"
+   ]
+  ]
  }
 }
