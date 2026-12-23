@@ -1354,7 +1354,7 @@ function rendreAgents() {
   qrs($('#scene'));
 }
 const ANIME = () => matchMedia('(min-width:901px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-function grandPj(p) { const img = `<img class="grand" src="${esc(p.imagePied)}" alt="">`; return p.video && ANIME() ? `<div class="anime"><video class="grand" src="${esc(p.video)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.nom)}"></video></div>` : img; }
+function grandPj(p) { const img = `<img class="grand" src="${esc(p.imagePied)}" alt="">`; return p.video && ANIME() ? `<div class="anime"><video class="grand" src="${esc(p.video)}" autoplay muted loop playsinline preload="auto" poster="${esc(p.affiche || p.imagePied)}" aria-label="${esc(p.nom)}"></video></div>` : img; }
 document.addEventListener('error', ev => { const v = ev.target; if (v.tagName === 'VIDEO' && v.closest('.anime')) { const p = PJ.find(x => x.video === v.getAttribute('src')); if (p) v.closest('.anime').outerHTML = `<img class="grand" src="${esc(p.imagePied)}" alt="">`; } }, true);
 function accueilHTML() {
   return `<div class="accueil"><img class="loup" src="img/blason/loup.png" alt=""><div class="sur">Des Cendres au Sang · une tragédie en trois actes</div><h1>Acte ${ACTE.num} · ${esc(ACTE.titre)}</h1>${devise() ? `<p class="devise">«${NB}${esc(devise())}${NB}»</p>` : ''}<p class="doux"><i>${esc(ACTE.sous)}</i></p>
@@ -1427,7 +1427,7 @@ function secretHTML(id, code) {
   if (!p || code !== codeSecret(id)) return '<div class="carte"><p>Ce QR ne correspond à aucun dossier.</p></div>';
   const d = dossier(id), sys = E.systeme, C5 = { analyse: 'Analyse', combat: 'Combat', discipline: 'Discipline', mobilite: 'Mobilité', rhetorique: 'Rhétorique' }, bouge = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   return interTelHTML(id) + `<div class="carte coins fiche-perso">
-   ${p.video && bouge ? `<div class="anime perso"><video class="grand" src="${esc(p.video)}" poster="${esc(p.imagePied || p.image)}" autoplay muted loop playsinline aria-label="${esc(p.nom)}"></video></div>` : p.imagePied ? `<img class="pied" src="${esc(p.imagePied)}" alt="">` : ''}
+   ${p.video && bouge ? `<div class="anime perso"><video class="grand" src="${esc(p.video)}" poster="${esc(p.affiche || p.imagePied || p.image)}" autoplay muted loop playsinline aria-label="${esc(p.nom)}"></video></div>` : p.imagePied ? `<img class="pied" src="${esc(p.imagePied)}" alt="">` : ''}
    <div class="sur">Dossier personnel · pour vous seul</div><h2 style="margin:0">${esc(p.nom)}</h2><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.traits)} · Ambition&nbsp;: ${esc(p.ambition)}</p>
    ${window.__LOCAL ? `<p class="petit doux">${d.recu ? 'Reçu le ' + new Date(d.recu).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '. ' : ''}Rescannez votre QR auprès du MJ pour recevoir la suite.</p>` : ''}
    <h3>Ce que vous seul savez</h3>${secretsDe(p).reverse().map(s => `<div class="spoiler"><b>${esc(s.titre)}</b><p>${esc(s.t)}</p></div>`).join('')}

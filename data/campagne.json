@@ -550,7 +550,9 @@
    "secrets": {
     "II": "L’Empire vient de vous envoyer sur le monde même dont parlent tes dossiers. L’arme qui ne se voit pas entre dans la maison de celui qu’elle peut tuer. Toi seul mesures à quel point vous êtes proches du but, et du bourreau.",
     "III": "Sourire à des gens dont tu connais la date : tu y arrives mieux que les autres. C’est ce qui t’effraie, et tu ne l’avoueras pas."
-   }
+   },
+   "video": "img/animes/jiro.mp4",
+   "affiche": "img/animes/jiro.webp"
   },
   {
    "id": "alice",
