@@ -400,8 +400,8 @@ body.porte #barre,body.porte main{display:none}
 #note .ia p:first-child::first-letter{all:unset}
 /* présentation de l'univers */
 #note.monde{max-width:min(680px,94vw)}
-#note.monde h4{margin:20px 0 6px;color:var(--vin);font-size:1.12em}
-#note.monde .corps p:not(:first-child)::first-letter{all:unset}
+#note .corps>h4{margin:20px 0 6px;color:var(--vin);font-size:1.12em}
+#note .corps p:not(:first-child)::first-letter{all:unset}
 .frise{list-style:none;margin:8px 0 20px;padding:0 0 0 20px;border-left:2px solid var(--or)}
 .frise li{position:relative;padding:0 0 14px}.frise li:last-child{padding-bottom:0}
 .frise li::before{content:"";position:absolute;left:-27px;top:.45em;width:12px;height:12px;background:var(--papier);border:2px solid var(--or);transform:rotate(45deg);box-sizing:border-box}

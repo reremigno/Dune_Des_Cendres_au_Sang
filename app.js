@@ -272,7 +272,7 @@ document.addEventListener('scroll', e => { if (e.target && e.target.id === 'ongl
 window.addEventListener('resize', ongletsBords);
 // l'adresse nue ne livre plus les secrets : chacun dit d'abord qui il est
 function ouvrirNote() { const d = $('#note'), N = CAMP.note; if (!d || d.open) return; d.className = ''; d.querySelector('h3').textContent = N.titre;
-  d.querySelector('.corps').innerHTML = N.texte.map(x => `<p>${x}</p>`).join('') + `<p class="signe">${esc(N.signe)}</p><div class="ia"><h4>${esc(N.ia.titre)}</h4><p>${esc(N.ia.texte)}</p></div><button class="b plein" data-fermer>Entrer dans la campagne</button>`;
+  d.querySelector('.corps').innerHTML = N.texte.map(x => `<p>${x}</p>`).join('') + N.suite.map(([t, l]) => `<h4>${esc(t)}</h4>${l.map(x => `<p>${esc(x)}</p>`).join('')}`).join('') + `<p class="signe">${esc(N.signe)}</p><div class="ia"><h4>${esc(N.ia.titre)}</h4><p>${esc(N.ia.texte)}</p></div><button class="b plein" data-fermer>Entrer dans la campagne</button>`;
   try { localStorage.setItem('dune-note', '1'); } catch (e) {} d.showModal(); d.querySelector('.corps').scrollTop = 0; }
 function ouvrirMonde() { const d = $('#note'), M = CAMP.monde; if (!d || d.open) return; d.className = 'monde'; d.querySelector('h3').textContent = M.titre;
   d.querySelector('.corps').innerHTML = `<p>${esc(M.intro)}</p>` + M.sections.map(([t, l]) => `<h4>${esc(t)}</h4>${l.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')

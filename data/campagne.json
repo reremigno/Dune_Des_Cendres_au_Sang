@@ -1722,6 +1722,22 @@
    "J’ai donc voulu mettre ce très beau matériel de jeu au service d’une histoire plus ambitieuse, qui permette de suivre la trame de Herbert tout en gardant sa liberté.",
    "Je vous propose un monde ouvert."
   ],
+  "suite": [
+   [
+    "Mes règles simplifiées",
+    [
+     "J’ai allégé les règles officielles pour que rien ne freine la table. On lance toujours 2d20, et une seule ressource remplace l’Impulsion, la Détermination et l’achat de dés : le Mélange. La Maison en a peu, il ne revient jamais tout seul, et chaque jeton dépensé donne un point de Menace au meneur.",
+     "C’est ma réponse à la question de la puissance : les personnages peuvent presque tout, mais ils le paient. Si vous préférez les règles officielles, un réglage du Cabinet convertit les jets et les talents."
+    ]
+   ],
+   [
+    "La console",
+    [
+     "Le meneur choisit son guidage. En mode Débutant, la console le conduit pas à pas : quoi lire, quel jet demander, quelles conséquences appliquer. En mode Expérimenté, tout s’ouvre : les Tableaux dans l’ordre qu’il veut, les textes, les lieux et les images à sa main. Dans les deux cas, elle tient les comptes, et Krell, le Mentat de service, donne son avis quand on le lui demande.",
+     "Les joueurs ne voient que ce que le meneur décide de montrer, sur l’écran projeté ou sur leur téléphone. Ils y retrouvent leur fiche, leur Maison, l’Atlas et les visages déjà rencontrés."
+    ]
+   ]
+  ],
   "ia": {
    "titre": "L’usage de l’IA",
    "texte": "J’ai utilisé l’intelligence artificielle pour créer la console, relire et mettre en page les scénarios, tester les règles et réaliser les illustrations."
