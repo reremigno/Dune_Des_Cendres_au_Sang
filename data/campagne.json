@@ -632,7 +632,9 @@
    "secrets": {
     "II": "Le Chapitre savait avant l’Empereur que les Nagara viendraient ici. Marie est à Arrakeen, derrière l’un de ces murs. Reste à savoir ce que tes deux maîtres attendent de toi, et ce que tu leur tairas.",
     "III": "Sur la terrasse, Marie t’a prévenue : le Chapitre s’intéresse à la maison qui vient. Tu as gardé cette phrase pour toi. Tu servais deux maîtres ; en voici bientôt trois."
-   }
+   },
+   "video": "img/animes/alice.mp4",
+   "affiche": "img/animes/alice.webp"
   },
   {
    "id": "natalia",
