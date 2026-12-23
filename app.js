@@ -56,7 +56,7 @@ function E0() {
     lieux, pos: {}, lieuxPerso: [],
     rel: { pnj: Object.fromEntries(PNJ_IDS.map(id => [id, PNJ_BASE[id].relation || 0])), pui: Object.fromEntries(PUI.map(p => [p.id, p.relation])) },
     vus: { pnj: {}, pui: {} }, suk: 1, joues: Object.fromEntries(PJ.map(p => [p.id, true])), morts: {},
-    navette: { tenue: 0, chute: 1 }, equipes: {}, integral: false,
+    navette: { tenue: 0, chute: 1 }, equipes: {}, dossiers: {}, integral: false,
     pilote: null, faits: {}, intrigue: {}, tableaux: {}, textes: {}, images: {}
   };
 }
@@ -87,11 +87,11 @@ function chargerEtat(d) {
   if (e.pilote && e.pilote.cle !== 'navette' && !['prologue', 'cloture'].includes(e.pilote.cle) && !(ACTES[e.acte] || ACTES.I).tableaux.some(t => t.id === e.pilote.cle)) e.pilote = null;
   return e;
 }
-let E = E0(), db = null, lu = false, enVol = false, encore = false, LOCAL_MAJ = null;
+let E = E0(), db = null, lu = false, enVol = false, encore = false, LOCAL_MAJ = null, PERSO = null;
 const etatLocalVue = { onglet: 'tableau', sel: null, edition: false, lecteur: null, tiroir: null, dernierMontre: 0 };
 try { const o = localStorage.getItem('dune-onglet'); if (o) etatLocalVue.onglet = o; } catch (e) {}
 
-function poserMaj() { E = fusion(E0(), LOCAL_MAJ); choisirActe(); if (E._registre) { E.registre = E._registre.map(c => { const m = lireM(c); let titre = ''; try { titre = titreMontre(m); } catch (e) {} return { ...m, k: uid(), titre, ts: 0 }; }).filter(r => r.titre); delete E._registre; } return E; }
+function poserMaj() { E = fusion(E0(), LOCAL_MAJ); if (PERSO && maFiche && PERSO.id === maFiche[0]) E.dossiers[PERSO.id] = PERSO.d; choisirActe(); if (E._registre) { E.registre = E._registre.map(c => { const m = lireM(c); let titre = ''; try { titre = titreMontre(m); } catch (e) {} return { ...m, k: uid(), titre, ts: 0 }; }).filter(r => r.titre); delete E._registre; } return E; }
 async function demarrer() {
   appliquerTheme();
   if (AGENTS) document.body.classList.add('agents');
@@ -99,7 +99,12 @@ async function demarrer() {
   // lien de mise à jour par QR (édition autonome, téléphones)
   const m = location.hash.match(/^#agents-maj-([A-Za-z0-9_-]+)$/);
   if (m) { try { LOCAL_MAJ = decoderMaj(m[1]); localStorage.setItem('dune-maj', m[1]); toast('État de la partie mis à jour'); } catch (e) {} }
-  else { try { const s = localStorage.getItem('dune-maj'); if (s) LOCAL_MAJ = decoderMaj(s); } catch (e) {} }
+  else {
+    // QR personnel : dossier du joueur et état de la table, d'un seul scan ; l'adresse est ensuite nettoyée pour qu'un rechargement ne ramène pas un état périmé
+    const q = location.hash.match(/^#secret-([a-z]+)-([a-z0-9]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
+    if (q && q[2] === codeSecret(q[1])) try { decoderMaj(q[3]); const d = persoLire(q[4]); localStorage.setItem('dune-maj', q[3]); localStorage.setItem('dune-perso', JSON.stringify({ id: q[1], d })); history.replaceState(null, '', location.pathname + location.search + '#secret-' + q[1] + '-' + q[2]); toast('Votre dossier est à jour'); } catch (e) { toast('Ce QR est illisible, rescannez-le.'); }
+    try { const s = localStorage.getItem('dune-maj'); if (s) LOCAL_MAJ = decoderMaj(s); PERSO = JSON.parse(localStorage.getItem('dune-perso') || 'null'); } catch (e) {}
+  }
   try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
   if (!db) { lu = true; const s = lireSecours(); if (s) E = chargerEtat(s); else if (AGENTS && LOCAL_MAJ) E = poserMaj(); rendre(); return; }
   const delai = setTimeout(() => { if (!lu) toast('La base partagée tarde à répondre…'); }, 10000);
@@ -356,7 +361,7 @@ function vCabinet() {
     <p class="petit doux">Adresse publique de la console (à remplir seulement si vous hébergez la console ailleurs)&nbsp;:</p>
     <input id="adresse" value="${esc(E.adresse)}" placeholder="https://claude.ai/…" style="width:100%;padding:8px;border:1px solid var(--filet);background:var(--papier2)">
     <div class="rang"><button class="b petit" data-act="adresse">Enregistrer l’adresse</button></div>
-    ${window.__LOCAL ? `<div class="encadre meca"><b>Édition autonome</b>Sans base partagée, les téléphones ne suivent pas la partie en direct. Après chaque Tableau, montrez-leur le <b>QR de mise à jour</b> : il emporte l’état de la Maison, de la carte et du Registre.<div class="rang"><button class="b" data-act="qrMaj">QR de mise à jour</button></div></div>` : ''}
+    ${window.__LOCAL ? `<div class="encadre meca"><b>Édition autonome</b>Sans base partagée, les téléphones ne suivent pas la partie en direct. Après chaque Tableau, montrez-leur le <b>QR de mise à jour</b> : il emporte l’état de la Maison, de la carte et du Registre.<div class="rang"><button class="b" data-act="qrMaj">QR de mise à jour</button></div><p class="petit" style="margin-bottom:0">Les joueurs qui tiennent un agent scannent plutôt le <b>QR de leur agent</b>, dans la Maisonnée&nbsp;: il contient la même chose, plus leur dossier.</p></div>` : ''}
    </div>
    <div style="text-align:center"><div class="sur">QR des téléphones</div><div class="qr" data-qr="${esc(lienAgents())}" data-qrw="200"></div><p class="petit doux">Les joueurs consultent, ils n’écrivent rien.</p></div>
   </div></div>
@@ -871,7 +876,27 @@ function vRegistre() {
 function visage(p, cl) { return p.image ? `<img class="portrait ${cl || ''}" src="${esc(p.image)}" alt="">` : monogramme(p.nom); }
 function monogramme(nom) { return `<div class="monogramme"><span>${esc(nom.split(' ').map(x => x[0]).join('').slice(0, 2))}</span></div>`; }
 function codeSecret(id) { let h = 7; for (const c of id + 'nagara-wolf') h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36).slice(0, 5); }
-function ficheHTML(p, mj) {
+const deNom = n => /^[AEIOUYÉÈH]/i.test(n) ? 'd’' + n : 'de ' + n;
+const DOS0 = { bonus: 0, atouts: [], secrets: [], compl: [] };
+const dossier = id => ({ ...DOS0, ...((E.dossiers || {})[id] || {}) });
+const majDos = (id, fn) => maj(E => { const d = cp(dossier(id)); fn(d); E.dossiers[id] = d; });
+const nivBase = p => clamp(p.atoutNiv + dossier(p.id).bonus, 0, 3);
+const atoutsDe = p => [{ nom: p.atout, niv: nivBase(p), base: 1 }, ...dossier(p.id).atouts];
+const secretsDe = p => { const n = ['I', 'II', 'III'].indexOf(E.acte), s = p.secrets || {}; return [{ t: p.secret, titre: 'Depuis le premier jour' }, ...['II', 'III'].slice(0, Math.max(0, n)).filter(a => s[a]).map(a => ({ t: s[a], titre: 'Acte ' + a })), ...dossier(p.id).secrets.map(t => ({ t, titre: 'Appris en jeu' }))]; };
+const NIVA = ['Une couleur de récit, sans bonus.', '1 jeton\u00a0: +1 succès, ou difficulté −1.', 'Gratuit une fois par scénario, puis 1 jeton.', 'Gratuit à chaque scène où il s’applique.'];
+const persoSig = id => { const d = dossier(id); return JSON.stringify([d.bonus, d.atouts.map(a => [a.nom, a.niv]), d.secrets, d.compl, E.acte]); };
+const persoCode = id => { const d = dossier(id); return enB64(JSON.stringify({ b: d.bonus, a: d.atouts.map(a => [a.nom, a.niv]), s: d.secrets, c: d.compl, t: Math.round(Date.now() / 60000) })); };
+const persoLire = s => { const o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); return { bonus: o.b, atouts: o.a.map(([nom, niv]) => ({ nom, niv, id: uid() })), secrets: o.s, compl: o.c, recu: o.t * 60000 }; };
+const persoUrl = id => { const u = adresse() + '#secret-' + id + '-' + codeSecret(id); if (!window.__LOCAL) return u; const c = persoCode(id); return u + '.' + encoderMaj(Math.max(300, QR_MAX - c.length)) + '.' + c; };
+function dossierMJ(p) {
+  const d = dossier(p.id), lig = (t, a) => `<div class="rang" style="justify-content:space-between;flex-wrap:nowrap"><span style="min-width:0">${t}</span><span style="white-space:nowrap;flex:none">${a}</span></div>`, pm = (act, x) => `<button class="b petit" data-act="${act}" data-id="${p.id}" ${x} data-d="-1" aria-label="Baisser d’un niveau">−</button><button class="b petit" data-act="${act}" data-id="${p.id}" ${x} data-d="1" aria-label="Monter d’un niveau">+</button>`,
+    x = (z, k) => `<button class="b petit ko" data-act="dosSuppr" data-id="${p.id}" data-z="${z}" data-k="${k}" data-arme="Retirer ?" aria-label="Retirer">✕</button>`, champ = (z, ph) => `<div class="rang" style="flex-wrap:nowrap"><input id="dos-${z}-${p.id}" maxlength="${z === 'secrets' ? 220 : 90}" placeholder="${ph}" style="flex:1;min-width:0;padding:8px;border:1px solid var(--filet);background:var(--papier2)"><button class="b petit" data-act="dosAjout" data-id="${p.id}" data-z="${z}">Ajouter</button></div>`;
+  return `<details class="spoiler dossier"${etatLocalVue.dos === p.id ? ' open' : ''}><summary data-act="dosOuvert" data-id="${p.id}"><b>Dossier personnel</b> <span class="petit doux">secrets, atouts, complications</span></summary>
+   <h4>Secrets</h4>${secretsDe(p).slice(0, -d.secrets.length || undefined).map(s => `<p class="petit"><b>${esc(s.titre)}.</b> ${esc(s.t)}</p>`).join('')}${d.secrets.map((t, k) => lig(`<span class="petit">${esc(t)}</span>`, x('secrets', k))).join('')}${champ('secrets', 'Ce que ce joueur vient d’apprendre, seul')}
+   <h4>Atouts</h4>${lig(`<span class="petit">${esc(p.atout)}</span> <span class="etiq">niv.${NB}${nivBase(p)}</span>`, pm('dosBase', ''))}${d.atouts.map((a, k) => lig(`<span class="petit">${esc(a.nom)}</span> <span class="etiq">niv.${NB}${a.niv}</span>`, pm('dosNiv', `data-k="${k}"`) + x('atouts', k))).join('')}${champ('atouts', 'Nouvel atout personnel')}
+   <h4>Complications</h4>${d.compl.map((t, k) => lig(`<span class="petit">${esc(t)}</span>`, x('compl', k))).join('')}${champ('compl', 'Blessé, repéré, épuisé…')}</details>`;
+}
+function ficheHTML(p, joueur) {
   const sys = E.systeme;
   return `<div class="fiche"><table><tr><th>Compétence</th><th></th><th>Spécialisations</th></tr>
    ${Object.entries(p.competences).map(([k, [v, s]]) => `<tr><td>${esc({ analyse: 'Analyse', combat: 'Combat', discipline: 'Discipline', mobilite: 'Mobilité', rhetorique: 'Rhétorique' }[k])}</td><td class="n">${v}</td><td class="petit">${esc(s)}</td></tr>`).join('')}</table>
@@ -879,19 +904,19 @@ function ficheHTML(p, mj) {
    ${Object.entries(p.principes).map(([k, [v, m]]) => `<tr><td>${esc({ devoir: 'Devoir', domination: 'Domination', foi: 'Foi', justice: 'Justice', verite: 'Vérité' }[k])}</td><td class="n">${v}</td><td class="petit"><i>${esc(m)}</i></td></tr>`).join('')}</table>
    <h4 style="margin-top:10px">Talents · ${sys === 'officiel' ? 'Les Agents de Dune' : 'Système Mélange'}</h4>
    ${p.talents.map(t => `<p class="petit"><b>${esc(t.nom)}.</b> ${esc(sys === 'officiel' ? t.officiel : (t.melange === 'Identique.' ? t.officiel : t.melange))}</p>`).join('')}
-   <p class="petit"><b>Atout&nbsp;:</b> ${esc(p.atout)}${sys === 'melange' ? ` <span class="etiq">niveau ${p.atoutNiv}</span>` : ''}</p>
+   ${joueur ? '' : `<p class="petit"><b>Atout&nbsp;:</b> ${esc(p.atout)}${sys === 'melange' ? ` <span class="etiq">niveau ${nivBase(p)}</span>` : ''}</p>`}
    <p class="petit doux">${sys === 'melange' ? 'Mélange&nbsp;: pas d’achat de dés&nbsp;; tout coût se lit « 1 jeton », toute dépense donne 1 Menace.' : 'Officiel&nbsp;: Impulsion du groupe, Détermination, Menace de départ du MJ.'}</p></div>`;
 }
 function vMaisonnee() {
-  return `<div class="titre-onglet"><h2>Maisonnée</h2><p>Les six pré-tirés. Dossier public pour la table, partie secrète par QR personnel, fiche selon le système choisi dans le Cabinet.</p></div>
+  return `<div class="titre-onglet"><h2>Maisonnée</h2><p>Les six pré-tirés. Chaque joueur scanne le QR de son agent&nbsp;: son téléphone ouvre une fiche que lui seul voit, avec sa vidéo, ses secrets et ses atouts. ${window.__LOCAL ? 'Remontrez-lui ce QR en fin de séance, et dès que l’étiquette passe à «&nbsp;à rescanner&nbsp;»&nbsp;: il met aussi à jour la Maison, la carte et le Registre.' : 'Elle se met à jour toute seule pendant la partie.'}</p></div>
   <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">${PJ.map(p => {
     const mort = E.morts[p.id];
     return `<div class="carte coins"><div class="rang" style="align-items:flex-start;flex-wrap:nowrap">${p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}
      <div style="flex:1"><h3 style="margin:0">${esc(p.nom)}</h3><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.public)}</p>
      <div class="rang">${seg('joue:' + p.id, E.joues[p.id] ? 'oui' : 'non', [['oui', 'Joué'], ['non', 'Non joué']])}${oeil({ type: 'pj', id: p.id })}</div>${mort ? '<span class="etiq ko">mort</span>' : ''}</div></div>
      <details><summary><b>Fiche</b> <span class="petit doux">${esc(p.traits)} · Ambition&nbsp;: ${esc(p.ambition)}</span></summary>${ficheHTML(p)}</details>
-     <details class="spoiler"><summary><b>Partie secrète</b></summary><p>${esc(p.secret)}</p>
-      <div class="rang"><button class="b petit" data-act="qrSecret" data-id="${p.id}">QR personnel</button><span class="petit doux">à montrer à son seul joueur</span></div></details>
+     ${dossierMJ(p)}
+     <div class="rang"><button class="b" data-act="qrSecret" data-id="${p.id}">QR ${esc(deNom(p.nom.split(' ')[0]))}</button>${window.__LOCAL ? (dossier(p.id).scan === persoSig(p.id) ? '<span class="etiq ok">à jour</span>' : dossier(p.id).scan ? '<span class="etiq vin">à rescanner</span>' : '<span class="petit doux">jamais montré</span>') : '<span class="petit doux">à montrer à son seul joueur</span>'}</div>
      <div class="rang exp">${mort ? `<button class="b petit" data-act="ressusciter" data-id="${p.id}" data-arme="Annuler la mort ?">Annuler la mort</button>` : `<button class="b petit ko" data-act="mort" data-id="${p.id}" data-arme="Confirmer la mort ?">Mort de l’agent</button>`}</div></div>`;
   }).join('')}</div>
   <details class="volet"><summary>La Maisonnée hors agents</summary><div>${CAMP.maison && DON.acte1 ? (ACTE.maisonnee || ['comtesse', 'hoshi']).map(id => miniPnj(id)).join('') : ''}</div></details>`;
@@ -1151,7 +1176,17 @@ const ACTIONS = {
   lire: d => ouvrirLecteur(d.id, 1), page: d => ouvrirLecteur(d.id, +d.n),
   telecharger: d => telecharger(d.src),
   retirer: d => maj(E => { const r = E.registre.find(x => x.k === d.k); E.registre = E.registre.filter(x => x.k !== d.k); if (r && E.montre && estMontre({ type: r.type, id: r.id, sub: r.sub, src: r.src })) E.montre = null; }),
-  qrSecret: d => { const u = adresse() + '#secret-' + d.id + '-' + codeSecret(d.id); ouvrirFen('QR personnel · ' + PJID[d.id].nom, `<div style="text-align:center"><div class="qr" data-qr="${esc(u)}" data-qrw="260"></div><p class="petit doux">À montrer à son seul joueur. Le téléphone affiche la partie secrète et la fiche.</p></div>`); },
+  qrSecret: d => {
+    const p = PJID[d.id], L = joues(), k = L.findIndex(x => x.id === p.id), v = L.length > 1 && k >= 0 ? L[(k + 1) % L.length] : null, u = persoUrl(p.id);
+    if (u.length > QR_MAX + 500) return toast('Dossier trop long pour un QR : retirez un ancien secret ou un ancien atout.');
+    ouvrirFen('QR ' + deNom(p.nom), `<div style="text-align:center"><p style="margin-top:0">Pour le seul joueur qui incarne <b>${esc(p.nom)}</b>.</p><div class="qr" data-qr="${esc(u)}" data-qrw="${window.__LOCAL ? 726 : 300}" style="max-width:min(100%,56vh);margin:0 auto"></div><p class="petit doux">${window.__LOCAL ? 'Son téléphone reçoit sa fiche et l’état de la table. À rescanner après chaque Tableau, ou au moins en fin de séance.' : 'Sa fiche suit ensuite la partie en direct.'}</p>${v ? `<button class="b" data-act="qrSecret" data-id="${v.id}">Agent suivant&nbsp;: ${esc(v.nom.split(' ')[0])}</button>` : ''}</div>`);
+    if (window.__LOCAL) majDos(p.id, z => { z.scan = persoSig(p.id); });
+  },
+  dosOuvert: d => { etatLocalVue.dos = etatLocalVue.dos === d.id ? null : d.id; },
+  dosAjout: d => { const n = $('#dos-' + d.z + '-' + d.id), v = n.value.trim(); if (v) majDos(d.id, z => { z[d.z].push(d.z === 'atouts' ? { nom: v, niv: 0, id: uid() } : v); }); },
+  dosSuppr: d => majDos(d.id, z => { z[d.z].splice(+d.k, 1); }),
+  dosNiv: d => majDos(d.id, z => { const a = z.atouts[+d.k]; a.niv = clamp(a.niv + +d.d, 0, 3); }),
+  dosBase: d => majDos(d.id, z => { const b = PJID[d.id].atoutNiv; z.bonus = clamp(b + z.bonus + +d.d, 0, 3) - b; }),
   mort: d => maj(E => E.morts[d.id] = true), ressusciter: d => maj(E => delete E.morts[d.id]),
   rel: d => maj(E => { E.rel[d.t][d.id] = +d.n; }),
   edition: () => { etatLocalVue.edition = !etatLocalVue.edition; rendre(); toast(etatLocalVue.edition ? 'Cliquez un texte pour le modifier ; il s’enregistre en quittant le champ.' : 'Édition terminée.'); },
@@ -1227,7 +1262,7 @@ const lireM = c => { const [t, id, sub, part, acte, src] = c.split('*'), type = 
   if (sub) m.sub = sub; if (part) m.part = +part; if (acte) m.acte = acte; if (src) m.src = src; return m; };
 const enB64 = o => btoa(unescape(encodeURIComponent(o))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const QR_MAX = 1400; // au-delà, un téléphone peine à lire le QR projeté
-function encoderMaj() {
+function encoderMaj(max = QR_MAX) {
   const M = E.maison, F = E.forge, base = E0();
   const o = { v: 3, A: E.acte, s: M.statut, d: MAI.domaines.map(d => M.dom[d.id]).join(''), r: M.res, m: M.menace, i: M.infl, g: M.regence ? 1 : 0, x: M.separes ? 1 : 0, y: E.systeme === 'officiel' ? 1 : 0, w: E.integral ? 1 : 0, c: E.theme === 'sombre' ? 1 : 0,
     t: MAI.traits.map((t, k) => M.traits[t.id] ? b36(k) : '').join(''), a: M.atouts.map(a => a.nom + '|' + a.niv), h: ACTE.horloges.filter(h => !h.secret).map(h => E.horl[h.id]).join(''),
@@ -1237,7 +1272,7 @@ function encoderMaj() {
   if (E.intermede) o.z = PJ.map(p => { const f = E.faits['inter-' + E.intermede + ':' + p.id]; return f ? f.choix : ''; }).join('.');
   if (F) o.f = [F.monde || '', F.devise || '', F.voc || '', F.install || '', ...(F.wtraits || [])];
   const R = E.registre.map(r => codeM(r)).filter(Boolean); let s = '3' + enB64(JSON.stringify(o));
-  for (let k = R.length - 1; k >= 0; k--) { if (o.q.includes(R[k])) continue; o.q.unshift(R[k]); const z = '3' + enB64(JSON.stringify(o)); if (z.length > QR_MAX) break; s = z; }
+  for (let k = R.length - 1; k >= 0; k--) { if (o.q.includes(R[k])) continue; o.q.unshift(R[k]); const z = '3' + enB64(JSON.stringify(o)); if (z.length > max) break; s = z; }
   return s;
 }
 function decoderMaj3(s) {
@@ -1312,7 +1347,7 @@ function rendreAgents() {
   bar.innerHTML = `<div class="reserve"><span>Mélange <b>${E.maison.res}</b></span><span>Menace <b>${E.maison.menace}</b></span><span>Influence <b>${E.maison.infl}</b></span></div><nav aria-label="Pages des joueurs">${ongletsJ().map(bouton).join('')}</nav>`;
   $('#menuJ').innerHTML = `<button class="b" data-j="menu">${o ? '✕ Revenir à l’écran partagé' : '☰ Menu'}</button>`;
   $('#scene').hidden = !!o; $('#tiroir').hidden = !o;
-  if (o) { $('#tiroir').innerHTML = tiroirHTML(); brancherCarte(); qrs($('#tiroir')); return; }
+  if (o) { const h = tiroirHTML(), T = $('#tiroir'); if (o === 'fiche' && T._html === h && T.firstChild) return; T._html = h; T.innerHTML = h; brancherCarte(); qrs(T); const v = T.querySelector('video'); if (v) { v.muted = true; const j = v.play(); if (j) j.catch(() => {}); } return; }
   const html = (m ? projection(m) : accueilHTML()) + (E.registre.length ? '<button class="b journal" data-j="t:registre">Revoir ce qui a été montré</button>' : '');
   if ($('#scene')._html === html && $('#scene').firstChild) return; // rien de neuf : une vidéo en cours ne repart pas du début
   $('#scene')._html = html; $('#scene').innerHTML = html; const vid = $('#scene video'); if (vid) { vid.muted = true; const j = vid.play(); if (j) j.catch(() => {}); }
@@ -1390,8 +1425,16 @@ function tiroirHTML() {
 function secretHTML(id, code) {
   const p = PJID[id];
   if (!p || code !== codeSecret(id)) return '<div class="carte"><p>Ce QR ne correspond à aucun dossier.</p></div>';
-  return interTelHTML(id) + `<div class="carte coins"><div class="rang" style="flex-wrap:nowrap">${p.image ? `<img class="portrait" src="${esc(p.image)}" alt="">` : monogramme(p.nom)}<div><div class="sur">Dossier personnel · à garder pour vous</div><h2 style="margin:0">${esc(p.nom)}</h2><p class="doux"><i>${esc(p.role)}</i></p></div></div>
-   <div class="spoiler"><b>Ce que vous seul savez</b><p>${esc(p.secret)}</p></div><h3>Votre fiche</h3>${ficheHTML(p)}</div>`;
+  const d = dossier(id), sys = E.systeme, C5 = { analyse: 'Analyse', combat: 'Combat', discipline: 'Discipline', mobilite: 'Mobilité', rhetorique: 'Rhétorique' }, bouge = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return interTelHTML(id) + `<div class="carte coins fiche-perso">
+   ${p.video && bouge ? `<div class="anime perso"><video class="grand" src="${esc(p.video)}" poster="${esc(p.imagePied || p.image)}" autoplay muted loop playsinline aria-label="${esc(p.nom)}"></video></div>` : p.imagePied ? `<img class="pied" src="${esc(p.imagePied)}" alt="">` : ''}
+   <div class="sur">Dossier personnel · pour vous seul</div><h2 style="margin:0">${esc(p.nom)}</h2><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.traits)} · Ambition&nbsp;: ${esc(p.ambition)}</p>
+   ${window.__LOCAL ? `<p class="petit doux">${d.recu ? 'Reçu le ' + new Date(d.recu).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '. ' : ''}Rescannez votre QR auprès du MJ pour recevoir la suite.</p>` : ''}
+   <h3>Ce que vous seul savez</h3>${secretsDe(p).reverse().map(s => `<div class="spoiler"><b>${esc(s.titre)}</b><p>${esc(s.t)}</p></div>`).join('')}
+   <h3>Vos atouts</h3>${atoutsDe(p).map(a => `<div class="atout-j"><b>${esc(a.nom)}</b>${sys === 'melange' ? `<span class="etiq">niveau ${a.niv}</span><p class="petit doux">${NIVA[a.niv]}</p>` : ''}</div>`).join('')}
+   ${d.compl.length ? `<h3>Vos complications</h3>${d.compl.map(t => `<p class="etiq vin" style="margin-right:6px">${esc(t)}</p>`).join('')}` : ''}
+   <h3>Votre fiche</h3>${ficheHTML(p, true)}
+   <details><summary><b>Tous vos seuils</b> <span class="petit doux">Compétence + Principe</span></summary><div class="seuils"><table class="tab petit"><tr><th></th>${Object.values(C5).map(n => `<th title="${n}">${n.slice(0, 4)}.</th>`).join('')}</tr>${Object.entries(p.principes).map(([q, [v]]) => `<tr><td>${PRINN[q]}</td>${Object.keys(C5).map(c => `<td class="n">${p.competences[c][0] + v}</td>`).join('')}</tr>`).join('')}</table></div></details></div>`;
 }
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-j]'); if (!b) return;

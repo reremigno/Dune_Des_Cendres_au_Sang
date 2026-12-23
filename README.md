@@ -5,7 +5,7 @@ Console de meneur pour *Des Cendres au Sang*, campagne Dune en trois actes (Syst
 
 > Ce dépôt contient tous les secrets du scénario. Joueurs, passez votre chemin.
 
-Version 2.6 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L’Eau des Morts*. La campagne commence par la séance zéro, dans la console elle-même : la table crée le monde natal et la Maison en cinq étapes, la fiche s’affiche en direct sur l’écran partagé, et le sceau applique tout (Domaines, Traits, vocation, fief tenu, devise sur l’écran et les téléphones). Après le Prologue, la scène d’introduction *La Hayate* apprend les règles en six leçons, une par agent : la navette familiale est sabotée en vol, et la table finit par décider si les deux héritiers voyageront encore ensemble. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur.
+Version 2.7 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L’Eau des Morts*. La campagne commence par la séance zéro, dans la console elle-même : la table crée le monde natal et la Maison en cinq étapes, la fiche s’affiche en direct sur l’écran partagé, et le sceau applique tout (Domaines, Traits, vocation, fief tenu, devise sur l’écran et les téléphones). Après le Prologue, la scène d’introduction *La Hayate* apprend les règles en six leçons, une par agent : la navette familiale est sabotée en vol, et la table finit par décider si les deux héritiers voyageront encore ensemble. Les deux intermèdes, Le Lion et le Loup et Le Pavillon, se lisent sur le téléphone de chaque joueur.
 
 ## Contenu du dossier
 
@@ -26,7 +26,8 @@ Version 2.6 : les trois actes, *Le Poids du Nom*, *Le Prix de l’Épice* et *L�
 - Ouvrez `index.html` et choisissez « Je mène la partie » : ce navigateur s’en souvient. Un joueur qui ouvre la même adresse choisit « Je suis joueur » et ne voit que l’écran des Agents. Le Cabinet règle le système de règles, le guidage (Débutant ou Expérimenté) et le thème.
 - **Ouvrir l’écran des Agents** ouvre l’écran des joueurs : faites glisser la fenêtre sur le vidéoprojecteur. Les deux fenêtres restent synchronisées dans le même navigateur.
 - Sans base partagée, les téléphones ne suivent pas la partie en direct : après chaque Tableau, montrez-leur le **QR de mise à jour** (Cabinet), en plein écran. Il emporte la Maison, la carte, ce qui est à l’écran et les derniers éléments montrés.
-- Sur le téléphone, une barre en bas donne l’écran partagé, la fiche personnelle (après lecture du QR secret), la Maison, l’Atlas, les Visages et les règles.
+- Le joueur qui tient un agent scanne plutôt le **QR de son agent** (Maisonnée) : son téléphone ouvre une fiche que lui seul voit (vidéo, secrets, atouts, complications, seuils) et reçoit en même temps l’état de la table. À rescanner après chaque Tableau ; l’étiquette « à rescanner » signale un dossier modifié.
+- Sur le téléphone, une barre en bas donne l’écran partagé, la fiche personnelle (après lecture du QR de l’agent), la Maison, l’Atlas, les Visages et les règles.
 - Cabinet › **Textes à lire** : version resserrée pour la lecture à voix haute, ou texte intégral.
 
 ## Sauvegarder

@@ -468,7 +468,11 @@
    ],
    "secret": "Les Sœurs t’ont appris les premiers rudiments de la Voix. Personne au Donjon ne sait jusqu’où ils vont. Faire plier le Conseil d’un mot serait facile ; le cercle obéirait, et s’en souviendrait.",
    "image": "img/portraits/shizu.webp",
-   "imagePied": "img/portraits/shizu-pied.webp"
+   "imagePied": "img/portraits/shizu-pied.webp",
+   "secrets": {
+    "II": "Le jour de votre arrivée, dans la foule, une femme voilée n’a pas baissé les yeux devant toi. Elle te regardait comme on regarde quelqu’un qu’on connaît. Tu n’en as parlé à personne.",
+    "III": "Fenring a tendu le décret, et tu l’as pris. Personne ne t’a tenu la main. C’est la phrase que tu te répètes la nuit, et celle que tu ne diras pas aux autres."
+   }
   },
   {
    "id": "jiro",
@@ -542,7 +546,11 @@
    ],
    "secret": "Les dossiers ne viennent pas de nulle part : tu les tiens d’avant la mort de ton père, et tu n’en as parlé à personne. Tu sais aussi ce que diront les bouches : que la mort de l’aîné tombait bien pour les enfants de la Comtesse. Sa mère à lui, la répudiée, le croira.",
    "image": "img/portraits/jiro.webp",
-   "imagePied": "img/portraits/jiro-pied.webp"
+   "imagePied": "img/portraits/jiro-pied.webp",
+   "secrets": {
+    "II": "L’Empire vient de vous envoyer sur le monde même dont parlent tes dossiers. L’arme qui ne se voit pas entre dans la maison de celui qu’elle peut tuer. Toi seul mesures à quel point vous êtes proches du but, et du bourreau.",
+    "III": "Sourire à des gens dont tu connais la date : tu y arrives mieux que les autres. C’est ce qui t’effraie, et tu ne l’avoueras pas."
+   }
   },
   {
    "id": "alice",
@@ -616,7 +624,11 @@
    ],
    "secret": "Une Sœur sert toujours deux maîtres. Ta mission était de conduire l’héritière à l’École ; une autre, plus ancienne, te demande de rapporter au Chapitre tout ce que fera la Maison. Sur la rampe, tu aurais pu la retenir d’un mot. Tu l’as laissée choisir, et tu as noté le choix.",
    "image": "img/portraits/alice.webp",
-   "imagePied": "img/portraits/alice-pied.webp"
+   "imagePied": "img/portraits/alice-pied.webp",
+   "secrets": {
+    "II": "Le Chapitre savait avant l’Empereur que les Nagara viendraient ici. Marie est à Arrakeen, derrière l’un de ces murs. Reste à savoir ce que tes deux maîtres attendent de toi, et ce que tu leur tairas.",
+    "III": "Sur la terrasse, Marie t’a prévenue : le Chapitre s’intéresse à la maison qui vient. Tu as gardé cette phrase pour toi. Tu servais deux maîtres ; en voici bientôt trois."
+   }
   },
   {
    "id": "natalia",
@@ -690,7 +702,11 @@
    ],
    "secret": "Sur le tarmac, tu as fait le calcul : l’aîné mort était le fils de la concubine chassée. Probabilité que cette première épouse tienne les enfants de la Comtesse pour responsables : haute. Qu’elle ait raison : hors de propos. Tu as rangé cette ennemie qu’on ne voit pas venir derrière ton front lisse.",
    "image": "img/portraits/natalia.webp",
-   "imagePied": "img/portraits/natalia-pied.webp"
+   "imagePied": "img/portraits/natalia-pied.webp",
+   "secrets": {
+    "II": "Dans ton carnet codé dort une ligne, horodatée au soir d’un poison sans nom : une ennemie qu’on n’avait pas vue venir. Toutes tes projections butent dessus. Tu détestes les endroits où les données manquent, et Arrakis en est un.",
+    "III": "La chance de la Maison a une signature. Tu l’as calculée trois fois. Tu n’as rien dit : un Mentat ne donne pas un nom qu’il ne peut pas prouver."
+   }
   },
   {
    "id": "zafir",
@@ -764,7 +780,11 @@
    ],
    "secret": "Le Comte t’a laissé sur le monde natal avec un ordre : garder ses enfants. Tu n’as pas vu l’embuscade. On dit le désert ; aucune version ne te satisfait, et tu sais pourquoi : l’ost est parti au complet, et personne n’en est revenu pour raconter.",
    "image": "img/portraits/zafir.webp",
-   "imagePied": "img/portraits/zafir-pied.webp"
+   "imagePied": "img/portraits/zafir-pied.webp",
+   "secrets": {
+    "II": "Tu as posé le pied sur le monde qui a tué le Comte, la main sur le kindjal. On t’a dit un accident ; tu sais ce que valent les accidents qui arrangent. Tu as déjà compté leurs lames, et tu n’as pas fini de compter.",
+    "III": "La justice n’a pas de calendrier, elle a une liste. Tu la connais par cœur. Tu n’as pas encore dit à la Domina par quel nom elle commence."
+   }
   },
   {
    "id": "akira",
@@ -839,6 +859,10 @@
     }
    ],
    "secret": "Tu sais ce que la Comtesse cache sous le deuil : la maladie travaille en elle, et elle ne passera pas une autre saison longue. Elle t’a fait jurer de ne rien dire à ses enfants. Ton serment Suk et ce serment-là ne tirent pas dans le même sens.",
+   "secrets": {
+    "II": "Tu es le seul à entendre la toux de la Comtesse sous le vent, et le seul à savoir la compter. Parmi ceux que tu aimes, tu connais déjà le nom de la patiente que tu ne sauveras pas.",
+    "III": "Tu as tenu la main de la Comtesse jusqu’au bout. Tu l’avais su avant tout le monde, et tu ne te pardonnes pas de l’avoir su si bien."
+   },
    "video": "img/animes/akira.mp4"
   }
  ],

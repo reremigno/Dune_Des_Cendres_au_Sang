@@ -413,3 +413,9 @@ body.porte #barre,body.porte main{display:none}
 /* portraits animés */
 .anime{display:flex;justify-content:center}
 .anime video{display:block;width:auto;max-width:100%;height:76vh;aspect-ratio:720/1184;object-fit:cover;border:1px solid var(--or);background:#15171a}
+/* dossier personnel du joueur */
+.fiche-perso .anime.perso video{width:100%;height:auto;max-height:62vh;aspect-ratio:auto;object-fit:cover;object-position:50% 20%}
+.fiche-perso img.pied{display:block;margin:0 auto 10px;max-width:100%;max-height:52vh}
+.fiche-perso .sur{margin-top:12px}
+.atout-j{border-top:1px solid var(--filet);padding:10px 0}.atout-j .etiq{margin-left:8px}.atout-j p{margin:4px 0 0}
+.seuils{overflow-x:auto}.dossier h4{margin:12px 0 4px}.dossier summary{cursor:pointer}
