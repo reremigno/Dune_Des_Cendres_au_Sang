@@ -419,3 +419,7 @@ body.porte #barre,body.porte main{display:none}
 .fiche-perso .sur{margin-top:12px}
 .atout-j{border-top:1px solid var(--filet);padding:10px 0}.atout-j .etiq{margin-left:8px}.atout-j p{margin:4px 0 0}
 .seuils{overflow-x:auto}.dossier h4{margin:12px 0 4px}.dossier summary{cursor:pointer}
+
+/* matériel de la boîte */
+.carte-m{display:inline-block;border:1px solid var(--or);border-radius:4px;background:var(--papier2);padding:1px 8px;margin:2px 0;font-weight:600;font-size:.92em}
+.encadre.table p{margin:8px 0}

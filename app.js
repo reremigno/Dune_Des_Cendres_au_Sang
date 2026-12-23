@@ -48,7 +48,7 @@ function E0() {
   const lieux = {};
   TOUS_T.forEach(t => lieux[t.id] = { etat: t.etatInitial, rev: !t.cache });
   return {
-    v: 1, ts: 0, acte: 'I', theme: 'clair', systeme: 'melange', guidage: 'debutant', adresse: '',
+    v: 1, ts: 0, acte: 'I', theme: 'clair', systeme: 'melange', boite: true, guidage: 'debutant', adresse: '',
     montre: null, registre: [], ambiance: null,
     maison: { statut: 'naissante', dom: Object.fromEntries(MAI.domaines.map(d => [d.id, d.base])), res: 0, menace: 0, infl: 0,
       traits: Object.fromEntries(MAI.traits.map(t => [t.id, !!t.actif])), atouts: [], spec: null, regence: false, amorce: false, ame: null },
@@ -347,6 +347,10 @@ function vCabinet() {
   <div class="grille">
    <div class="carte coins"><div class="sur">Système de règles</div>${seg('systeme', E.systeme, [['melange', 'Système Mélange'], ['officiel', 'Les Agents de Dune']])}
     <p class="petit doux">Le choix convertit les encadrés de jets du pilote, les talents des pré-tirés et les aides de Krell. ${E.systeme === 'melange' ? 'Système Mélange : toujours 2d20, une seule ressource, le Mélange.' : 'Règles officielles : Impulsion, Détermination et achat de d20 (5 au plus).'}</p></div>
+   <div class="carte coins"><div class="sur">Boîte Les Agents de Dune</div>${seg('boite', E.boite ? 'oui' : 'non', [['oui', 'Je joue avec'], ['non', 'Sans la boîte']])}
+    <p class="petit doux">${E.boite ? 'Le pilote signale les cartes et les plans à sortir dans un encart «&nbsp;Sur la table&nbsp;».' : 'Aucun encart&nbsp;: tout se joue avec la console et des dés.'}</p>
+    ${E.boite ? `<details><summary><b>Préparer le matériel</b></summary><p class="petit"><b>À remettre au début.</b> ${PJ.filter(p => MAT.agents[p.id]).map(p => esc(p.nom.split(' ')[0]) + '&nbsp;: ' + MAT.agents[p.id].map(c => esc(MAT.cartes[c][0])).join(', ')).join(' · ')}.</p>
+     ${['I', 'II', 'III'].filter(a => ACTES[a]).map(a => { const L = [...(a === 'I' ? [['navette', 'La Hayate']] : []), ...ACTES[a].tableaux.map(t => [t.id, t.nom])].filter(([i]) => MAT.gestes[i]); return `<p class="petit"><b>Acte ${a}.</b> ${L.map(([i, n]) => esc(n) + '&nbsp;: ' + [...new Set(MAT.gestes[i].flatMap(g => g[0]))].map(c => esc(MAT.cartes[c][0])).join(', ')).join(' · ')}.</p>`; }).join('')}</details>` : ''}</div>
    <div class="carte coins"><div class="sur">Guidage</div>${seg('guidage', E.guidage, [['debutant', 'Débutant'], ['experimente', 'Expérimenté']])}
     <p class="petit doux">${expert() ? 'Expérimenté : liste complète des Tableaux, micro-gestion, édition des textes, des lieux et des images.' : 'Débutant : le pilote fait tout, étape par étape. Les boutons de modification sont cachés.'}</p></div>
    <div class="carte coins"><div class="sur">Thème</div>${seg('theme', E.theme, [['clair', 'Clair'], ['sombre', 'Sombre']])}
@@ -394,6 +398,15 @@ function banque() {
 function quota() { return (MAI.statuts.find(s => s.id === E.maison.statut) || {}).quota || 1; }
 function vocActive() { return forgeScellee() && FORGE ? FORGE.vocs.find(v => v.id === FX().voc) : null; }
 function vocFav(tid) { const v = vocActive(); return v && v.tableaux.includes(tid) ? v : null; }
+const MAT = CAMP.materiel, carteM = (c, tous) => `<span class="carte-m">${esc(MAT.cartes[c][0])}${tous && MAT.cartes[c][1] > 1 ? NB + '×' + NB + MAT.cartes[c][1] : ''}</span>`;
+const regleCarte = () => E.systeme === 'melange' ? 'Une carte autorise l’action et ne donne aucun bonus. Pour 1 jeton de Mélange (Façonner), elle devient un atout le temps de la scène.' : 'Une carte est un atout matériel, au sens de votre livret.';
+const carteMaison = () => { const v = E.boite && vocActive(); return v ? MAT.maison[v.id] : ''; };
+function surTable(id) { const g = E.boite && MAT.gestes[id]; return g ? `<div class="encadre table"><b>Sur la table</b>${g.map(([c, x]) => `<p>${c.map(z => carteM(z, true)).join(' ')}<br>${esc(x)}</p>`).join('')}${g.some(([c]) => c.some(z => z[0] !== 'p' || z === 'paracompas' || z === 'pulsion')) ? `<p class="petit doux" style="margin-bottom:0">${regleCarte()}</p>` : ''}</div>` : ''; }
+function distribution() {
+  if (!E.boite) return '';
+  return `<div class="encadre table"><b>Sur la table · à remettre aux joueurs</b>${carteMaison() ? `<p><span class="carte-m">${esc(carteMaison())}</span><br>L’invention de la Maison. Posez-la au centre&nbsp;: elle y reste toute la campagne.</p>` : ''}
+   <table class="tab petit">${joues().filter(p => MAT.agents[p.id]).map(p => `<tr><td>${esc(p.nom)}</td><td>${MAT.agents[p.id].map(c => carteM(c)).join(' ')}</td></tr>`).join('')}</table><p class="petit doux" style="margin-bottom:0">${regleCarte()}</p></div>`;
+}
 function forgeEncadre(t) {
   if (ACTE.num !== 'I' || !forgeScellee()) return '';
   let h = '';
@@ -500,7 +513,7 @@ function etapeRecit(e, i) {
     + forgeRappel() + `<div class="encadre"><b>${ACTE.num === 'I' ? 'Lancer la campagne' : 'Lancer l’Acte ' + ACTE.num}</b>${ed(cleJ('prologue') + '.conseil', P.conseil)}</div>${repriseHTML()}
     <p>Agents joués&nbsp;: <b>${joues().map(p => esc(p.nom)).join(', ') || 'aucun'}</b>, soit une amorce de <b>${joues().length * quota()}</b>${NB}jeton${joues().length * quota() > 1 ? 's' : ''}.</p>
     <div class="rang">${E.maison.amorce ? '<span class="etiq ok">Réserve amorcée</span>' : `<button class="b plein" data-act="amorce" data-arme="Confirmer l’amorce ?">Amorcer la réserve (${joues().length * quota()})</button>`}
-    ${NAV() ? '<button class="b ok" data-act="enchainer" data-cle="prologue" data-v="navette">Prologue joué, embarquer sur la Hayate</button><button class="b" data-act="finTableau" data-cle="prologue">Choisir un Tableau</button>' : '<button class="b ok" data-act="finTableau" data-cle="prologue">Prologue joué, choisir un Tableau</button>'}</div>`;
+    ${NAV() ? '<button class="b ok" data-act="enchainer" data-cle="prologue" data-v="navette">Prologue joué, embarquer sur la Hayate</button><button class="b" data-act="finTableau" data-cle="prologue">Choisir un Tableau</button>' : '<button class="b ok" data-act="finTableau" data-cle="prologue">Prologue joué, choisir un Tableau</button>'}</div>` + (ACTE.num === 'I' ? distribution() : '');
   const k = +e.id.slice(1), txt = parts[k];
   return consigne([k === 0 ? 'Lisez à voix haute, lentement&nbsp;: le texte est projeté en même temps.' : 'Continuez la lecture. Chaque passage est projeté à son tour.', ACTE.num === 'I' ? 'Ne commentez rien&nbsp;: le Prologue installe le deuil et l’enjeu du nom.' : 'Ne commentez rien&nbsp;: le Prologue installe la cage dorée et la chaleur d’Arrakis.', `Passage ${k + 1} sur ${parts.length}.`])
     + lireBloc(LU(P).titres && LU(P).titres[k] ? LU(P).titres[k] : 'À lire aux joueurs', txt, cleJ('prologue') + cleLu(P) + '.' + k);
@@ -581,7 +594,7 @@ function etapeNavette(e) {
     return consigne(['Vérifiez dans Maisonnée qui joue&nbsp;: la console confie chaque leçon au bon agent.', 'L’image du spatioport est projetée. Lancez l’ambiance.', 'Passez à l’embarquement&nbsp;: le texte est projeté.'])
       + `<div class="pilote"><img class="illus" src="${esc(N.images[0])}" alt=""><div>${N.ouverture.map(x => `<p>${esc(x)}</p>`).join('')}
        <p><b>Ambiance&nbsp;:</b> « ${esc(N.ambiance)} » <span class="doux">(Tabletop Audio)</span> <button class="b petit" data-act="ambiance" data-v="${esc(N.ambiance)}">Noter cette ambiance</button></p></div></div>
-       <h3>Qui fait quoi</h3><table class="tab"><tr><th>Leçon</th><th>Geste</th><th>Agent</th></tr>${lignes}</table>
+       ${surTable('navette')}<h3>Qui fait quoi</h3><table class="tab"><tr><th>Leçon</th><th>Geste</th><th>Agent</th></tr>${lignes}</table>
        <div class="rang"><span class="petit doux">Compteurs de la scène</span><button class="b petit ko" data-act="navZero" data-arme="Remettre la scène à zéro ?">Remettre à zéro</button></div>`;
   }
   if (e.id[0] === 'r') {
@@ -676,7 +689,7 @@ function forgeFiche(proj) {
   return `<div class="fiche-forge ${proj ? 'proj-fiche' : ''}"><div class="rang" style="flex-wrap:nowrap;align-items:center"><img src="img/blason/ecu.webp" alt="" style="height:90px"><div><div class="sur">Registre du Landsraad · fiche de Maison</div><h2 style="margin:0">Maison Nagara${mondeNatal() ? ' de ' + esc(mondeNatal()) : ''}</h2>${devise() ? `<p class="devise" style="text-align:left;margin:4px 0">«${NB}${esc(devise())}${NB}»</p>` : '<p class="doux">La devise reste à choisir.</p>'}</div></div>
    <div class="grille" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px">
     <div><b>Environnement</b><br>${e ? esc(e.nom) : '<span class="doux">à choisir</span>'}<br><b>Traits du monde</b><br>${(F.wtraits || []).length ? esc(F.wtraits.join(' · ')) : '<span class="doux">à choisir</span>'}<br><b>Fiefs tenus</b><br>Le Donjon ancestral${ins ? ' · ' + esc(ins.nom) : ''}</div>
-    <div><b>Vocation</b><br>${v ? `${esc(v.nom)} · ${esc(v.equip)}<br><span class="petit doux">convoité : ${esc(v.res)}</span>` : '<span class="doux">à choisir</span>'}<br><b>Traits de Maison</b><br>${esc(traits.join(' · '))}</div>
+    <div><b>Vocation</b><br>${v ? `${esc(v.nom)} · ${esc(v.equip)}${E.boite && !proj ? ` <span class="carte-m">carte à poser au centre</span>` : ''}<br><span class="petit doux">convoité : ${esc(v.res)}</span>` : '<span class="doux">à choisir</span>'}<br><b>Traits de Maison</b><br>${esc(traits.join(' · '))}</div>
     <div>${MAI.domaines.map(d => `<div class="rang" style="justify-content:space-between;margin:0"><span>${esc(d.nom)}</span><span class="pips">${Array.from({ length: 6 }, (_, k) => `<button tabindex="-1" class="${k < D[d.id] ? 'on' : ''}"></button>`).join('')}</span></div>`).join('')}</div>
    </div>
    ${forgeTextes().map(([t, x]) => `<p><b>${t}.</b> ${esc(x)}</p>`).join('')}</div>`;
@@ -726,7 +739,7 @@ function etapeTableau(t, e) {
       ${t.id === 'depot' && !(E.lieux.port.etat === 'nagara' && E.maison.production && (E.maison.traits.amis || E.horl.desertjuge >= 6)) ? '<div class="spoiler"><b>Attention</b>Le Dépôt ne s’ouvre qu’aux trois verrous réunis&nbsp;: le Port à la Maison, la production stabilisée (Concession) et l’alliance du Sietch.</div>' : ''}
       ${t.declenche ? `<div class="encadre"><b>Tableau déclenché</b>${esc(t.declenche)}${t.declencheHorl ? ` <span class="etiq ${E.horl[t.declencheHorl] >= HORL[t.declencheHorl].seg ? 'vin' : ''}">${E.horl[t.declencheHorl] >= HORL[t.declencheHorl].seg ? 'horloge pleine' : E.horl[t.declencheHorl] + '/' + HORL[t.declencheHorl].seg}</span>` : ''}${t.id === 'eau' ? ` <span class="etiq ${E.maison.production && E.horl.soif >= (HORL.soif || {}).seg ? 'vin' : ''}">${E.maison.production && E.horl.soif >= (HORL.soif || {}).seg ? 'conditions réunies' : 'pas encore'}</span>` : ''}</div>` : ''}
       ${t.id === 'cache' && !['puits', 'spatioport', 'scories'].every(x => E.lieux[x].etat === 'nagara') ? '<div class="spoiler"><b>Attention</b>On n’atteint la Cache qu’après avoir recoupé Les Puits, Le Spatioport et Le Comptoir.</div>' : ''}
-      <p class="petit doux">Agents à mettre en avant&nbsp;: ${pj.map(nomPJ).join(', ') || 'au choix de la table'}.</p>${equipesHTML(t)}</div></div>`;
+      <p class="petit doux">Agents à mettre en avant&nbsp;: ${pj.map(nomPJ).join(', ') || 'au choix de la table'}.</p>${equipesHTML(t)}${surTable(t.id)}</div></div>`;
   }
   if (e.id.startsWith('lire')) return consigne(['Lisez l’encadré à voix haute&nbsp;: il est projeté.', 'Laissez les joueurs réagir, puis dites ce que la Maison peut tenter ici.', 'Passez à l’étape suivante.'])
     + lireBloc('À lire aux joueurs', partieLire(t, +e.id.slice(4) || 0), `tableaux.${t.id}${cleLu(t)}.${+e.id.slice(4) || 0}`) + `<p class="petit doux">Mots clés de l’illustration&nbsp;: ${esc(t.motscles)}</p>`;
@@ -915,6 +928,7 @@ function vMaisonnee() {
      <div style="flex:1"><h3 style="margin:0">${esc(p.nom)}</h3><p class="doux" style="margin:0"><i>${esc(p.role)}</i></p><p class="petit">${esc(p.public)}</p>
      <div class="rang">${seg('joue:' + p.id, E.joues[p.id] ? 'oui' : 'non', [['oui', 'Joué'], ['non', 'Non joué']])}${oeil({ type: 'pj', id: p.id })}</div>${mort ? '<span class="etiq ko">mort</span>' : ''}</div></div>
      <details><summary><b>Fiche</b> <span class="petit doux">${esc(p.traits)} · Ambition&nbsp;: ${esc(p.ambition)}</span></summary>${ficheHTML(p)}</details>
+     ${E.boite && MAT.agents[p.id] ? `<p class="petit" style="margin:8px 0"><b>Sur la table&nbsp;:</b> ${MAT.agents[p.id].map(c => carteM(c)).join(' ')}</p>` : ''}
      ${dossierMJ(p)}
      <div class="rang"><button class="b" data-act="qrSecret" data-id="${p.id}">QR ${esc(deNom(p.nom.split(' ')[0]))}</button>${window.__LOCAL ? (dossier(p.id).scan === persoSig(p.id) ? '<span class="etiq ok">à jour</span>' : dossier(p.id).scan ? '<span class="etiq vin">à rescanner</span>' : '<span class="petit doux">jamais montré</span>') : '<span class="petit doux">à montrer à son seul joueur</span>'}</div>
      <div class="rang exp">${mort ? `<button class="b petit" data-act="ressusciter" data-id="${p.id}" data-arme="Annuler la mort ?">Annuler la mort</button>` : `<button class="b petit ko" data-act="mort" data-id="${p.id}" data-arme="Confirmer la mort ?">Mort de l’agent</button>`}</div></div>`;
@@ -1115,7 +1129,7 @@ function ouvrirGuide() {
 
 /* ======================================================================== actions */
 const ACTIONS = {
-  systeme: d => maj(E => E.systeme = d.v), guidage: d => maj(E => E.guidage = d.v), theme: d => maj(E => E.theme = d.v),
+  systeme: d => maj(E => E.systeme = d.v), guidage: d => maj(E => E.guidage = d.v), boite: d => maj(E => E.boite = d.v === 'oui'), theme: d => maj(E => E.theme = d.v),
   liberer: () => liberer(),
   adresse: () => { const v = $('#adresse').value.trim(); if (v && !/^https:\/\//.test(v)) { toast('L’adresse doit commencer par https://'); return; } maj(E => E.adresse = v); },
   copierLien: async () => { try { await navigator.clipboard.writeText(lienAgents()); toast('Adresse copiée'); } catch (e) { toast(lienAgents()); } },
@@ -1264,7 +1278,7 @@ const enB64 = o => btoa(unescape(encodeURIComponent(o))).replace(/\+/g, '-').rep
 const QR_MAX = 1400; // au-delà, un téléphone peine à lire le QR projeté
 function encoderMaj(max = QR_MAX) {
   const M = E.maison, F = E.forge, base = E0();
-  const o = { v: 3, A: E.acte, s: M.statut, d: MAI.domaines.map(d => M.dom[d.id]).join(''), r: M.res, m: M.menace, i: M.infl, g: M.regence ? 1 : 0, x: M.separes ? 1 : 0, y: E.systeme === 'officiel' ? 1 : 0, w: E.integral ? 1 : 0, c: E.theme === 'sombre' ? 1 : 0,
+  const o = { v: 3, A: E.acte, s: M.statut, d: MAI.domaines.map(d => M.dom[d.id]).join(''), r: M.res, m: M.menace, i: M.infl, g: M.regence ? 1 : 0, x: M.separes ? 1 : 0, y: E.systeme === 'officiel' ? 1 : 0, u: E.boite ? 0 : 1, w: E.integral ? 1 : 0, c: E.theme === 'sombre' ? 1 : 0,
     t: MAI.traits.map((t, k) => M.traits[t.id] ? b36(k) : '').join(''), a: M.atouts.map(a => a.nom + '|' + a.niv), h: ACTE.horloges.filter(h => !h.secret).map(h => E.horl[h.id]).join(''),
     l: TOUS_T.map(t => { const v = E.lieux[t.id], z = base.lieux[t.id]; return v.etat === z.etat && !!v.rev === !!z.rev ? '' : b36(TOUS_T.indexOf(t)) + (v.rev ? ETL[v.etat].toUpperCase() : ETL[v.etat]); }).filter(Boolean).join('.'),
     p: Object.keys(E.vus.pnj).map(id => b36(PNJ_IDS.indexOf(id))).join('.'), j: PJ.map(p => E.joues[p.id] ? 1 : 0).join(''), n: E.intermede || 0,
@@ -1278,7 +1292,7 @@ function encoderMaj(max = QR_MAX) {
 function decoderMaj3(s) {
   const o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))), e = E0(), M = e.maison;
   e.acte = o.A || 'I'; M.statut = o.s; MAI.domaines.forEach((d, k) => M.dom[d.id] = +o.d[k]); M.res = o.r; M.menace = o.m; M.infl = o.i; M.regence = !!o.g; M.separes = !!o.x;
-  e.systeme = o.y ? 'officiel' : 'melange'; e.integral = !!o.w; e.theme = o.c ? 'sombre' : 'clair';
+  e.systeme = o.y ? 'officiel' : 'melange'; e.boite = !o.u; e.integral = !!o.w; e.theme = o.c ? 'sombre' : 'clair';
   MAI.traits.forEach((t, k) => M.traits[t.id] = o.t.includes(b36(k))); M.atouts = o.a.map(a => { const k = a.lastIndexOf('|'); return { nom: a.slice(0, k), niv: +a.slice(k + 1), id: uid() }; });
   (ACTES[e.acte] || ACTES.I).horloges.filter(h => !h.secret).forEach((h, k) => e.horl[h.id] = +o.h[k]);
   if (o.l) o.l.split('.').forEach(x => { const t = TOUS_T[parseInt(x.slice(0, -1), 36)], c = x.slice(-1); if (t) e.lieux[t.id] = { etat: LET[c.toLowerCase()], rev: c !== c.toLowerCase() }; });
@@ -1432,6 +1446,7 @@ function secretHTML(id, code) {
    ${window.__LOCAL ? `<p class="petit doux">${d.recu ? 'Reçu le ' + new Date(d.recu).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '. ' : ''}Rescannez votre QR auprès du MJ pour recevoir la suite.</p>` : ''}
    <h3>Ce que vous seul savez</h3>${secretsDe(p).reverse().map(s => `<div class="spoiler"><b>${esc(s.titre)}</b><p>${esc(s.t)}</p></div>`).join('')}
    <h3>Vos atouts</h3>${atoutsDe(p).map(a => `<div class="atout-j"><b>${esc(a.nom)}</b>${sys === 'melange' ? `<span class="etiq">niveau ${a.niv}</span><p class="petit doux">${NIVA[a.niv]}</p>` : ''}</div>`).join('')}
+   ${E.boite && MAT.agents[id] ? `<h3>Vos cartes</h3><p>${MAT.agents[id].map(c => carteM(c)).join(' ')}</p><p class="petit doux">Le MJ vous les remet au début de la campagne. ${regleCarte()}</p>` : ''}
    ${d.compl.length ? `<h3>Vos complications</h3>${d.compl.map(t => `<p class="etiq vin" style="margin-right:6px">${esc(t)}</p>`).join('')}` : ''}
    <h3>Votre fiche</h3>${ficheHTML(p, true)}
    <details><summary><b>Tous vos seuils</b> <span class="petit doux">Compétence + Principe</span></summary><div class="seuils"><table class="tab petit"><tr><th></th>${Object.values(C5).map(n => `<th title="${n}">${n.slice(0, 4)}.</th>`).join('')}</tr>${Object.entries(p.principes).map(([q, [v]]) => `<tr><td>${PRINN[q]}</td>${Object.keys(C5).map(c => `<td class="n">${p.competences[c][0] + v}</td>`).join('')}</tr>`).join('')}</table></div></details></div>`;

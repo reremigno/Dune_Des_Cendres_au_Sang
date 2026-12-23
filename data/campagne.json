@@ -1848,5 +1848,231 @@
     "III"
    ]
   ]
+ },
+ "materiel": {
+  "cartes": {
+   "bouclier": [
+    "Bouclier personnel",
+    2
+   ],
+   "paracompas": [
+    "Paracompas",
+    1
+   ],
+   "pulsion": [
+    "Épée à pulsion",
+    2
+   ],
+   "aiguilles": [
+    "Pistolet à aiguilles",
+    1
+   ],
+   "distille": [
+    "Distille",
+    5
+   ],
+   "krimskell": [
+    "Corde en fibre de krimskell",
+    1
+   ],
+   "memo": [
+    "Mémoarchive",
+    1
+   ],
+   "alerte": [
+    "Émetteur d’alerte",
+    1
+   ],
+   "goute": [
+    "Goûte-poison",
+    1
+   ],
+   "brilleur": [
+    "Brilleur",
+    1
+   ],
+   "maula": [
+    "Pistolet maula",
+    2
+   ],
+   "trousse": [
+    "Trousse électronique",
+    1
+   ],
+   "kindjal": [
+    "Kindjal",
+    2
+   ],
+   "laser": [
+    "Laser",
+    1
+   ],
+   "pfonderie": [
+    "Plan : la fonderie",
+    1
+   ],
+   "prelief": [
+    "Plan : le relief et ses sept cercles",
+    1
+   ]
+  },
+  "maison": {
+   "armee": "Le fusil maula Nagara",
+   "industrie": "L’Omnigénérateur Mark VII",
+   "science": "L’Alithiascope",
+   "agriculture": "Le Scanneur d’infestation",
+   "espionnage": "L’Amplificateur de focale"
+  },
+  "agents": {
+   "shizu": [
+    "bouclier"
+   ],
+   "jiro": [
+    "alerte"
+   ],
+   "alice": [
+    "aiguilles"
+   ],
+   "natalia": [
+    "memo"
+   ],
+   "zafir": [
+    "kindjal",
+    "bouclier"
+   ],
+   "akira": [
+    "goute"
+   ]
+  },
+  "gestes": {
+   "navette": [
+    [
+     [
+      "brilleur",
+      "trousse"
+     ],
+     "Posez-les au centre quand l’odeur envahit la cabine. Qui les prend s’occupe de la cartouche."
+    ]
+   ],
+   "arsenal": [
+    [
+     [
+      "maula",
+      "pulsion"
+     ],
+     "Si l’Arsenal revient au loup, ouvrez le râtelier : la table décide qui reçoit ces lames et ces pistolets."
+    ]
+   ],
+   "scories": [
+    [
+     [
+      "maula"
+     ],
+     "Posez une carte devant vous quand Wira Sael paraît : l’arme est à sa ceinture. Vous la reprenez ensuite."
+    ]
+   ],
+   "manufactures": [
+    [
+     [
+      "pfonderie"
+     ],
+     "Dépliez-le dès l’arrivée. Dren tient les hauts-fourneaux, les contremaîtres la zone de moulage, les hommes de Vael les bureaux de l’administration. Demandez à chaque joueur où il va : posez son pion, et jouez les scènes dans cet ordre."
+    ]
+   ],
+   "concession": [
+    [
+     [
+      "prelief"
+     ],
+     "Pour la panne du carryall : la moissonneuse dans un cercle du creux, les secours dans un cercle des hauteurs, le ver au bord du plan. À chaque jet, avancez le ver d’un cercle."
+    ]
+   ],
+   "veine": [
+    [
+     [
+      "prelief"
+     ],
+     "Pour le signe du ver : le crawler au centre, Leto dans le cercle voisin. Avancez le ver à chaque jet, sans commenter."
+    ]
+   ],
+   "desert": [
+    [
+     [
+      "prelief"
+     ],
+     "Les sept cercles sont des abris de roche ; entre eux, le sable ouvert. Faites marcher la Maison de l’un à l’autre, et posez l’épave dans le dernier."
+    ],
+    [
+     [
+      "distille",
+      "paracompas"
+     ],
+     "Remettez les distilles un par un, en main propre. Il n’y en a que cinq : à six, la table décide comment s’équipe le dernier. Le paracompas va à qui ouvre la marche."
+    ],
+    [
+     [
+      "bouclier",
+      "pulsion"
+     ],
+     "Faites-les rendre avant le premier pas : ces vibrations appellent les vers. Qui refuse garde sa carte, et vous le savez."
+    ]
+   ],
+   "sietch": [
+    [
+     [
+      "bouclier"
+     ],
+     "Demandez qui en porte encore un. Au sietch, l’activer est une insulte mortelle."
+    ]
+   ],
+   "depot": [
+    [
+     [
+      "laser"
+     ],
+     "Contre 1 de Menace, montrez-la : un garde épaule un laser. Si le tir touche un bouclier, tout le Dépôt peut sauter."
+    ]
+   ],
+   "seuil": [
+    [
+     [
+      "prelief"
+     ],
+     "Reprenez le plan du désert et partez du bord opposé. Au moment de la tempête, retournez-le : plus personne ne voit rien."
+    ],
+    [
+     [
+      "krimskell"
+     ],
+     "Posez-la en travers de la table pendant la marche : c’est la corde qui relie la Maison."
+    ],
+    [
+     [
+      "maula"
+     ],
+     "Retournez-la au moment où la main du père revient rouge, sans rien dire."
+    ]
+   ],
+   "raid": [
+    [
+     [
+      "prelief"
+     ],
+     "Le convoi suit la piste, au fond du relief. Chaque joueur choisit son cercle avant l’aube : c’est son poste pour les quatre scènes."
+    ],
+    [
+     [
+      "krimskell"
+     ],
+     "Si un agent est pris, posez-la sur sa fiche jusqu’à l’échange."
+    ],
+    [
+     [
+      "laser"
+     ],
+     "Contre 1 de Menace, montrez-la : les gardes du convoi en ont un, et un bouclier touché emporterait tout le monde."
+    ]
+   ]
+  }
  }
 }
