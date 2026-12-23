@@ -486,7 +486,7 @@ function vCabinet() {
     ${expert() ? `<select class="exp" data-act="associer" data-src="${esc(src)}" style="width:100%;margin-top:4px"><option value="">Associer à un Tableau…</option>${ACTE.tableaux.map(t => `<option value="${t.id}">${esc(t.nom)}</option>`).join('')}</select>` : ''}</figure>`).join('')}</div>
   </div></details>
   <details class="volet"><summary>Sauvegarde de la campagne</summary><div>
-   <p>La sauvegarde contient tout&nbsp;: état de la Maison, horloges, lieux et positions sur la carte, Registre, avancement du pilote, résultats appliqués, textes modifiés.</p>
+   <p>La sauvegarde contient tout&nbsp;: état de la Maison, horloges, lieux et positions sur la carte, Registre, avancement du pilote, résultats appliqués, textes modifiés.${window.__LOCAL ? ' Seules les clés du direct n’y sont pas&nbsp;: sur un autre ordinateur, les joueurs rescannent leur QR une fois.' : ''}</p>
    <div class="rang"><button class="b plein" data-act="sauvegarder">Sauvegarder (.json)</button><label class="b">Restaurer<input type="file" accept=".json,application/json" id="restaurer" hidden></label>
    <button class="b ko" data-act="zero" data-arme="Confirmer : tout effacer ?">Repartir de zéro</button></div>
   </div></details>`;
@@ -1418,7 +1418,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('change', ev => {
   if (ev.target.matches('[data-fo]') && !forgeScellee()) { const k = ev.target.dataset.fo, v = ev.target.value; maj(E => { E.forge = E.forge || {}; E.forge[k] = v; }); }
-  if (ev.target.id === 'restaurer') { const f = ev.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || !d.maison) throw 0; maj(E2 => { const dr = E2.direct; Object.keys(E2).forEach(k => delete E2[k]); Object.assign(E2, chargerEtat(d)); if (!E2.direct && dr) E2.direct = dr; }); toast('Campagne restaurée.'); } catch (e) { toast('Ce fichier n’est pas une sauvegarde de la console.'); } }); }
+  if (ev.target.id === 'restaurer') { const f = ev.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || !d.maison) throw 0; maj(E2 => { const dr = E2.direct, vus = Object.entries(E2.dossiers || {}).filter(([, z]) => z.cle); Object.keys(E2).forEach(k => delete E2[k]); Object.assign(E2, chargerEtat(sansCles(d))); if (dr) { E2.direct = dr; vus.forEach(([id, z]) => { E2.dossiers[id] = { ...(E2.dossiers[id] || {}), cle: z.cle }; }); } }); toast('Campagne restaurée.'); } catch (e) { toast('Ce fichier n’est pas une sauvegarde de la console.'); } }); }
   if (ev.target.matches('select[data-act=associer]') && ev.target.value) { const v = ev.target.value, s = ev.target.dataset.src; maj(E => E.images[v] = s); toast('Image associée.'); }
   if (ev.target.matches('select[data-act=pageSel]')) ouvrirLecteur(ev.target.dataset.id, +ev.target.value);
 });
@@ -1457,7 +1457,8 @@ async function enregistrerFichier(nom, blob) {
   if (dl) { try { await dl.save({ filename: nom, data: blob }); return; } catch (e) { toast('Enregistrement refusé.'); return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
-function sauvegarder() { const d = new Date(), n = `cendres-au-sang-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`; enregistrerFichier(n, new Blob([JSON.stringify(E, null, 1)], { type: 'application/json' })); }
+function sansCles(e) { const d = cp(e); delete d.direct; Object.values(d.dossiers || {}).forEach(z => { delete z.cle; }); return d; }
+function sauvegarder() { const d = new Date(), n = `cendres-au-sang-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`; enregistrerFichier(n, new Blob([JSON.stringify(sansCles(E), null, 1)], { type: 'application/json' })); }
 async function telecharger(src) { try { const r = await fetch(src); if (!r.ok) throw 0; enregistrerFichier(src.split('/').pop(), await r.blob()); } catch (e) { window.open(src, '_blank'); } }
 
 /* ======================================================================== QR */
