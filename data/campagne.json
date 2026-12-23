@@ -790,7 +790,9 @@
    "secrets": {
     "II": "Tu as posé le pied sur le monde qui a tué le Comte, la main sur le kindjal. On t’a dit un accident ; tu sais ce que valent les accidents qui arrangent. Tu as déjà compté leurs lames, et tu n’as pas fini de compter.",
     "III": "La justice n’a pas de calendrier, elle a une liste. Tu la connais par cœur. Tu n’as pas encore dit à la Domina par quel nom elle commence."
-   }
+   },
+   "video": "img/animes/zafir.mp4",
+   "affiche": "img/animes/zafir.webp"
   },
   {
    "id": "akira",
