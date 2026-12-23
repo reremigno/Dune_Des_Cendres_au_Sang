@@ -1046,7 +1046,8 @@ function vMaisonnee() {
      <div class="rang"><button class="b" data-act="qrSecret" data-id="${p.id}">QR ${esc(deNom(p.nom.split(' ')[0]))}</button>${window.__LOCAL ? (dossier(p.id).scan === persoSig(p.id) ? '<span class="etiq ok">à jour</span>' : dossier(p.id).scan ? '<span class="etiq vin">à rescanner</span>' : '<span class="petit doux">jamais montré</span>') : '<span class="petit doux">à montrer à son seul joueur</span>'}</div>
      <div class="rang exp">${mort ? `<button class="b petit" data-act="ressusciter" data-id="${p.id}" data-arme="Annuler la mort ?">Annuler la mort</button>` : `<button class="b petit ko" data-act="mort" data-id="${p.id}" data-arme="Confirmer la mort ?">Mort de l’agent</button>`}</div></div>`;
   }).join('')}</div>
-  <details class="volet"><summary>La Maisonnée hors agents</summary><div>${CAMP.maison && DON.acte1 ? (ACTE.maisonnee || ['comtesse', 'hoshi']).map(id => miniPnj(id)).join('') : ''}</div></details>`;
+  <h3 style="margin-top:28px">Autour des agents</h3><p class="petit doux">La jauge de relation, de −2 à +2, s’ajoute au seuil des jets d’interaction avec ces personnages (ou s’en retranche).</p>
+  <div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">${(ACTE.maisonnee || ['comtesse', 'hoshi']).filter(id => PNJ[id]).map(id => cartePnj(PNJ[id])).join('')}</div>`;
 }
 
 /* ======================================================================== ATLAS */
@@ -1159,10 +1160,8 @@ document.addEventListener('dblclick', e => { const c = e.target.closest && e.tar
 /* ======================================================================== VISAGES et PUISSANCES */
 function vVisages() {
   const mai = ACTE.maisonnee || ['comtesse', 'hoshi'];
-  const groupes = [['Maisonnée', mai], ...ACTE.tableaux.map(t => [`Tableau ${t.num} · ${t.nom}`, t.pnj.filter(id => !mai.includes(id))])].filter(g => g[1].length);
-  return `<div class="titre-onglet"><h2>Visages</h2><p>Les personnages de l’acte. La jauge de relation, de −2 à +2, s’ajoute au seuil des jets d’interaction avec eux (ou s’en retranche).</p></div>
-  <h3 style="margin-top:20px">Agents</h3><div class="grille">${PJ.map(p => `<div class="carte coins pnj"><div class="rang" style="flex-wrap:nowrap;align-items:flex-start">${visage(p)}<div style="flex:1"><h3>${esc(p.nom)}</h3><div class="role">${esc(p.role)}</div>
-   <div class="rang">${oeil({ type: 'pj', id: p.id })}<span class="etiq ${E.joues[p.id] ? 'ok' : ''}">${E.joues[p.id] ? 'joué' : 'tenu par le MJ'}</span></div></div></div><p class="petit">${e2('pj/' + p.id + '/public', p.public)}</p></div>`).join('')}</div>
+  const groupes = [...ACTE.tableaux.map(t => [`Tableau ${t.num} · ${t.nom}`, t.pnj.filter(id => !mai.includes(id))])].filter(g => g[1].length);
+  return `<div class="titre-onglet"><h2>Visages</h2><p>Les personnages de l’acte, par Tableau. Les agents et leurs proches sont dans l’onglet Maisonnée. La jauge de relation, de −2 à +2, s’ajoute au seuil des jets d’interaction avec eux (ou s’en retranche).</p></div>
   ${groupes.map(([g, ids]) => `<h3 style="margin-top:20px">${esc(g)}</h3><div class="grille">${ids.map(id => cartePnj(PNJ[id])).join('')}</div>`).join('')}`;
 }
 function cartePnj(p) {
