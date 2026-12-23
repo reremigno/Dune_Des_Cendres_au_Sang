@@ -472,7 +472,9 @@
    "secrets": {
     "II": "Le jour de votre arrivée, dans la foule, une femme voilée n’a pas baissé les yeux devant toi. Elle te regardait comme on regarde quelqu’un qu’on connaît. Tu n’en as parlé à personne.",
     "III": "Fenring a tendu le décret, et tu l’as pris. Personne ne t’a tenu la main. C’est la phrase que tu te répètes la nuit, et celle que tu ne diras pas aux autres."
-   }
+   },
+   "video": "img/animes/shizu.mp4",
+   "affiche": "img/animes/shizu.webp"
   },
   {
    "id": "jiro",
