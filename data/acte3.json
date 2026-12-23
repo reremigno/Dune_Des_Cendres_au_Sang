@@ -2089,7 +2089,8 @@
    "profil": "Combat 9, Discipline 9, Devoir 8, mais envers qui, les registres ne le disent pas",
    "talent": "La consigne. Dral n’obéit qu’aux ordres écrits contresignés du pli impérial. Rien d’autre ne le fait ciller : ni la Voix, ni l’or, ni le rang. C’est une serrure à une seule clef.",
    "voix": "Brève, au présent, sans adjectifs.",
-   "citation": "« Domina. Le quai trois. À l’heure dite. »"
+   "citation": "« Domina. Le quai trois. À l’heure dite. »",
+   "image": "img/portraits/pnj/dral.webp"
   },
   "bruegh3": {
    "id": "bruegh3",
@@ -2100,7 +2101,8 @@
    "profil": "Analyse 8, Rhétorique 8, Discipline 7",
    "talent": "Le pavillon pèse. Un accord signé Bruegh vaut registre du CHOM : nul ne peut le défaire sans audit public. Levier de la Maison, et pièce à conviction, dans les deux sens, au Tableau X.",
    "voix": "Tonnages et dates ; jamais de faveurs, des taux.",
-   "citation": "« Votre pavillon est jeune. Les encres du Comptoir sont vieilles. Faisons connaissance. »"
+   "citation": "« Votre pavillon est jeune. Les encres du Comptoir sont vieilles. Faisons connaissance. »",
+   "image": "img/portraits/pnj/bruegh3.webp"
   },
   "gurney": {
    "id": "gurney",
@@ -2144,7 +2146,8 @@
    "profil": "Devoir 9, Justice 8, Discipline 8, Analyse 7",
    "talent": "Des années de sable. Dans le désert, le Comte sait : un passage, un puits, une coutume. Une fois par scène, il transforme un échec de survie en réussite mineure, au prix visible de ses forces. Utilisez ce talent : chaque usage est un adieu de plus.",
    "voix": "Brève, au présent, sans regrets audibles.",
-   "citation": "« Un mort sait attendre. J’ai fini d’attendre. »"
+   "citation": "« Un mort sait attendre. J’ai fini d’attendre. »",
+   "image": "img/portraits/pnj/comte.webp"
   },
   "tarek": {
    "id": "tarek",
@@ -2155,7 +2158,8 @@
    "profil": "Devoir 8, Discipline 9, Combat 7",
    "talent": "La parole de Bakka : donnée, elle vaut guides, lames et silence jusqu’au Bouclier. Reprise, elle ne se redonne pas.",
    "voix": "Compte l’eau à voix haute, le reste en silence.",
-   "citation": "« L’eau du père répond de vous. Tâchez qu’elle n’ait pas à parler. »"
+   "citation": "« L’eau du père répond de vous. Tâchez qu’elle n’ait pas à parler. »",
+   "image": "img/portraits/pnj/tarek.webp"
   },
   "ouarda": {
    "id": "ouarda",
@@ -2166,7 +2170,8 @@
    "profil": "Foi 9, Vérité 8, Rhétorique 7",
    "talent": "La graine qui lève. Une fois dans l’acte, Ouarda fait jouer une légende du sud pour (ou contre) la Maison : Bakka entier l’entendra.",
    "voix": "Paraboles brèves ; rend les questions au lieu d’y répondre.",
-   "citation": "« Ton ordre a semé. Le désert récolte. Reste à savoir pour qui tu glanes, ma sœur d’ailleurs. »"
+   "citation": "« Ton ordre a semé. Le désert récolte. Reste à savoir pour qui tu glanes, ma sœur d’ailleurs. »",
+   "image": "img/portraits/pnj/ouarda.webp"
   },
   "vunt3": {
    "id": "vunt3",
@@ -2189,7 +2194,8 @@
    "profil": "Discipline 4, Rhétorique 6 (plaider)",
    "talent": "",
    "voix": "Menace, puis marchande, puis pleure, dans cet ordre, à chaque fois.",
-   "citation": "« Le Baron paiera. Ou il me brûlera pour avoir coûté. Rendez-moi, dans les deux cas. »"
+   "citation": "« Le Baron paiera. Ou il me brûlera pour avoir coûté. Rendez-moi, dans les deux cas. »",
+   "image": "img/portraits/pnj/kaslan.webp"
   },
   "margot": {
    "id": "margot",

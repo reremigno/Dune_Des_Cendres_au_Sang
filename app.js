@@ -416,8 +416,8 @@ const planMaj = (id, fn) => maj(E => { const P = cp(planEt(id)); fn(P); E.plans 
 // tous les pions d'un plan : agents joués puis pions de la scène ; lieu = lettre de zone ou [x, y]
 function planPions(id) {
   const T = PLANS.tableaux[id], P = planEt(id);
-  return [...PJ.filter(p => E.joues[p.id] && !E.morts[p.id]).map(p => ({ id: p.id, nom: p.nom.split(' ')[0], img: p.image, lieu: P.p[p.id] || T.agents, cache: !!P.c[p.id] })),
-    ...T.pions.map(([k, nom, sig, z, c]) => ({ id: k, nom, sig, lieu: P.p[k] || z, cache: P.c[k] == null ? !!c : !!P.c[k] }))];
+  return [...PJ.filter(p => E.joues[p.id] && !E.morts[p.id]).map(p => ({ id: p.id, nom: p.nom.split(' ')[0], ag: 1, img: p.image, lieu: P.p[p.id] || T.agents, cache: !!P.c[p.id] })),
+    ...T.pions.map(([k, nom, sig, z, c]) => ({ id: k, nom, sig, img: sig === 'personne' ? (PNJ[k === 'vunt' && ACTE.num === 'III' ? 'vunt3' : k] || {}).image : '', lieu: P.p[k] || z, cache: P.c[k] == null ? !!c : !!P.c[k] }))];
 }
 function planXY(id, L) {
   const G = {}; L.forEach(q => { if (typeof q.lieu === 'string') (G[q.lieu] = G[q.lieu] || []).push(q); else [q.x, q.y] = q.lieu; });
@@ -426,7 +426,7 @@ function planXY(id, L) {
 }
 function planVer(id, L) {
   const V = PLANS.tableaux[id].ver, P = planEt(id); if (!V) return null;
-  const c = V[3] === 'agents' ? L.filter(q => q.img) : L.filter(q => q.id === V[3]), x = c.length ? c.reduce((s, q) => s + q.x, 0) / c.length : 800, y = c.length ? c.reduce((s, q) => s + q.y, 0) / c.length : 500, t = clamp(P.v, 0, V[2]) / V[2];
+  const c = V[3] === 'agents' ? L.filter(q => q.ag) : L.filter(q => q.id === V[3]), x = c.length ? c.reduce((s, q) => s + q.x, 0) / c.length : 800, y = c.length ? c.reduce((s, q) => s + q.y, 0) / c.length : 500, t = clamp(P.v, 0, V[2]) / V[2];
   return { x: Math.round(V[0] + (x - V[0]) * t), y: Math.round(V[1] + (y - V[1]) * t), pas: P.v, n: V[2] };
 }
 const SIGP = {
@@ -435,7 +435,7 @@ const SIGP = {
   trace: '<path d="M-15 -8L0 -15L15 -8V8L0 15L-15 8ZM0 -15V15"/>', faille: '<path d="M4 -17L-7 -3L4 1L-5 17"/>' };
 function planPion(q, mj, sel) {
   const ini = q.nom.replace(/^(Le|La|L’)\s?/, '').slice(0, 1);
-  return `<g class="pion${q.cache ? ' cache' : ''}${sel === q.id ? ' sel' : ''}" data-pion="${q.id}" transform="translate(${q.x} ${q.y})"${mj ? ` role="button" tabindex="0" aria-label="${esc(q.nom)}"` : ''}><circle class="omb" r="35" cx="4" cy="6"/>${q.img ? `<circle r="35" class="bord ag"/><image href="${esc(q.img)}" x="-31" y="-31" width="62" height="62" clip-path="url(#planRond)" preserveAspectRatio="xMidYMin slice"/>` : `<circle r="33" class="bord"/>${SIGP[q.sig] ? `<g class="sig">${SIGP[q.sig]}</g>` : `<text class="ini" y="11">${esc(ini)}</text>`}`}<text class="nomp" y="55">${esc(q.nom)}</text></g>`;
+  return `<g class="pion${q.cache ? ' cache' : ''}${sel === q.id ? ' sel' : ''}" data-pion="${q.id}" transform="translate(${q.x} ${q.y})"${mj ? ` role="button" tabindex="0" aria-label="${esc(q.nom)}"` : ''}><circle class="omb" r="35" cx="4" cy="6"/>${q.img ? `<circle r="35" class="bord${q.ag ? ' ag' : ''}"/><image href="${esc(q.img)}" x="-31" y="-31" width="62" height="62" clip-path="url(#planRond)" preserveAspectRatio="xMidYMin slice"/>` : `<circle r="33" class="bord"/>${SIGP[q.sig] ? `<g class="sig">${SIGP[q.sig]}</g>` : `<text class="ini" y="11">${esc(ini)}</text>`}`}<text class="nomp" y="55">${esc(q.nom)}</text></g>`;
 }
 function planSVG(id, mj) {
   const T = PLANS.tableaux[id], F = planF(id), P = planEt(id), tous = planXY(id, planPions(id).filter(q => mj || !q.cache)), v = planVer(id, tous), sel = mj ? etatLocalVue.pion : null, nuit = T.tempete && P.t;

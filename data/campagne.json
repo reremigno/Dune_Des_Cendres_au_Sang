@@ -916,7 +916,7 @@
      "« Je sais déjà ce que tu vas me cacher. »"
     ]
    ],
-   "image": "",
+   "image": "img/portraits/pnj/comtesse.webp",
    "relation": 2,
    "acte": "I"
   },
@@ -960,7 +960,8 @@
     ]
    ],
    "relation": 1,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/hoshi.webp"
   },
   "korr": {
    "id": "korr",
@@ -1002,7 +1003,8 @@
     ]
    ],
    "relation": -1,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/korr.webp"
   },
   "ouro": {
    "id": "ouro",
@@ -1044,7 +1046,8 @@
     ]
    ],
    "relation": 0,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/ouro.webp"
   },
   "dren": {
    "id": "dren",
@@ -1086,7 +1089,8 @@
     ]
    ],
    "relation": 0,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/dren.webp"
   },
   "vunt": {
    "id": "vunt",
@@ -1171,7 +1175,8 @@
     ]
    ],
    "relation": 0,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/obo.webp"
   },
   "reiko": {
    "id": "reiko",
@@ -1256,7 +1261,8 @@
     ]
    ],
    "relation": 0,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/nao.webp"
   },
   "bako": {
    "id": "bako",
@@ -1298,7 +1304,8 @@
     ]
    ],
    "relation": 0,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/bako.webp"
   },
   "solen": {
    "id": "solen",
@@ -1340,7 +1347,8 @@
     ]
    ],
    "relation": 0,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/solen.webp"
   },
   "veln": {
    "id": "veln",
@@ -1511,7 +1519,8 @@
     ]
    ],
    "relation": -2,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/kei.webp"
   },
   "wira": {
    "id": "wira",
@@ -1596,7 +1605,8 @@
     ]
    ],
    "relation": 0,
-   "acte": "I"
+   "acte": "I",
+   "image": "img/portraits/pnj/nesh.webp"
   }
  },
  "liens": [

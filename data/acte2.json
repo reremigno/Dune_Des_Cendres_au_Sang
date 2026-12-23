@@ -2435,7 +2435,8 @@
      5,
      "« Je jure que je ne sais pas son nom. »"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/kira.webp"
   },
   "lheyn": {
    "id": "lheyn",
@@ -2476,7 +2477,8 @@
      6,
      "« La Guilde a le temps. Vous, non. »"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/lheyn.webp"
   },
   "sousou": {
    "id": "sousou",
@@ -2517,7 +2519,8 @@
      5,
      ""
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/sousou.webp"
   },
   "dett": {
    "id": "dett",
@@ -2558,7 +2561,8 @@
      6,
      "« Le sable ne triche pas. C’est bien le seul, ici. »"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/dett.webp"
   },
   "bruegh": {
    "id": "bruegh",
@@ -2599,7 +2603,8 @@
      7,
      "« Apportez-moi des chiffres. »"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/bruegh.webp"
   },
   "voss": {
    "id": "voss",
@@ -2640,7 +2645,8 @@
      8,
      "« Un fait n’est jamais perdu. Il attend son second. »"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/voss.webp"
   },
   "vunt": {
    "id": "vunt",
@@ -2723,7 +2729,8 @@
      6,
      ""
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/ramal.webp"
   },
   "herith": {
    "id": "herith",
@@ -2764,7 +2771,8 @@
      8,
      "Sent le mensonge"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/herith.webp"
   },
   "corvath": {
    "id": "corvath",
@@ -2847,7 +2855,8 @@
      7,
      "« Je sais déjà ce que tu vas me cacher. »"
     ]
-   ]
+   ],
+   "image": "img/portraits/pnj/comtesse.webp"
   },
   "orin": {
    "id": "orin",
